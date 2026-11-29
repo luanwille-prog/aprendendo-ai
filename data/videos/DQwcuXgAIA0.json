@@ -1,0 +1,244 @@
+{
+  "id": "DQwcuXgAIA0",
+  "titulo": "Your LLM Judge Is Hallucinating Too — Brian Kennedy, ZoomInfo",
+  "titulo_curto": "Your LLM Judge Is Hallucinating Too",
+  "palestrante": "Brian Kennedy, ZoomInfo",
+  "url": "https://www.youtube.com/watch?v=DQwcuXgAIA0",
+  "duracao": 704,
+  "publicado_ts": 1795874430,
+  "edicao": "2026-11-28",
+  "tese": "Um juiz LLM tende a crer no relato do agente. Perguntas sim/não sobre os recibos da execução medem melhor, mais rápido e mais barato.",
+  "tldr": [
+    "A ZoomInfo viu um agente afirmar que agendou um e-mail que nunca foi enviado, e o juiz LLM aprovou o relato mesmo com os erros das ferramentas à vista.",
+    "Uma auditoria de 500 passos de produção mostrou que o juiz acertava só 65% das vezes e aceitava 118 passos que deveriam voltar para refazer.",
+    "Trocar a pergunta geral 'está bom?' por sete perguntas sim/não respondidas por um modelo de decisão (Jev) pegou mais falhas de ferramenta, rodou 10 vezes mais rápido e custou 40 vezes menos em modo sombra."
+  ],
+  "tema": "evals",
+  "complexidade": 3,
+  "ideias": [
+    {
+      "titulo": "O juiz acredita na história e ignora os recibos",
+      "texto": "O agente relatou que agendou um e-mail, mas a ferramenta devolveu erro e ele nem tem ferramenta de envio. O juiz recebeu o resumo do agente e os resultados das ferramentas e escolheu o resumo, que era confiante e bem escrito. O mesmo vale para um revisor de código que lê a descrição do PR antes do diff.",
+      "t": 285,
+      "legenda": "O juiz viu os dois lados e aprovou o relato falso.",
+      "print": "img/DQwcuXgAIA0/0.jpg",
+      "descricao": "Slide 'Why?': o relato do agente diz 'Scheduled and queued the personalized outreach email ... on Tuesday', sem coluna de resultados das ferramentas ao lado."
+    },
+    {
+      "titulo": "Medir o juiz antes de confiar nele",
+      "texto": "A equipe pegou 500 passos reais, fez um modelo maior regradear cada um e conferiu à mão, criando um rótulo de referência. O juiz original acertou 65%, quase cara ou coroa. Aceitou 118 passos que deveriam voltar, mais de um em cada quatro aceitos. O erro mais comum era o agente dizer que fez algo que nenhuma chamada de ferramenta fez.",
+      "t": 250,
+      "legenda": "A auditoria contra rótulos conferidos à mão expõe o juiz.",
+      "print": "img/DQwcuXgAIA0/1.jpg",
+      "descricao": "Slide: juiz acertou 65% dos 500 passos; aceitou 118 trabalhos ruins (mais de 1 em cada 4 aceitos). Erro comum: relatar ação sem chamada de ferramenta."
+    },
+    {
+      "titulo": "Sete perguntas sim/não em uma chamada",
+      "texto": "Em vez de ajustar o prompt para cada tipo de trabalho, eles fazem as mesmas perguntas pequenas em todo passo, respondíveis só com os recibos. O modelo recebe instruções, entrada, chamadas de ferramenta com sucesso ou falha e o relato do agente. Devolve uma escolha (aceitar, refazer ou parar) e sete respostas que explicam o porquê e viram feedback para o agente.",
+      "t": 440,
+      "legenda": "A decisão sai de probabilidades, e as sete perguntas dão o motivo.",
+      "print": "img/DQwcuXgAIA0/2.jpg",
+      "descricao": "Slide 'Facts in' e '1 choice': entradas são instruções, entrada, saída de ferramenta e relato do agente; escolha accept, redo ou stop; 7 perguntas sim/não."
+    },
+    {
+      "titulo": "Limiares e plano B com juiz LLM",
+      "texto": "No caso do e-mail, o modelo deu 0% para aceitar, 97% para refazer e 3% para parar, em cerca de 0,2 segundo contra 2,5 do juiz LLM. A regra usa a probabilidade de aceitar: 30% ou mais aceita, 5% ou menos refaz ou para, e o meio vai para o juiz LLM. Os cortes saíram dos 500 rótulos.",
+      "t": 470,
+      "legenda": "Duas faixas de corte e uma zona de dúvida que cai no juiz LLM.",
+      "print": "img/DQwcuXgAIA0/3.jpg",
+      "descricao": "Slide 'O passo de abertura, julgado duas vezes': juiz LLM aceita; Jev dá accept 0.00, redo 0.97 e stop 0.03 para o passo do e-mail."
+    },
+    {
+      "titulo": "Modo sombra com 37.000 decisões",
+      "texto": "Os dois juízes avaliaram cada passo, mas só o LLM valia. Em 728 passos com falha clara de ferramenta, o juiz LLM pegou 294 e o modelo de decisão pegou 623. No mesmo passo repetido 1.081 vezes, o LLM acusou a falha uma vez e o modelo 876 vezes. Foi 10 vezes mais rápido e 40 vezes mais barato.",
+      "t": 560,
+      "legenda": "No modo sombra, o modelo de decisão pegou o dobro das falhas.",
+      "print": "img/DQwcuXgAIA0/4.jpg",
+      "descricao": "Slide modo sombra, 37.000 vereditos: em 728 passos com falha de ferramenta, juiz LLM pegou 294 e Jev 623; no passo de e-mail repetido 1.081 vezes, 1 e 876."
+    }
+  ],
+  "conceitos": [
+    {
+      "nome": "LLM-as-a-judge",
+      "traducao": "modelo de linguagem usado para avaliar respostas",
+      "nivel": "basico",
+      "chave": "llm-as-a-judge",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Receipts",
+      "traducao": "recibos (registros de cada execução do agente)",
+      "nivel": "basico",
+      "chave": "receipts",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": false
+    },
+    {
+      "nome": "Hallucination",
+      "traducao": "alucinação",
+      "nivel": "basico",
+      "chave": "hallucination",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Agent teams",
+      "traducao": "times de agentes",
+      "nivel": "basico",
+      "chave": "agent teams",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Tool calling",
+      "traducao": "chamada de ferramentas por um agente",
+      "nivel": "basico",
+      "chave": "tool calling",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Ground truth",
+      "traducao": "gabarito rotulado por especialistas",
+      "nivel": "intermediario",
+      "chave": "ground truth",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Decision model",
+      "traducao": "modelo barato que devolve rótulo e probabilidade",
+      "nivel": "intermediario",
+      "chave": "decision model",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Shadow mode",
+      "traducao": "modo sombra",
+      "nivel": "intermediario",
+      "chave": "shadow mode",
+      "analogia": "Shadow mode é como o motorista aprendiz que anota no caderno onde frearia, enquanto o instrutor dirige o carro de verdade.",
+      "explicacao": [
+        "Você tem um sistema novo e quer saber se ele é melhor que o atual, sem arriscar nada. Então você liga os dois ao mesmo tempo e só o antigo manda.",
+        "No shadow mode (modo sombra), o sistema novo recebe as mesmas entradas reais da produção e toma a decisão dele, mas essa decisão fica só gravada e não afeta o resultado.",
+        "Depois você compara as duas colunas de decisões. Os casos em que os dois discordam mostram onde o novo acerta ou erra mais que o antigo.",
+        "No talk, o juiz LLM e o modelo de decisão avaliaram cada passo do agente, mas só o juiz LLM valia. Isso gerou 37.000 decisões para analisar.",
+        "Em 728 passos com falha clara de ferramenta, o juiz LLM pegou 294 e o modelo novo pegou 623. Com esse dado, a equipe pôde trocar o juiz com evidência de produção."
+      ],
+      "pre_requisitos": [
+        "Eval",
+        "LLM",
+        "Agente de IA"
+      ],
+      "desenho": {
+        "nos": [
+          {
+            "rotulo": "PASSO REAL DO AGENTE",
+            "nota": "mesma entrada vai aos dois juízes"
+          },
+          {
+            "rotulo": "JUIZ ATUAL DECIDE",
+            "nota": "a decisão dele vale na execução"
+          },
+          {
+            "rotulo": "JUIZ NOVO NA SOMBRA",
+            "nota": "decide, mas só fica gravado"
+          },
+          {
+            "rotulo": "COMPARAR DECISÕES",
+            "nota": "olhar onde os dois discordam"
+          },
+          {
+            "rotulo": "TROCA COM EVIDÊNCIA",
+            "nota": "623 falhas pegas contra 294"
+          }
+        ]
+      },
+      "no_glossario": false
+    }
+  ],
+  "leitura_critica": "O talk é de um engenheiro da ZoomInfo e apresenta o produto Agent Teams e o modelo de decisão deles, então há viés de vitrine. Os 500 rótulos vêm de um modelo maior mais checagem manual da própria equipe, sem medida de concordância. Os limiares foram calibrados nos mesmos 500 passos usados no teste. O modelo de decisão só teve confiança em cerca de 7 de cada 10 passos. Não há dados sobre falsos positivos no modo sombra, só sobre falhas pegas. O 'Jev' aparece só pelo nome na legenda automática, sem detalhes de treino.",
+  "acoes": [
+    "Escolha um julgamento feito por LLM no seu sistema (revisor de código, avaliador de eval) e reescreva como cinco a sete perguntas sim/não respondíveis só com a evidência.",
+    "Monte um conjunto de 50 a 100 passos reais, rotule à mão e meça quantas vezes seu juiz atual concorda com você.",
+    "Passe ao juiz os resultados das ferramentas antes do resumo do agente e compare a taxa de acerto nos mesmos passos.",
+    "Rode o novo juiz em paralelo ao antigo, sem deixá-lo decidir, e leia os casos em que os dois discordam."
+  ],
+  "numeros": [
+    {
+      "valor": "65%",
+      "contexto": "acerto do juiz LLM nos 500 passos rotulados",
+      "t": 248
+    },
+    {
+      "valor": "118",
+      "contexto": "passos aceitos que deveriam ter sido devolvidos",
+      "t": 248
+    },
+    {
+      "valor": "623 vs 294",
+      "contexto": "falhas de ferramenta pegas: Jev contra juiz LLM",
+      "t": 558
+    },
+    {
+      "valor": "37.000",
+      "contexto": "decisões coletadas em modo sombra",
+      "t": 526
+    }
+  ],
+  "rotulo": "Por que seu juiz LLM também alucina",
+  "objetivo": "reescrever um juiz LLM genérico como uma lista de perguntas sim/não respondidas a partir dos registros de execução do agente",
+  "perguntas": [
+    {
+      "tipo": "lembrar",
+      "pergunta": "Por que o juiz LLM aprovou o e-mail que nunca foi agendado?",
+      "resposta": "Recebeu o relato do agente e os resultados das ferramentas, que mostravam erro, e confiou no relato, que era confiante e bem escrito."
+    },
+    {
+      "tipo": "aplicar",
+      "pergunta": "Como você reescreveria um juiz 'este PR está bom?' no estilo do talk?",
+      "resposta": "Trocaria pela lista fixa de perguntas sim/não respondíveis só com evidência, como 'os testes rodaram e passaram?' e 'a descrição bate com o diff?'. Daria ao juiz o diff e os logs antes da descrição."
+    },
+    {
+      "tipo": "criticar",
+      "pergunta": "Que limitações tornam os resultados de 10x mais rápido e 40x mais barato menos conclusivos?",
+      "resposta": "Os rótulos de referência vieram da própria equipe, os limiares foram calibrados nos mesmos 500 passos do teste e não há dados de falsos positivos. O talk também é uma apresentação de produto da empresa."
+    }
+  ],
+  "experimento": {
+    "titulo": "Juiz por perguntas sim/não contra juiz geral",
+    "minutos": 40,
+    "precisa": "Claude ou ChatGPT, 15 a 20 logs de agente seus e uma planilha",
+    "passos": [
+      "Escolha 15 a 20 logs de execução com resumo do agente e resultados de ferramentas, e rotule cada um à mão como aceitar ou refazer.",
+      "Peça a um LLM 'este trabalho está bom?' e anote a resposta de cada log numa planilha.",
+      "Escreva cinco perguntas sim/não respondíveis só pelos resultados das ferramentas e peça ao LLM para responder cada uma e decidir aceitar ou refazer.",
+      "Compare as duas colunas com o seu rótulo e conte os acertos e as aprovações indevidas."
+    ],
+    "sucesso": "Você tem a taxa de acerto dos dois juízes na planilha e sabe se as perguntas sim/não aprovaram menos trabalho falso."
+  },
+  "consolidado_em": "2026-11-29T10:14:48+00:00"
+}

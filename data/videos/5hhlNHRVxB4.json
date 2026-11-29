@@ -1,0 +1,221 @@
+{
+  "id": "5hhlNHRVxB4",
+  "titulo": "Autocomplete for Actions: System One from the UI to the DB — Scott Roberts, Workday",
+  "titulo_curto": "Autocomplete for Actions: System One from the UI to the DB",
+  "palestrante": "Scott Roberts, Workday",
+  "url": "https://www.youtube.com/watch?v=5hhlNHRVxB4",
+  "duracao": 746,
+  "publicado_ts": 1795896034,
+  "edicao": "2026-11-28",
+  "tese": "Um modelo barato que devolve rótulo e probabilidade resolve decisões rápidas na interface e filtros em massa no banco, sem chamar um LLM.",
+  "tldr": [
+    "A Workday separa tarefas rápidas, como ver o holerite, de tarefas que exigem muitos dados. Chamar um LLM em cada passo do agente custa caro e demora, então ela usa um modelo de decisão (o nome sai errado na legenda automática) que responde em milissegundos.",
+    "Na interface, o modelo escolhe o cartão de ação certo enquanto a pessoa digita. Em testes iniciais com sete cartões e a opção de seguir no chat, o acerto foi de 96%, a cerca de 20 dólares por milhão de julgamentos.",
+    "No recrutamento, o modelo vira uma função SQL dentro do DuckDB que dá uma nota a cada currículo. Isso dispensa embeddings, banco vetorial e reranker: 117 registros foram julgados em 2,3 segundos."
+  ],
+  "tema": "produto",
+  "complexidade": 3,
+  "ideias": [
+    {
+      "titulo": "LLM em cada passo é inteligência demais",
+      "texto": "O laço de agente chama um LLM para decidir, rodar ferramenta e julgar o resultado. Cada chamada é um pensamento lento e caro (System 2), quando muitas decisões são só um condicional. Scott propõe um modelo rápido, barato e generalista para esses pontos.",
+      "t": 74,
+      "legenda": "Cada seta do laço do agente é uma chamada de LLM cara.",
+      "print": "img/5hhlNHRVxB4/0.jpg",
+      "descricao": "Slide 'The basic agent loop': User request, DECIDE, Tool runs, JUDGE, DECIDE, Answer. Cada bloco dourado marcado 'LLM call today'."
+    },
+    {
+      "titulo": "Sem classificador treinado, funcionou de saída",
+      "texto": "Um classificador tradicional pede conjunto de ouro, treino e retreino a cada dado novo. O modelo de decisão generalizou para a pergunta da equipe sem treino. No exemplo do peixe, a pergunta 'um peixe é pet?' dá 50/50, e dar mais contexto muda a probabilidade em cerca de 20 milissegundos.",
+      "t": 225,
+      "legenda": "Probabilidade muda com o contexto, sem treinar nada.",
+      "print": "img/5hhlNHRVxB4/1.jpg",
+      "descricao": "Slide 'An artificial general classifier': classificador tradicional vs JEV, com cartões 'Is a fish a pet?' e 'Did that step work? 0.9'."
+    },
+    {
+      "titulo": "Autocomplete que prevê a ação inteira",
+      "texto": "Enquanto a pessoa digita, o modelo infere a intenção e abre o cartão certo: holerite, reunião, busca de pessoa. A mesma cadência do type-ahead permite reagir a cada palavra, algo inviável com LLM. Um time de domínio decide depois quais perguntas preencher no cartão.",
+      "t": 349,
+      "legenda": "A interface muda a cada palavra digitada, guiada pela intenção.",
+      "print": "img/5hhlNHRVxB4/2.jpg",
+      "descricao": "Demo: 'I need to take time off next week on wednesday for jury duty' digitado, com cartão 'Request leave' e calendário de novembro de 2026."
+    },
+    {
+      "titulo": "Eval antes de aceitar um novo cartão",
+      "texto": "Antes de fazer merge de um cartão, a equipe roda um eval para checar se ele colide com os outros. No teste inicial havia sete cartões mais a opção de continuar no chat quando nenhum serve, com 96% de acerto.",
+      "t": 472,
+      "legenda": "O eval impede que cartões novos roubem a intenção dos antigos.",
+      "print": "img/5hhlNHRVxB4/3.jpg",
+      "descricao": "Slide 'Two questions, then the right screen': cartão escolhido com Request time off 94%, Time-off balance 3%, Book a meeting 1%, Just chat 2%."
+    },
+    {
+      "titulo": "O modelo como função SQL no DuckDB",
+      "texto": "Em vez de embedding, banco vetorial e reranker, o time põe os currículos numa tabela e chama o modelo como função no SELECT, com ORDER BY na nota. Na consulta adversarial sobre 'encanamento', as notas ficaram muito baixas, mesmo com a palavra pipeline nos currículos.",
+      "t": 595,
+      "legenda": "A nota de relevância vira uma coluna ordenável no SQL.",
+      "print": "img/5hhlNHRVxB4/4.jpg",
+      "descricao": "Editor SQL no DuckDB: SELECT com jev_noul(resume_body, pergunta) e ORDER BY score DESC LIMIT 5, ao lado do terminal do jev_shell."
+    }
+  ],
+  "conceitos": [
+    {
+      "nome": "Decision model",
+      "traducao": "modelo barato que devolve rótulo e probabilidade",
+      "nivel": "intermediario",
+      "chave": "decision model",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "System 1 model",
+      "traducao": "modelo System 1, que responde em uma única passada pela rede",
+      "nivel": "intermediario",
+      "chave": "system 1 model",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": false
+    },
+    {
+      "nome": "System 2 thinking",
+      "traducao": "pensamento lento e deliberado",
+      "nivel": "basico",
+      "chave": "system 2 thinking",
+      "analogia": "System 2 thinking é como fazer uma conta de divisão longa no caderno, linha por linha, enquanto dizer quanto é 2 mais 2 sai na hora sem pensar.",
+      "explicacao": [
+        "Pessoas têm dois jeitos de pensar. Um é rápido e automático, como reconhecer um rosto. O outro é lento e cuidadoso, como planejar uma viagem.",
+        "O psicólogo Daniel Kahneman chamou o jeito rápido de System 1 (sistema 1) e o jeito lento de System 2 (sistema 2). O System 2 gasta mais esforço e mais tempo.",
+        "Em IA, um LLM (modelo de linguagem grande) que gera texto passo a passo e raciocina antes de responder faz o papel do System 2. Cada resposta consome muitos tokens, custa dinheiro e leva segundos.",
+        "Num agente de IA, o laço pede uma chamada de LLM para decidir, rodar ferramentas e julgar o resultado. Se toda etapa usa System 2, o agente fica lento e caro.",
+        "No talk, a Workday guarda o System 2 para tarefas difíceis e usa um modelo de decisão rápido nas escolhas simples, que no fundo são só um condicional."
+      ],
+      "pre_requisitos": [
+        "LLM",
+        "Agente de IA",
+        "Token"
+      ],
+      "desenho": null,
+      "no_glossario": false
+    },
+    {
+      "nome": "Agent loop",
+      "traducao": "ciclo do agente",
+      "nivel": "basico",
+      "chave": "agent loop",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Model routing",
+      "traducao": "roteamento de modelos",
+      "nivel": "intermediario",
+      "chave": "model routing",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Eval",
+      "traducao": "avaliação",
+      "nivel": "basico",
+      "chave": "eval",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Embedding",
+      "traducao": "vetor que representa o sentido do texto",
+      "nivel": "intermediario",
+      "chave": "embedding",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Re-ranker",
+      "traducao": "modelo que reordena candidatos e escolhe os melhores",
+      "nivel": "intermediario",
+      "chave": "re-ranker",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    }
+  ],
+  "leitura_critica": "O talk é demonstração interna, e o próprio palestrante diz que os casos não estão em produção e usam dados falsos. Os 96% vêm de sete cartões em testes iniciais, sem tamanho de amostra nem comparação com um classificador treinado. A consulta de recrutamento usa 117 currículos sintéticos focados em ML, então acertar é fácil. Não há comparação de qualidade com embeddings mais reranker, nem custo de rodar o modelo sobre milhões de linhas. Também há viés de avaliar currículos por IA sem auditoria de justiça. O modelo vem de um fornecedor que o evento promove.",
+  "acoes": [
+    "Liste as decisões do seu agente que são só um condicional (rotear, filtrar, escolher ação) e marque as que hoje usam um LLM grande.",
+    "Meça latência e custo por chamada dessas decisões e compare com um modelo pequeno que devolve uma probabilidade.",
+    "Escreva um eval com 30 a 50 frases reais e o cartão ou rota esperada, e rode a cada mudança de rota.",
+    "Inclua sempre uma saída 'nenhuma das opções' e teste frases fora do escopo para ver se o sistema volta ao chat."
+  ],
+  "numeros": [
+    {
+      "valor": "11.000",
+      "contexto": "organizações que usam as ferramentas da Workday",
+      "t": 12
+    },
+    {
+      "valor": "US$ 20",
+      "contexto": "por milhão de julgamentos do modelo",
+      "t": 441
+    },
+    {
+      "valor": "96%",
+      "contexto": "acerto na escolha do cartão (7 cartões, teste inicial)",
+      "t": 502
+    },
+    {
+      "valor": "2,3 s",
+      "contexto": "para julgar 117 currículos no DuckDB",
+      "t": 659
+    }
+  ],
+  "rotulo": "Modelo de decisão barato da interface ao banco de dados",
+  "objetivo": "desenhar um fluxo em que um modelo barato de decisão escolhe a ação na interface ou filtra registros em SQL antes de chamar um LLM",
+  "perguntas": [
+    {
+      "tipo": "lembrar",
+      "pergunta": "Que duas etapas formam o autocomplete de ações da Workday?",
+      "resposta": "Primeiro o modelo de decisão escolhe o cartão de ação pela intenção enquanto a pessoa digita. Depois o time do domínio define as perguntas que preenchem o cartão até a tarefa terminar."
+    },
+    {
+      "tipo": "aplicar",
+      "pergunta": "Você tem 5 mil tickets de suporte e quer achar os que falam de reembolso. Como usaria a ideia do talk sem montar banco vetorial?",
+      "resposta": "Colocar os tickets numa tabela (SQLite ou DuckDB), chamar um modelo barato como função que devolve a probabilidade de 'tratar de reembolso', ordenar pela nota e conferir uma amostra manualmente."
+    },
+    {
+      "tipo": "criticar",
+      "pergunta": "Que evidência falta para confiar nos 96% de acerto e na substituição de embeddings pelo modelo?",
+      "resposta": "Faltam tamanho da amostra, frases reais de produção, comparação com um classificador treinado e com embeddings mais reranker na mesma base, além de custo em escala. Os currículos eram sintéticos e os casos não estão em produção."
+    }
+  ],
+  "experimento": {
+    "titulo": "Filtro de currículos falsos como função SQL",
+    "minutos": 30,
+    "precisa": "Python, DuckDB (pip install duckdb) e chave de API de um modelo pequeno (Claude Haiku ou equivalente)",
+    "passos": [
+      "Peça a um LLM 30 mini-currículos fictícios, metade de ML e metade de outras áreas, e salve numa tabela do DuckDB.",
+      "Registre uma função Python no DuckDB que envia o texto e a pergunta ao modelo e devolve uma nota de 0 a 1 para 'qualificado para trabalho de ML'.",
+      "Rode SELECT nome, nota(texto) AS p FROM curriculos ORDER BY p DESC LIMIT 5 e anote o tempo total.",
+      "Troque a pergunta por uma adversarial, como 'qualificado para encanamento', e veja se as notas caem."
+    ],
+    "sucesso": "Os currículos de ML ficam no topo na primeira consulta e as notas caem na pergunta adversarial. Você anotou tempo e custo da consulta."
+  },
+  "consolidado_em": "2026-11-29T10:14:48+00:00"
+}

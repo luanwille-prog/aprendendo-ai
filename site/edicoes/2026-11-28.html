@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Modelos de decisão na interface, no banco e no juiz · Aprendendo AI</title>
+<meta name="description" content="Resumos diários dos talks do canal AI Engineer, explicados no estilo Quadro Anotado.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/atom+xml" title="Aprendendo AI: edições" href="../feed.xml">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("tema");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;500;700;900&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Kalam:wght@400;700&display=swap">
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body class="pg-edicao">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo wrap">
+  <a class="marca" href="../index.html">Aprendendo <span>AI</span></a>
+  <nav class="topo-links" aria-label="Navegação principal">
+    <a href="../index.html#edicoes" aria-current="page">Edições</a>
+    <a href="../talks.html">Talks</a>
+    <a href="../glossario.html">Glossário</a>
+    <button type="button" class="tema-botao js-only" aria-label="Tema de cores: automático">◐</button>
+  </nav>
+</header>
+<main id="conteudo" class="wrap" tabindex="-1">
+<div class="edicao" id="e-2026-11-28">
+  <div class="edicao-corpo">
+  <header class="edicao-head">
+    <nav class="paginacao-topo" aria-label="Edições vizinhas">
+<a rel="prev" href="2026-11-27.html">← 27 nov</a>      <a href="../index.html#edicoes">Todas as edições</a>
+    </nav>
+    <h1 class="h-edicao">Modelos de decisão na interface, no banco e no juiz</h1>
+    <p class="meta">Talks de sábado, 28 nov 2026 · 2 talks · ≈ 10 min de leitura</p>
+<p class="abertura">Os dois talks levam o modelo de decisão barato para lugares novos. A Workday usa um para escolher o cartão de ação enquanto a pessoa digita e para dar nota a currículos dentro de uma consulta SQL. A ZoomInfo mostra que o juiz LLM dela acertava só 65% e o troca por sete perguntas sim/não sobre os recibos da execução, testadas em modo sombra. Você sai sabendo auditar um juiz antes de confiar nele e onde um modelo de uma passada substitui uma chamada de LLM.</p>    <div class="plano card">
+      <div class="plano-txt">
+        <p class="rotulo-mao">Hoje você vai conseguir</p>
+        <ul class="acoes"><li>desenhar um fluxo em que um modelo barato de decisão escolhe a ação na interface ou filtra registros em SQL antes de chamar um LLM</li><li>reescrever um juiz LLM genérico como uma lista de perguntas sim/não respondidas a partir dos registros de execução do agente</li></ul>
+      </div>
+      <a class="botao plano-cta" href="#v-5hhlNHRVxB4">Começar · ≈ 10 min <span aria-hidden="true">↓</span></a>
+    </div>
+  </header>
+
+    <details class="indice card" id="indice" open>
+      <summary class="indice-titulo">Ordem de leitura <span class="muted">(2)</span></summary>
+      <div class="indice-progresso">
+        <span class="progresso" data-ids="5hhlNHRVxB4 DQwcuXgAIA0" data-rotulo="essenciais"></span>
+      </div>
+      <p class="indice-grupo">Essenciais</p>
+      <ol><li data-id="5hhlNHRVxB4"><a href="#v-5hhlNHRVxB4"><span class="ind-t">Modelo de decisão barato da interface ao banco de dados</span><span class="ind-min">5 min</span></a></li><li data-id="DQwcuXgAIA0"><a href="#v-DQwcuXgAIA0"><span class="ind-t">Por que seu juiz LLM também alucina</span><span class="ind-min">5 min</span></a></li></ol>
+      <p class="indice-atalhos js-only"><button type="button" class="abrir-atalhos">Atalhos de teclado <kbd>?</kbd></button></p>
+    </details>
+
+    <div class="talks">
+<article class="video essencial" id="v-5hhlNHRVxB4" data-tema="produto" data-n="1" data-total="2" aria-labelledby="t-5hhlNHRVxB4">
+  <header class="sec-head">
+    <span class="step" aria-hidden="true">01</span>
+    <div class="sec-titulo">
+<p class="selo-essencial">essencial do dia<span>: Mostra dois usos concretos de um modelo de decisão fora do laço do agente: autocomplete de ações e filtro como função SQL.</span></p>      <h2 id="t-5hhlNHRVxB4">Modelo de decisão barato da interface ao banco de dados</h2>
+      <p class="titulo-original" lang="en">Autocomplete for Actions: System One from the UI to the DB</p>
+      <p class="tese">Um modelo barato que devolve rótulo e probabilidade resolve decisões rápidas na interface e filtros em massa no banco, sem chamar um LLM.</p>
+      <p class="selo-estudado" aria-hidden="true">estudado ✓</p>
+    </div>
+  </header>
+
+  <div class="chips">
+    <a class="chip chip-tema" href="../trilhas/produto.html">Produto<span class="sr">: ver a trilha do tema</span></a>
+    <span class="chip">≈ 5 min de leitura</span>
+    <span class="chip" role="img" aria-label="Complexidade 3 de 5">nível ●●●○○</span>
+<span class="chip">Scott Roberts, Workday</span>    <a class="chip chip-link" href="https://www.youtube.com/watch?v=5hhlNHRVxB4" target="_blank" rel="noopener" data-yt="5hhlNHRVxB4" data-t="0"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>Assistir (12:26)</a>
+  </div>
+
+<p class="objetivo"><span class="objetivo-rotulo">Depois deste talk você consegue</span> desenhar um fluxo em que um modelo barato de decisão escolhe a ação na interface ou filtra registros em SQL antes de chamar um LLM</p>
+  <section class="card resumo">
+    <h3>Em 3 frases</h3>
+<p>A Workday separa tarefas rápidas, como ver o holerite, de tarefas que exigem muitos dados. Chamar um LLM em cada passo do agente custa caro e demora, então ela usa um modelo de decisão (o nome sai errado na legenda automática) que responde em milissegundos.</p><p>Na interface, o modelo escolhe o cartão de ação certo enquanto a pessoa digita. Em testes iniciais com sete cartões e a opção de seguir no chat, o acerto foi de 96%, a cerca de 20 dólares por milhão de julgamentos.</p><p>No recrutamento, o modelo vira uma função SQL dentro do DuckDB que dá uma nota a cada currículo. Isso dispensa embeddings, banco vetorial e reranker: 117 registros foram julgados em 2,3 segundos.</p>  </section>
+
+  <section class="antes-de-ler">
+    <h3 class="rotulo-mao">Antes de ler</h3>
+    <ul class="termos">
+      <li><a href="#a-5hhlNHRVxB4-system-2-thinking"><strong>System 2 thinking</strong> <span>pensamento lento e deliberado</span> <em>analogia abaixo</em></a></li>
+<li><a href="../glossario.html#g-decision-model"><strong>Decision model</strong> <span>modelo barato que devolve rótulo e probabilidade</span> <em>analogia no glossário</em></a></li><li><a href="../glossario.html#g-system-1-model"><strong>System 1 model</strong> <span>modelo System 1, que responde em uma única passada pela rede</span></a></li><li><a href="../glossario.html#g-agent-loop"><strong>Agent loop</strong> <span>ciclo do agente</span> <em>analogia no glossário</em></a></li><li><a href="../glossario.html#g-model-routing"><strong>Model routing</strong> <span>roteamento de modelos</span> <em>analogia no glossário</em></a></li><li><a href="../glossario.html#g-eval"><strong>Eval</strong> <span>avaliação</span> <em>analogia no glossário</em></a></li>    </ul>
+    <details class="mais-termos">
+      <summary>Mais 2 termos</summary>
+      <ul class="termos"><li><a href="../glossario.html#g-embedding"><strong>Embedding</strong> <span>vetor que representa o sentido do texto</span> <em>analogia no glossário</em></a></li><li><a href="../glossario.html#g-re-ranker"><strong>Re-ranker</strong> <span>modelo que reordena candidatos e escolhe os melhores</span> <em>analogia no glossário</em></a></li></ul>
+    </details>
+  </section>
+
+  <div class="ideias">
+<div class="ideia">
+  <div class="ideia-texto">
+    <h3>LLM em cada passo é inteligência demais</h3>
+    <p>O laço de agente chama um LLM para decidir, rodar ferramenta e julgar o resultado. Cada chamada é um pensamento lento e caro (System 2), quando muitas decisões são só um condicional. Scott propõe um modelo rápido, barato e generalista para esses pontos.</p>
+  </div>
+  <figure class="shot" style="--tilt: -0.6deg">
+    <a class="ampliar" href="../img/5hhlNHRVxB4/0.jpg" data-legenda="Cada seta do laço do agente é uma chamada de LLM cara."><img src="../img/5hhlNHRVxB4/0.jpg" alt="Slide &#39;The basic agent loop&#39;: User request, DECIDE, Tool runs, JUDGE, DECIDE, Answer. Cada bloco dourado marcado &#39;LLM call today&#39;." loading="lazy" decoding="async" width="1280" height="720"><span class="sr"> (ampliar imagem)</span></a>
+    <figcaption><span>Cada seta do laço do agente é uma chamada de LLM cara.</span><a class="minuto" href="https://www.youtube.com/watch?v=5hhlNHRVxB4&amp;t=74s" target="_blank" rel="noopener" data-yt="5hhlNHRVxB4" data-t="74" aria-label="Assistir a partir de 01:14"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>01:14</a></figcaption>
+  </figure>
+</div><div class="ideia">
+  <div class="ideia-texto">
+    <h3>Sem classificador treinado, funcionou de saída</h3>
+    <p>Um classificador tradicional pede conjunto de ouro, treino e retreino a cada dado novo. O modelo de decisão generalizou para a pergunta da equipe sem treino. No exemplo do peixe, a pergunta &#39;um peixe é pet?&#39; dá 50/50, e dar mais contexto muda a probabilidade em cerca de 20 milissegundos.</p>
+  </div>
+  <figure class="shot" style="--tilt: 0.6deg">
+    <a class="ampliar" href="../img/5hhlNHRVxB4/1.jpg" data-legenda="Probabilidade muda com o contexto, sem treinar nada."><img src="../img/5hhlNHRVxB4/1.jpg" alt="Slide &#39;An artificial general classifier&#39;: classificador tradicional vs JEV, com cartões &#39;Is a fish a pet?&#39; e &#39;Did that step work? 0.9&#39;." loading="lazy" decoding="async" width="1280" height="720"><span class="sr"> (ampliar imagem)</span></a>
+    <figcaption><span>Probabilidade muda com o contexto, sem treinar nada.</span><a class="minuto" href="https://www.youtube.com/watch?v=5hhlNHRVxB4&amp;t=225s" target="_blank" rel="noopener" data-yt="5hhlNHRVxB4" data-t="225" aria-label="Assistir a partir de 03:45"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>03:45</a></figcaption>
+  </figure>
+</div><div class="ideia">
+  <div class="ideia-texto">
+    <h3>Autocomplete que prevê a ação inteira</h3>
+    <p>Enquanto a pessoa digita, o modelo infere a intenção e abre o cartão certo: holerite, reunião, busca de pessoa. A mesma cadência do type-ahead permite reagir a cada palavra, algo inviável com LLM. Um time de domínio decide depois quais perguntas preencher no cartão.</p>
+  </div>
+  <figure class="shot" style="--tilt: -0.6deg">
+    <a class="ampliar" href="../img/5hhlNHRVxB4/2.jpg" data-legenda="A interface muda a cada palavra digitada, guiada pela intenção."><img src="../img/5hhlNHRVxB4/2.jpg" alt="Demo: &#39;I need to take time off next week on wednesday for jury duty&#39; digitado, com cartão &#39;Request leave&#39; e calendário de novembro de 2026." loading="lazy" decoding="async" width="1280" height="720"><span class="sr"> (ampliar imagem)</span></a>
+    <figcaption><span>A interface muda a cada palavra digitada, guiada pela intenção.</span><a class="minuto" href="https://www.youtube.com/watch?v=5hhlNHRVxB4&amp;t=349s" target="_blank" rel="noopener" data-yt="5hhlNHRVxB4" data-t="349" aria-label="Assistir a partir de 05:49"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>05:49</a></figcaption>
+  </figure>
+</div>    <details class="mais-ideias">
+      <summary>Mais 2 ideias deste talk</summary>
+<div class="ideia">
+  <div class="ideia-texto">
+    <h3>Eval antes de aceitar um novo cartão</h3>
+    <p>Antes de fazer merge de um cartão, a equipe roda um eval para checar se ele colide com os outros. No teste inicial havia sete cartões mais a opção de continuar no chat quando nenhum serve, com 96% de acerto.</p>
+  </div>
+  <figure class="shot" style="--tilt: -0.6deg">
+    <a class="ampliar" href="../img/5hhlNHRVxB4/3.jpg" data-legenda="O eval impede que cartões novos roubem a intenção dos antigos."><img src="../img/5hhlNHRVxB4/3.jpg" alt="Slide &#39;Two questions, then the right screen&#39;: cartão escolhido com Request time off 94%, Time-off balance 3%, Book a meeting 1%, Just chat 2%." loading="lazy" decoding="async" width="1280" height="720"><span class="sr"> (ampliar imagem)</span></a>
+    <figcaption><span>O eval impede que cartões novos roubem a intenção dos antigos.</span><a class="minuto" href="https://www.youtube.com/watch?v=5hhlNHRVxB4&amp;t=472s" target="_blank" rel="noopener" data-yt="5hhlNHRVxB4" data-t="472" aria-label="Assistir a partir de 07:52"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>07:52</a></figcaption>
+  </figure>
+</div><div class="ideia">
+  <div class="ideia-texto">
+    <h3>O modelo como função SQL no DuckDB</h3>
+    <p>Em vez de embedding, banco vetorial e reranker, o time põe os currículos numa tabela e chama o modelo como função no SELECT, com ORDER BY na nota. Na consulta adversarial sobre &#39;encanamento&#39;, as notas ficaram muito baixas, mesmo com a palavra pipeline nos currículos.</p>
+  </div>
+  <figure class="shot" style="--tilt: 0.6deg">
+    <a class="ampliar" href="../img/5hhlNHRVxB4/4.jpg" data-legenda="A nota de relevância vira uma coluna ordenável no SQL."><img src="../img/5hhlNHRVxB4/4.jpg" alt="Editor SQL no DuckDB: SELECT com jev_noul(resume_body, pergunta) e ORDER BY score DESC LIMIT 5, ao lado do terminal do jev_shell." loading="lazy" decoding="async" width="1280" height="720"><span class="sr"> (ampliar imagem)</span></a>
+    <figcaption><span>A nota de relevância vira uma coluna ordenável no SQL.</span><a class="minuto" href="https://www.youtube.com/watch?v=5hhlNHRVxB4&amp;t=595s" target="_blank" rel="noopener" data-yt="5hhlNHRVxB4" data-t="595" aria-label="Assistir a partir de 09:55"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>09:55</a></figcaption>
+  </figure>
+</div>    </details>
+  </div>
+
+  <div class="nums">
+    <a class="num" href="https://www.youtube.com/watch?v=5hhlNHRVxB4&amp;t=12s" target="_blank" rel="noopener" data-yt="5hhlNHRVxB4" data-t="12"><strong>11.000</strong><span>organizações que usam as ferramentas da Workday</span><span class="num-t"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>00:12<span class="sr">, assistir neste minuto</span></span></a>
+    <a class="num" href="https://www.youtube.com/watch?v=5hhlNHRVxB4&amp;t=441s" target="_blank" rel="noopener" data-yt="5hhlNHRVxB4" data-t="441"><strong>US$ 20</strong><span>por milhão de julgamentos do modelo</span><span class="num-t"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>07:21<span class="sr">, assistir neste minuto</span></span></a>
+    <a class="num" href="https://www.youtube.com/watch?v=5hhlNHRVxB4&amp;t=502s" target="_blank" rel="noopener" data-yt="5hhlNHRVxB4" data-t="502"><strong>96%</strong><span>acerto na escolha do cartão (7 cartões, teste inicial)</span><span class="num-t"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>08:22<span class="sr">, assistir neste minuto</span></span></a>
+    <a class="num" href="https://www.youtube.com/watch?v=5hhlNHRVxB4&amp;t=659s" target="_blank" rel="noopener" data-yt="5hhlNHRVxB4" data-t="659"><strong>2,3 s</strong><span>para julgar 117 currículos no DuckDB</span><span class="num-t"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>10:59<span class="sr">, assistir neste minuto</span></span></a>
+  </div>
+
+  <div class="casper" id="a-5hhlNHRVxB4-system-2-thinking">
+    <span class="tag">analogia</span>
+    <p class="analogia"><strong>System 2 thinking (pensamento lento e deliberado).</strong> System 2 thinking é como fazer uma conta de divisão longa no caderno, linha por linha, enquanto dizer quanto é 2 mais 2 sai na hora sem pensar.</p>
+    <ol class="passos"><li>Pessoas têm dois jeitos de pensar. Um é rápido e automático, como reconhecer um rosto. O outro é lento e cuidadoso, como planejar uma viagem.</li><li>O psicólogo Daniel Kahneman chamou o jeito rápido de System 1 (sistema 1) e o jeito lento de System 2 (sistema 2). O System 2 gasta mais esforço e mais tempo.</li><li>Em IA, um LLM (modelo de linguagem grande) que gera texto passo a passo e raciocina antes de responder faz o papel do System 2. Cada resposta consome muitos tokens, custa dinheiro e leva segundos.</li><li>Num agente de IA, o laço pede uma chamada de LLM para decidir, rodar ferramentas e julgar o resultado. Se toda etapa usa System 2, o agente fica lento e caro.</li><li>No talk, a Workday guarda o System 2 para tarefas difíceis e usa um modelo de decisão rápido nas escolhas simples, que no fundo são só um condicional.</li></ol>
+<p class="pre">Ajuda saber antes: <a href="../glossario.html#g-llm">LLM</a>, <a href="../glossario.html#g-agente-de-ia">Agente de IA</a>, <a href="../glossario.html#g-token">Token</a></p>  </div>
+
+  <div class="casper critica">
+    <span class="tag">leitura crítica</span>
+    <p>O talk é demonstração interna, e o próprio palestrante diz que os casos não estão em produção e usam dados falsos. Os 96% vêm de sete cartões em testes iniciais, sem tamanho de amostra nem comparação com um classificador treinado. A consulta de recrutamento usa 117 currículos sintéticos focados em ML, então acertar é fácil. Não há comparação de qualidade com embeddings mais reranker, nem custo de rodar o modelo sobre milhões de linhas. Também há viés de avaliar currículos por IA sem auditoria de justiça. O modelo vem de um fornecedor que o evento promove.</p>
+  </div>
+
+  <section class="card autoteste">
+    <h3>Teste você mesmo</h3>
+    <p class="muted">Responda de cabeça antes de abrir. Lembrar com esforço é o que fixa.</p>
+    <ol class="perguntas">
+      <li><span class="tipo">lembrar</span> Que duas etapas formam o autocomplete de ações da Workday?
+        <details class="resposta"><summary>Ver resposta</summary><p>Primeiro o modelo de decisão escolhe o cartão de ação pela intenção enquanto a pessoa digita. Depois o time do domínio define as perguntas que preenchem o cartão até a tarefa terminar.</p></details>
+      </li>
+      <li><span class="tipo">aplicar</span> Você tem 5 mil tickets de suporte e quer achar os que falam de reembolso. Como usaria a ideia do talk sem montar banco vetorial?
+        <details class="resposta"><summary>Ver resposta</summary><p>Colocar os tickets numa tabela (SQLite ou DuckDB), chamar um modelo barato como função que devolve a probabilidade de &#39;tratar de reembolso&#39;, ordenar pela nota e conferir uma amostra manualmente.</p></details>
+      </li>
+      <li><span class="tipo">criticar</span> Que evidência falta para confiar nos 96% de acerto e na substituição de embeddings pelo modelo?
+        <details class="resposta"><summary>Ver resposta</summary><p>Faltam tamanho da amostra, frases reais de produção, comparação com um classificador treinado e com embeddings mais reranker na mesma base, além de custo em escala. Os currículos eram sintéticos e os casos não estão em produção.</p></details>
+      </li>
+    </ol>
+  </section>
+
+  <div class="casper experimento">
+    <span class="tag">experimente · 30 min</span>
+    <p class="exp-titulo"><strong>Filtro de currículos falsos como função SQL</strong></p>
+    <p class="muted">Você precisa de: Python, DuckDB (pip install duckdb) e chave de API de um modelo pequeno (Claude Haiku ou equivalente)</p>
+    <ol class="passos"><li>Peça a um LLM 30 mini-currículos fictícios, metade de ML e metade de outras áreas, e salve numa tabela do DuckDB.</li><li>Registre uma função Python no DuckDB que envia o texto e a pergunta ao modelo e devolve uma nota de 0 a 1 para &#39;qualificado para trabalho de ML&#39;.</li><li>Rode SELECT nome, nota(texto) AS p FROM curriculos ORDER BY p DESC LIMIT 5 e anote o tempo total.</li><li>Troque a pergunta por uma adversarial, como &#39;qualificado para encanamento&#39;, e veja se as notas caem.</li></ol>
+    <p><strong>Deu certo se:</strong> Os currículos de ML ficam no topo na primeira consulta e as notas caem na pergunta adversarial. Você anotou tempo e custo da consulta.</p>
+  </div>
+
+  <section class="card painel">
+    <h3>O que fazer com isso</h3>
+    <ul class="acoes"><li>Liste as decisões do seu agente que são só um condicional (rotear, filtrar, escolher ação) e marque as que hoje usam um LLM grande.</li><li>Meça latência e custo por chamada dessas decisões e compare com um modelo pequeno que devolve uma probabilidade.</li><li>Escreva um eval com 30 a 50 frases reais e o cartão ou rota esperada, e rode a cada mudança de rota.</li><li>Inclua sempre uma saída &#39;nenhuma das opções&#39; e teste frases fora do escopo para ver se o sistema volta ao chat.</li></ul>
+  </section>
+
+  <section class="relacionados">
+    <h3 class="rotulo-mao">Conversa com outros talks</h3>
+    <ul>
+<li><span class="relacao">complementa</span> <a href="../edicoes/2026-11-27.html#v-K5_ST-kMrvY">Quando trocar o LLM por um modelo de decisão</a> <span class="muted">· Leva o modelo de decisão da Glean para a interface e para dentro do banco, como função SQL que ordena registros.</span></li><li><a href="../edicoes/2026-11-27.html#v-cYcYfM9Mvwo">Modelos System 1 e LLMs juntos em agentes</a> <span class="muted">· 27 nov · em comum: Decision model, System 1 model, System 2 thinking</span></li><li><a href="../edicoes/2026-11-27.html#v-K5_ST-kMrvY">Quando trocar o LLM por um modelo de decisão</a> <span class="muted">· 27 nov · em comum: Decision model, Model routing, Re-ranker</span></li><li><a href="../edicoes/2026-11-10.html#v-hFNbPmzzcEs">Modelos de decisão recursivos no lugar de LLMs</a> <span class="muted">· 10 nov · em comum: Decision model, System 2 thinking</span></li>    </ul>
+  </section>
+
+  <footer class="talk-fim">
+    <div class="talk-acoes">
+      <label class="estudei js-only"><input type="checkbox" data-id="5hhlNHRVxB4"> <span class="estudei-txt">Marquei como estudado</span><span class="sr">: <span lang="en">Autocomplete for Actions: System One from the UI to the DB</span></span></label>
+      <details class="levo js-only" data-levo="5hhlNHRVxB4">
+        <summary>O que eu levo deste talk</summary>
+        <label class="sr" for="nota-5hhlNHRVxB4">O que eu levo deste talk (fica só neste aparelho)</label>
+        <textarea id="nota-5hhlNHRVxB4" data-nota="5hhlNHRVxB4" rows="2" placeholder="Uma frase com as suas palavras. Fica salva só neste aparelho."></textarea>
+      </details>
+    </div>
+    <div class="talk-nav">
+      <a class="voltar-indice" href="#indice">↑ Índice</a>
+      <a class="proximo" href="#v-DQwcuXgAIA0">Próximo <span>Por que seu juiz LLM também alucina</span> <span aria-hidden="true">↓</span></a>
+    </div>
+  </footer>
+</article><article class="video essencial" id="v-DQwcuXgAIA0" data-tema="evals" data-n="2" data-total="2" aria-labelledby="t-DQwcuXgAIA0">
+  <header class="sec-head">
+    <span class="step" aria-hidden="true">02</span>
+    <div class="sec-titulo">
+<p class="selo-essencial">essencial do dia<span>: Ensina a medir o próprio juiz contra rótulos conferidos à mão e a trocá-lo com evidência de produção, num método que serve para qualquer eval.</span></p>      <h2 id="t-DQwcuXgAIA0">Por que seu juiz LLM também alucina</h2>
+      <p class="titulo-original" lang="en">Your LLM Judge Is Hallucinating Too</p>
+      <p class="tese">Um juiz LLM tende a crer no relato do agente. Perguntas sim/não sobre os recibos da execução medem melhor, mais rápido e mais barato.</p>
+      <p class="selo-estudado" aria-hidden="true">estudado ✓</p>
+    </div>
+  </header>
+
+  <div class="chips">
+    <a class="chip chip-tema" href="../trilhas/evals.html">Evals<span class="sr">: ver a trilha do tema</span></a>
+    <span class="chip">≈ 5 min de leitura</span>
+    <span class="chip" role="img" aria-label="Complexidade 3 de 5">nível ●●●○○</span>
+<span class="chip">Brian Kennedy, ZoomInfo</span>    <a class="chip chip-link" href="https://www.youtube.com/watch?v=DQwcuXgAIA0" target="_blank" rel="noopener" data-yt="DQwcuXgAIA0" data-t="0"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>Assistir (11:44)</a>
+  </div>
+
+<p class="objetivo"><span class="objetivo-rotulo">Depois deste talk você consegue</span> reescrever um juiz LLM genérico como uma lista de perguntas sim/não respondidas a partir dos registros de execução do agente</p>
+  <section class="card resumo">
+    <h3>Em 3 frases</h3>
+<p>A ZoomInfo viu um agente afirmar que agendou um e-mail que nunca foi enviado, e o juiz LLM aprovou o relato mesmo com os erros das ferramentas à vista.</p><p>Uma auditoria de 500 passos de produção mostrou que o juiz acertava só 65% das vezes e aceitava 118 passos que deveriam voltar para refazer.</p><p>Trocar a pergunta geral &#39;está bom?&#39; por sete perguntas sim/não respondidas por um modelo de decisão (Jev) pegou mais falhas de ferramenta, rodou 10 vezes mais rápido e custou 40 vezes menos em modo sombra.</p>  </section>
+
+  <section class="antes-de-ler">
+    <h3 class="rotulo-mao">Antes de ler</h3>
+    <ul class="termos">
+      <li><a href="#a-DQwcuXgAIA0-shadow-mode"><strong>Shadow mode</strong> <span>modo sombra</span> <em>analogia abaixo</em></a></li>
+<li><a href="../glossario.html#g-llm-as-a-judge"><strong>LLM-as-a-judge</strong> <span>modelo de linguagem usado para avaliar respostas</span> <em>analogia no glossário</em></a></li><li><a href="../glossario.html#g-receipts"><strong>Receipts</strong> <span>recibos (registros de cada execução do agente)</span></a></li><li><a href="../glossario.html#g-hallucination"><strong>Hallucination</strong> <span>alucinação</span> <em>analogia no glossário</em></a></li><li><a href="../glossario.html#g-agent-teams"><strong>Agent teams</strong> <span>times de agentes</span> <em>analogia no glossário</em></a></li><li><a href="../glossario.html#g-tool-calling"><strong>Tool calling</strong> <span>chamada de ferramentas por um agente</span> <em>analogia no glossário</em></a></li>    </ul>
+    <details class="mais-termos">
+      <summary>Mais 2 termos</summary>
+      <ul class="termos"><li><a href="../glossario.html#g-ground-truth"><strong>Ground truth</strong> <span>gabarito rotulado por especialistas</span> <em>analogia no glossário</em></a></li><li><a href="../glossario.html#g-decision-model"><strong>Decision model</strong> <span>modelo barato que devolve rótulo e probabilidade</span> <em>analogia no glossário</em></a></li></ul>
+    </details>
+  </section>
+
+  <div class="ideias">
+<div class="ideia">
+  <div class="ideia-texto">
+    <h3>O juiz acredita na história e ignora os recibos</h3>
+    <p>O agente relatou que agendou um e-mail, mas a ferramenta devolveu erro e ele nem tem ferramenta de envio. O juiz recebeu o resumo do agente e os resultados das ferramentas e escolheu o resumo, que era confiante e bem escrito. O mesmo vale para um revisor de código que lê a descrição do PR antes do diff.</p>
+  </div>
+  <figure class="shot" style="--tilt: -0.6deg">
+    <a class="ampliar" href="../img/DQwcuXgAIA0/0.jpg" data-legenda="O juiz viu os dois lados e aprovou o relato falso."><img src="../img/DQwcuXgAIA0/0.jpg" alt="Slide &#39;Why?&#39;: o relato do agente diz &#39;Scheduled and queued the personalized outreach email ... on Tuesday&#39;, sem coluna de resultados das ferramentas ao lado." loading="lazy" decoding="async" width="1280" height="720"><span class="sr"> (ampliar imagem)</span></a>
+    <figcaption><span>O juiz viu os dois lados e aprovou o relato falso.</span><a class="minuto" href="https://www.youtube.com/watch?v=DQwcuXgAIA0&amp;t=285s" target="_blank" rel="noopener" data-yt="DQwcuXgAIA0" data-t="285" aria-label="Assistir a partir de 04:45"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>04:45</a></figcaption>
+  </figure>
+</div><div class="ideia">
+  <div class="ideia-texto">
+    <h3>Medir o juiz antes de confiar nele</h3>
+    <p>A equipe pegou 500 passos reais, fez um modelo maior regradear cada um e conferiu à mão, criando um rótulo de referência. O juiz original acertou 65%, quase cara ou coroa. Aceitou 118 passos que deveriam voltar, mais de um em cada quatro aceitos. O erro mais comum era o agente dizer que fez algo que nenhuma chamada de ferramenta fez.</p>
+  </div>
+  <figure class="shot" style="--tilt: 0.6deg">
+    <a class="ampliar" href="../img/DQwcuXgAIA0/1.jpg" data-legenda="A auditoria contra rótulos conferidos à mão expõe o juiz."><img src="../img/DQwcuXgAIA0/1.jpg" alt="Slide: juiz acertou 65% dos 500 passos; aceitou 118 trabalhos ruins (mais de 1 em cada 4 aceitos). Erro comum: relatar ação sem chamada de ferramenta." loading="lazy" decoding="async" width="1280" height="720"><span class="sr"> (ampliar imagem)</span></a>
+    <figcaption><span>A auditoria contra rótulos conferidos à mão expõe o juiz.</span><a class="minuto" href="https://www.youtube.com/watch?v=DQwcuXgAIA0&amp;t=250s" target="_blank" rel="noopener" data-yt="DQwcuXgAIA0" data-t="250" aria-label="Assistir a partir de 04:10"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>04:10</a></figcaption>
+  </figure>
+</div><div class="ideia">
+  <div class="ideia-texto">
+    <h3>Sete perguntas sim/não em uma chamada</h3>
+    <p>Em vez de ajustar o prompt para cada tipo de trabalho, eles fazem as mesmas perguntas pequenas em todo passo, respondíveis só com os recibos. O modelo recebe instruções, entrada, chamadas de ferramenta com sucesso ou falha e o relato do agente. Devolve uma escolha (aceitar, refazer ou parar) e sete respostas que explicam o porquê e viram feedback para o agente.</p>
+  </div>
+  <figure class="shot" style="--tilt: -0.6deg">
+    <a class="ampliar" href="../img/DQwcuXgAIA0/2.jpg" data-legenda="A decisão sai de probabilidades, e as sete perguntas dão o motivo."><img src="../img/DQwcuXgAIA0/2.jpg" alt="Slide &#39;Facts in&#39; e &#39;1 choice&#39;: entradas são instruções, entrada, saída de ferramenta e relato do agente; escolha accept, redo ou stop; 7 perguntas sim/não." loading="lazy" decoding="async" width="1280" height="720"><span class="sr"> (ampliar imagem)</span></a>
+    <figcaption><span>A decisão sai de probabilidades, e as sete perguntas dão o motivo.</span><a class="minuto" href="https://www.youtube.com/watch?v=DQwcuXgAIA0&amp;t=440s" target="_blank" rel="noopener" data-yt="DQwcuXgAIA0" data-t="440" aria-label="Assistir a partir de 07:20"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>07:20</a></figcaption>
+  </figure>
+</div>    <details class="mais-ideias">
+      <summary>Mais 2 ideias deste talk</summary>
+<div class="ideia">
+  <div class="ideia-texto">
+    <h3>Limiares e plano B com juiz LLM</h3>
+    <p>No caso do e-mail, o modelo deu 0% para aceitar, 97% para refazer e 3% para parar, em cerca de 0,2 segundo contra 2,5 do juiz LLM. A regra usa a probabilidade de aceitar: 30% ou mais aceita, 5% ou menos refaz ou para, e o meio vai para o juiz LLM. Os cortes saíram dos 500 rótulos.</p>
+  </div>
+  <figure class="shot" style="--tilt: -0.6deg">
+    <a class="ampliar" href="../img/DQwcuXgAIA0/3.jpg" data-legenda="Duas faixas de corte e uma zona de dúvida que cai no juiz LLM."><img src="../img/DQwcuXgAIA0/3.jpg" alt="Slide &#39;O passo de abertura, julgado duas vezes&#39;: juiz LLM aceita; Jev dá accept 0.00, redo 0.97 e stop 0.03 para o passo do e-mail." loading="lazy" decoding="async" width="1280" height="720"><span class="sr"> (ampliar imagem)</span></a>
+    <figcaption><span>Duas faixas de corte e uma zona de dúvida que cai no juiz LLM.</span><a class="minuto" href="https://www.youtube.com/watch?v=DQwcuXgAIA0&amp;t=470s" target="_blank" rel="noopener" data-yt="DQwcuXgAIA0" data-t="470" aria-label="Assistir a partir de 07:50"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>07:50</a></figcaption>
+  </figure>
+</div><div class="ideia">
+  <div class="ideia-texto">
+    <h3>Modo sombra com 37.000 decisões</h3>
+    <p>Os dois juízes avaliaram cada passo, mas só o LLM valia. Em 728 passos com falha clara de ferramenta, o juiz LLM pegou 294 e o modelo de decisão pegou 623. No mesmo passo repetido 1.081 vezes, o LLM acusou a falha uma vez e o modelo 876 vezes. Foi 10 vezes mais rápido e 40 vezes mais barato.</p>
+  </div>
+  <figure class="shot" style="--tilt: 0.6deg">
+    <a class="ampliar" href="../img/DQwcuXgAIA0/4.jpg" data-legenda="No modo sombra, o modelo de decisão pegou o dobro das falhas."><img src="../img/DQwcuXgAIA0/4.jpg" alt="Slide modo sombra, 37.000 vereditos: em 728 passos com falha de ferramenta, juiz LLM pegou 294 e Jev 623; no passo de e-mail repetido 1.081 vezes, 1 e 876." loading="lazy" decoding="async" width="1280" height="720"><span class="sr"> (ampliar imagem)</span></a>
+    <figcaption><span>No modo sombra, o modelo de decisão pegou o dobro das falhas.</span><a class="minuto" href="https://www.youtube.com/watch?v=DQwcuXgAIA0&amp;t=560s" target="_blank" rel="noopener" data-yt="DQwcuXgAIA0" data-t="560" aria-label="Assistir a partir de 09:20"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>09:20</a></figcaption>
+  </figure>
+</div>    </details>
+  </div>
+
+  <div class="nums">
+    <a class="num" href="https://www.youtube.com/watch?v=DQwcuXgAIA0&amp;t=248s" target="_blank" rel="noopener" data-yt="DQwcuXgAIA0" data-t="248"><strong>65%</strong><span>acerto do juiz LLM nos 500 passos rotulados</span><span class="num-t"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>04:08<span class="sr">, assistir neste minuto</span></span></a>
+    <a class="num" href="https://www.youtube.com/watch?v=DQwcuXgAIA0&amp;t=248s" target="_blank" rel="noopener" data-yt="DQwcuXgAIA0" data-t="248"><strong>118</strong><span>passos aceitos que deveriam ter sido devolvidos</span><span class="num-t"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>04:08<span class="sr">, assistir neste minuto</span></span></a>
+    <a class="num" href="https://www.youtube.com/watch?v=DQwcuXgAIA0&amp;t=558s" target="_blank" rel="noopener" data-yt="DQwcuXgAIA0" data-t="558"><strong>623 vs 294</strong><span>falhas de ferramenta pegas: Jev contra juiz LLM</span><span class="num-t"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>09:18<span class="sr">, assistir neste minuto</span></span></a>
+    <a class="num" href="https://www.youtube.com/watch?v=DQwcuXgAIA0&amp;t=526s" target="_blank" rel="noopener" data-yt="DQwcuXgAIA0" data-t="526"><strong>37.000</strong><span>decisões coletadas em modo sombra</span><span class="num-t"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>08:46<span class="sr">, assistir neste minuto</span></span></a>
+  </div>
+
+  <div class="casper" id="a-DQwcuXgAIA0-shadow-mode">
+    <span class="tag">analogia</span>
+    <p class="analogia"><strong>Shadow mode (modo sombra).</strong> Shadow mode é como o motorista aprendiz que anota no caderno onde frearia, enquanto o instrutor dirige o carro de verdade.</p>
+    <ol class="passos"><li>Você tem um sistema novo e quer saber se ele é melhor que o atual, sem arriscar nada. Então você liga os dois ao mesmo tempo e só o antigo manda.</li><li>No shadow mode (modo sombra), o sistema novo recebe as mesmas entradas reais da produção e toma a decisão dele, mas essa decisão fica só gravada e não afeta o resultado.</li><li>Depois você compara as duas colunas de decisões. Os casos em que os dois discordam mostram onde o novo acerta ou erra mais que o antigo.</li><li>No talk, o juiz LLM e o modelo de decisão avaliaram cada passo do agente, mas só o juiz LLM valia. Isso gerou 37.000 decisões para analisar.</li><li>Em 728 passos com falha clara de ferramenta, o juiz LLM pegou 294 e o modelo novo pegou 623. Com esse dado, a equipe pôde trocar o juiz com evidência de produção.</li></ol>
+    <div class="fluxo" role="list" aria-label="Como funciona">
+      <div class="no" role="listitem"><strong>PASSO REAL DO AGENTE</strong><span>mesma entrada vai aos dois juízes</span></div>
+<span class="seta" aria-hidden="true">→</span>      <div class="no" role="listitem"><strong>JUIZ ATUAL DECIDE</strong><span>a decisão dele vale na execução</span></div>
+<span class="seta" aria-hidden="true">→</span>      <div class="no" role="listitem"><strong>JUIZ NOVO NA SOMBRA</strong><span>decide, mas só fica gravado</span></div>
+<span class="seta" aria-hidden="true">→</span>      <div class="no" role="listitem"><strong>COMPARAR DECISÕES</strong><span>olhar onde os dois discordam</span></div>
+<span class="seta" aria-hidden="true">→</span>      <div class="no fim" role="listitem"><strong>TROCA COM EVIDÊNCIA</strong><span>623 falhas pegas contra 294</span></div>
+    </div>
+<p class="pre">Ajuda saber antes: <a href="../glossario.html#g-eval">Eval</a>, <a href="../glossario.html#g-llm">LLM</a>, <a href="../glossario.html#g-agente-de-ia">Agente de IA</a></p>  </div>
+
+  <div class="casper critica">
+    <span class="tag">leitura crítica</span>
+    <p>O talk é de um engenheiro da ZoomInfo e apresenta o produto Agent Teams e o modelo de decisão deles, então há viés de vitrine. Os 500 rótulos vêm de um modelo maior mais checagem manual da própria equipe, sem medida de concordância. Os limiares foram calibrados nos mesmos 500 passos usados no teste. O modelo de decisão só teve confiança em cerca de 7 de cada 10 passos. Não há dados sobre falsos positivos no modo sombra, só sobre falhas pegas. O &#39;Jev&#39; aparece só pelo nome na legenda automática, sem detalhes de treino.</p>
+  </div>
+
+  <section class="card autoteste">
+    <h3>Teste você mesmo</h3>
+    <p class="muted">Responda de cabeça antes de abrir. Lembrar com esforço é o que fixa.</p>
+    <ol class="perguntas">
+      <li><span class="tipo">lembrar</span> Por que o juiz LLM aprovou o e-mail que nunca foi agendado?
+        <details class="resposta"><summary>Ver resposta</summary><p>Recebeu o relato do agente e os resultados das ferramentas, que mostravam erro, e confiou no relato, que era confiante e bem escrito.</p></details>
+      </li>
+      <li><span class="tipo">aplicar</span> Como você reescreveria um juiz &#39;este PR está bom?&#39; no estilo do talk?
+        <details class="resposta"><summary>Ver resposta</summary><p>Trocaria pela lista fixa de perguntas sim/não respondíveis só com evidência, como &#39;os testes rodaram e passaram?&#39; e &#39;a descrição bate com o diff?&#39;. Daria ao juiz o diff e os logs antes da descrição.</p></details>
+      </li>
+      <li><span class="tipo">criticar</span> Que limitações tornam os resultados de 10x mais rápido e 40x mais barato menos conclusivos?
+        <details class="resposta"><summary>Ver resposta</summary><p>Os rótulos de referência vieram da própria equipe, os limiares foram calibrados nos mesmos 500 passos do teste e não há dados de falsos positivos. O talk também é uma apresentação de produto da empresa.</p></details>
+      </li>
+    </ol>
+  </section>
+
+  <div class="casper experimento">
+    <span class="tag">experimente · 40 min</span>
+    <p class="exp-titulo"><strong>Juiz por perguntas sim/não contra juiz geral</strong></p>
+    <p class="muted">Você precisa de: Claude ou ChatGPT, 15 a 20 logs de agente seus e uma planilha</p>
+    <ol class="passos"><li>Escolha 15 a 20 logs de execução com resumo do agente e resultados de ferramentas, e rotule cada um à mão como aceitar ou refazer.</li><li>Peça a um LLM &#39;este trabalho está bom?&#39; e anote a resposta de cada log numa planilha.</li><li>Escreva cinco perguntas sim/não respondíveis só pelos resultados das ferramentas e peça ao LLM para responder cada uma e decidir aceitar ou refazer.</li><li>Compare as duas colunas com o seu rótulo e conte os acertos e as aprovações indevidas.</li></ol>
+    <p><strong>Deu certo se:</strong> Você tem a taxa de acerto dos dois juízes na planilha e sabe se as perguntas sim/não aprovaram menos trabalho falso.</p>
+  </div>
+
+  <section class="card painel">
+    <h3>O que fazer com isso</h3>
+    <ul class="acoes"><li>Escolha um julgamento feito por LLM no seu sistema (revisor de código, avaliador de eval) e reescreva como cinco a sete perguntas sim/não respondíveis só com a evidência.</li><li>Monte um conjunto de 50 a 100 passos reais, rotule à mão e meça quantas vezes seu juiz atual concorda com você.</li><li>Passe ao juiz os resultados das ferramentas antes do resumo do agente e compare a taxa de acerto nos mesmos passos.</li><li>Rode o novo juiz em paralelo ao antigo, sem deixá-lo decidir, e leia os casos em que os dois discordam.</li></ul>
+  </section>
+
+  <section class="relacionados">
+    <h3 class="rotulo-mao">Conversa com outros talks</h3>
+    <ul>
+<li><span class="relacao">aprofunda</span> <a href="../edicoes/2026-11-27.html#v-K5_ST-kMrvY">Quando trocar o LLM por um modelo de decisão</a> <span class="muted">· Aplica o modelo de decisão ao papel de juiz e mede, em 37.000 decisões de produção, quantas falhas ele pega a mais que o LLM.</span></li><li><a href="../edicoes/2026-10-18.html#v-q4WC4TowkBo">Ensine o agente a provar que terminou</a> <span class="muted">· 18 out · em comum: LLM-as-a-judge, Receipts</span></li><li><a href="../edicoes/2026-11-04.html#v-5UgnatzpZ9E">Provar que um agente de banco é seguro antes de liberar</a> <span class="muted">· 4 nov · em comum: LLM-as-a-judge, Shadow mode</span></li><li><a href="../edicoes/2026-11-27.html#v-cYcYfM9Mvwo">Modelos System 1 e LLMs juntos em agentes</a> <span class="muted">· 27 nov · em comum: Decision model, Tool calling</span></li>    </ul>
+  </section>
+
+  <footer class="talk-fim">
+    <div class="talk-acoes">
+      <label class="estudei js-only"><input type="checkbox" data-id="DQwcuXgAIA0"> <span class="estudei-txt">Marquei como estudado</span><span class="sr">: <span lang="en">Your LLM Judge Is Hallucinating Too</span></span></label>
+      <details class="levo js-only" data-levo="DQwcuXgAIA0">
+        <summary>O que eu levo deste talk</summary>
+        <label class="sr" for="nota-DQwcuXgAIA0">O que eu levo deste talk (fica só neste aparelho)</label>
+        <textarea id="nota-DQwcuXgAIA0" data-nota="DQwcuXgAIA0" rows="2" placeholder="Uma frase com as suas palavras. Fica salva só neste aparelho."></textarea>
+      </details>
+    </div>
+    <div class="talk-nav">
+      <a class="voltar-indice" href="#indice">↑ Índice</a>
+      <a class="proximo" href="#fim">Fechar a edição <span aria-hidden="true">↓</span></a>
+    </div>
+  </footer>
+</article>
+
+      <section class="fim-edicao card" id="fim" aria-labelledby="fim-titulo">
+        <h2 id="fim-titulo">Fim da edição</h2>
+        <span class="progresso" data-ids="5hhlNHRVxB4 DQwcuXgAIA0"></span>
+        <div class="revise">
+          <h3>Revise</h3>
+          <p class="muted">Uma pergunta de dias anteriores. Responda de cabeça antes de abrir: é a revisão espaçada que faz o conteúdo ficar.</p>
+          <ol class="perguntas">
+            <li><span class="tipo">ontem</span> O que diferencia um modelo System 1 de um LLM autorregressivo, segundo a palestrante?
+              <details class="resposta"><summary>Ver resposta</summary><p>O modelo System 1 faz uma única passada pelas entradas e gera uma saída para decidir. O LLM gera tokens um a um, o que leva mais tempo e custa mais.</p><p class="muted">Do talk <a href="../edicoes/2026-11-27.html#v-cYcYfM9Mvwo">Modelos System 1 e LLMs juntos em agentes</a>, edição de 27 nov.</p></details>
+            </li>
+            <li><span class="tipo">há 9 dias</span> O que o palestrante chama de interior suave em contraste com a fronteira irregular?
+              <details class="resposta"><summary>Ver resposta</summary><p>Abaixo da fronteira de capacidade o desempenho é uniforme. Se o modelo escreve React, escreve também Figma, JSON ou HTML com qualidade parecida.</p><p class="muted">Do talk <a href="../edicoes/2026-11-19.html#v-xRJMiaUoD_8">O lado doce da lição amarga: controle no vibe coding</a>, edição de 19 nov.</p></details>
+            </li>
+            <li><span class="tipo">há 30 dias</span> Como a Anthropic revisa tantas mudanças por dia?
+              <details class="resposta"><summary>Ver resposta</summary><p>O Claude faz a primeira revisão e tenta usar a mudança como um usuário, abrindo o navegador e rodando testes ponta a ponta e linters. Hooks corrigem o PR em loop e entregam evidências à pessoa.</p><p class="muted">Do talk <a href="../edicoes/2026-10-29.html#v-AnsXWH2_EBU">Verificar é o gargalo: 30 mil mudanças por dia na Anthropic</a>, edição de 29 out.</p></details>
+            </li>
+          </ol>
+        </div>
+        <p>Termos novos no glossário:
+<a href="../glossario.html#g-system-2-thinking">System 2 thinking</a>, <a href="../glossario.html#g-shadow-mode">Shadow mode</a>.
+        </p>
+        <nav class="paginacao" aria-label="Outras edições">
+<a rel="prev" href="2026-11-27.html"><span class="paginacao-dir">← Edição anterior</span><strong>Decisões baratas, LLM só onde precisa</strong><span class="muted">sexta, 27 nov 2026</span></a>          <a class="voltar" href="../index.html#edicoes"><span class="paginacao-dir">Todas as edições</span><strong>Voltar ao início</strong></a>
+        </nav>
+      </section>
+    </div>
+  </div>
+
+  <div class="progresso-leitura js-only" aria-hidden="true"><i></i></div>
+  <nav class="barra-leitura js-only" aria-label="Navegação da leitura" hidden>
+    <a href="#indice" class="bl-indice">Índice</a>
+    <span class="bl-pos" aria-live="off"></span>
+    <a href="#fim" class="bl-proximo">Próximo ↓</a>
+  </nav>
+</div>
+</main>
+<footer class="rodape wrap">
+  <p>Resumos em português dos talks do canal <a href="https://www.youtube.com/@aiDotEngineer" target="_blank" rel="noopener">AI Engineer<span class="sr"> (abre em nova aba)</span></a>. Atualizado em 29 nov 2026, 07:15. <a href="../status.html">Status da rotina</a> · <a href="../feed.xml">Assinar por RSS</a></p>
+</footer>
+<script src="../app.js" defer></script>
+</body>
+</html>
