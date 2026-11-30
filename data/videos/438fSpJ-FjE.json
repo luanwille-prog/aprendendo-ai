@@ -1,0 +1,214 @@
+{
+  "id": "438fSpJ-FjE",
+  "titulo": "Ontologies as Guardrails for Agents — Frank Coyle, UC Berkeley",
+  "titulo_curto": "Ontologies as Guardrails for Agents",
+  "palestrante": "Frank Coyle, UC Berkeley",
+  "url": "https://www.youtube.com/watch?v=438fSpJ-FjE",
+  "duracao": 1596,
+  "publicado_ts": 1795960807,
+  "edicao": "2026-11-29",
+  "tese": "O LLM raciocina por probabilidade; ontologias e validadores põem regras lógicas nos pontos do loop onde o agente chama ferramentas.",
+  "tldr": [
+    "O LLM não guarda fatos, ele opera num espaço de embeddings (vetores que representam significado) e por isso alucina. Para Coyle, o loop (ciclo de repetição) é o que dá ao agente poder de computação geral.",
+    "Se você desenha o loop como fluxo de dados, os pontos antes e depois de cada chamada de ferramenta viram lugares para guardrails (barreiras de proteção). Os hooks (gatilhos) do Claude Code expõem esses pontos sem mexer no código do agente.",
+    "Para definir as regras, Coyle propõe uma escada: glossário, taxonomia, ontologia, grafo de conhecimento e restrições. Pydantic, SHACL, SPARQL e SWRL fazem a validação."
+  ],
+  "tema": "agentes",
+  "complexidade": 3,
+  "ideias": [
+    {
+      "titulo": "O loop do agente por dentro",
+      "texto": "O código Python recebe o prompt, envia ao LLM junto com a lista de ferramentas e recebe de volta qual ferramenta usar e com quais parâmetros. O código executa a ferramenta e devolve o resultado ao modelo, que redige a resposta. O LLM só decide, quem age é o código.",
+      "t": 459,
+      "legenda": "O modelo só escolhe a ferramenta; o código em volta é quem executa.",
+      "print": "img/438fSpJ-FjE/0.jpg",
+      "descricao": "Slide 'The LOOP': LLM numa caixa com ferramentas (busca web, arquivos, bancos, APIs, código) e código executando; legenda sobre agentes obedecerem o LLM."
+    },
+    {
+      "titulo": "O loop como fluxo de dados",
+      "texto": "Separando o while loop em etapas, como num diagrama de fluxo de dados, aparecem pontos entre os passos. Ali entram as validações. Antes da ferramenta, você confere o formato da entrada. Depois, confere se o resultado faz sentido para o domínio. O stop reason (motivo da parada) indica se o modelo parou ou pediu uma ferramenta.",
+      "t": 587,
+      "legenda": "Os guardrails ficam entre os passos do loop, fora do modelo.",
+      "print": "img/438fSpJ-FjE/1.jpg",
+      "descricao": "Slide 'The Agent Loop Is a Data Flow': loop de 5 etapas (gather, reason, act, observe, update) em pipeline, com 'Guardrail Opportunities' entre elas."
+    },
+    {
+      "titulo": "Hooks como pontos de controle",
+      "texto": "O Claude Code dispara eventos como início de sessão, envio de prompt, pedido de permissão, pre-tool use e post-tool use. Você registra um hook para cada evento e roda sua checagem sem alterar o código do agente. Coyle avisa que a Anthropic muda esses eventos com o tempo.",
+      "t": 713,
+      "legenda": "Pre-tool use e post-tool use são os dois pontos onde um guardrail pode bloquear ou validar.",
+      "print": "img/438fSpJ-FjE/2.jpg",
+      "descricao": "Slide 'HOOKS = guardrail opportunities': eventos do Claude Code, com PreToolUse e PostToolUse destacados em laranja entre os pontos de checagem."
+    },
+    {
+      "titulo": "A escada até o guardrail",
+      "texto": "Antes de ter regras, é preciso concordar sobre os termos. A escada vai de glossário e sinônimos para taxonomia, depois ontologia com classes e atributos, depois grafo de conhecimento com os fatos e, por fim, as restrições. O exemplo do hot dog mostra que a definição precisa ser combinada antes de virar regra.",
+      "t": 935,
+      "legenda": "Guardrails ficam no topo; sem glossário combinado embaixo, as regras não se sustentam.",
+      "print": "img/438fSpJ-FjE/3.jpg",
+      "descricao": "Slide 'Information Hierarchy': pirâmide com taxonomia, ontologia, grafo de conhecimento e guardrails no topo, cada um com sua descrição à direita."
+    },
+    {
+      "titulo": "Quatro ferramentas, quatro perguntas",
+      "texto": "Pydantic verifica se o dado está bem formado, por exemplo um campo de reembolso que segue uma expressão regular. SHACL verifica se o JSON tem a forma esperada, com contagem mínima e máxima de campos. SPARQL consulta o grafo para checar se uma afirmação é verdadeira. SWRL escreve regras de política.",
+      "t": 1468,
+      "legenda": "Cada ferramenta cobre uma camada diferente da validação.",
+      "print": "img/438fSpJ-FjE/4.jpg",
+      "descricao": "Slide 'The Tools informs the guardrails': Pydantic (gate 1, taxonomia), SHACL e SPARQL (gate 2, ontologia e grafo), SWRL (deriva fatos da ontologia)."
+    }
+  ],
+  "conceitos": [
+    {
+      "nome": "Ontologia",
+      "traducao": "mapa de conceitos usado para etiquetar documentos",
+      "nivel": "intermediario",
+      "chave": "ontologia",
+      "analogia": "Uma ontologia é como o manual de organização de uma escola, que define o que é aluno, professor e turma e diz que todo aluno pertence a uma turma.",
+      "explicacao": [
+        "Ontologia (ontology) é um acordo escrito sobre quais coisas existem num assunto, o que cada uma significa e como elas se ligam. Pessoas e programas passam a usar os mesmos significados.",
+        "Ela define classes (tipos de coisa), atributos (características) e relações. Numa loja, Cliente e Pedido são classes, valor é um atributo de Pedido e \"fez\" liga Cliente a Pedido.",
+        "O talk cita a definição de Gruber, uma especificação formal de uma conceitualização compartilhada. Formal quer dizer que um programa consegue ler. Compartilhada quer dizer que o grupo concordou com os termos.",
+        "A ontologia descreve os tipos e as relações possíveis. Os fatos concretos, como \"Ana fez o pedido 42\", podem ficar num grafo de conhecimento (knowledge graph) que segue essa estrutura.",
+        "O LLM gera respostas por probabilidade. Um validador fora do modelo pode usar os termos da ontologia e regras explícitas para checar uma ação do agente. A ontologia sozinha não bloqueia nada, a checagem precisa rodar no código."
+      ],
+      "pre_requisitos": [
+        "LLM",
+        "Agente de IA"
+      ],
+      "desenho": null,
+      "no_glossario": false
+    },
+    {
+      "nome": "Neuro-simbólico",
+      "traducao": "rede neural combinada com representação simbólica, como código",
+      "nivel": "intermediario",
+      "chave": "neuro-simbólico",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Agent loop",
+      "traducao": "ciclo do agente",
+      "nivel": "basico",
+      "chave": "agent loop",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Hooks",
+      "traducao": "gatilhos determinísticos em pontos do fluxo do agente",
+      "nivel": "intermediario",
+      "chave": "hooks",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Hallucination",
+      "traducao": "alucinação",
+      "nivel": "basico",
+      "chave": "hallucination",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Knowledge graph",
+      "traducao": "grafo de conhecimento",
+      "nivel": "intermediario",
+      "chave": "knowledge graph",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": false
+    },
+    {
+      "nome": "Provenance",
+      "traducao": "proveniência (origem da informação)",
+      "nivel": "intermediario",
+      "chave": "provenance",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Guardrails de entrada e saída",
+      "traducao": "filtros antes e depois do modelo",
+      "nivel": "basico",
+      "chave": "guardrails de entrada e saída",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    }
+  ],
+  "leitura_critica": "O talk é conceitual e não traz demo de um agente bloqueado por uma ontologia, nem medição de quantos erros isso evita. O palestrante promove o OntoExplorer e o próprio site, e a ferramenta só sugere ontologias existentes. As afirmações sobre computabilidade do loop e sobre alucinação são simplificações. O custo de manter uma ontologia, que fez os sistemas especialistas encolherem, é minimizado. Os nomes SHACL, SPARQL e SWRL saem errados na legenda (Shackle, Sparkle, Swirl).",
+  "acoes": [
+    "Desenhe o loop do seu agente como fluxo de dados e marque os dois pontos onde uma checagem entraria, antes e depois da chamada de ferramenta.",
+    "Crie um modelo Pydantic para a saída de uma ferramenta sua e rejeite qualquer resposta do LLM que não passe nele.",
+    "Escreva um glossário de 10 termos do seu domínio, com sinônimos, antes de pensar em regras ou grafos."
+  ],
+  "numeros": [
+    {
+      "valor": "4.096",
+      "contexto": "números por embedding, pontos num espaço latente",
+      "t": 238
+    },
+    {
+      "valor": "12",
+      "contexto": "termos do FOAF relacionados no exemplo do OntoExplorer",
+      "t": 1184
+    },
+    {
+      "valor": "1983",
+      "contexto": "ano da West Coast Computer Fair em São Francisco",
+      "t": 13
+    }
+  ],
+  "rotulo": "Ontologias como guardrails para agentes",
+  "objetivo": "indicar em que pontos do loop de um agente colocar validações e qual ferramenta (Pydantic, SHACL ou SPARQL) usar em cada uma",
+  "perguntas": [
+    {
+      "tipo": "lembrar",
+      "pergunta": "Em que pontos do loop do agente Coyle sugere colocar guardrails e o que se checa em cada um?",
+      "resposta": "Antes da ferramenta, valida-se o formato da entrada. Depois, examina-se a saída para ver se respeita a semântica do domínio. No Claude Code isso corresponde aos hooks pre-tool use e post-tool use."
+    },
+    {
+      "tipo": "aplicar",
+      "pergunta": "Seu agente de suporte devolve um JSON de reembolso. Qual ferramenta checa o formato do campo valor e qual checa se o cliente existe no grafo?",
+      "resposta": "Pydantic ou SHACL checam formato e campos obrigatórios, como o padrão do valor. Para saber se o cliente existe e tem direito ao reembolso, consulta-se o grafo de conhecimento com SPARQL."
+    },
+    {
+      "tipo": "criticar",
+      "pergunta": "Que evidência falta para concluir que ontologias funcionam como guardrails para agentes e que lado do palestrante pode enviesar o argumento?",
+      "resposta": "Faltam medições de erros evitados e de custo de manutenção da ontologia. Os sistemas especialistas citados já falharam por escala. Coyle também divulga o OntoExplorer, o que pode favorecer a defesa do tema."
+    }
+  ],
+  "experimento": {
+    "titulo": "Guardrail pós-ferramenta com Pydantic",
+    "minutos": 25,
+    "precisa": "Python 3, pip install pydantic e um chat com Claude ou ChatGPT",
+    "passos": [
+      "Escolha uma tarefa simples, como gerar um JSON de reembolso com id, valor e motivo.",
+      "Escreva um modelo Pydantic com valor positivo, id em formato fixo (regex) e motivo de uma lista permitida.",
+      "Peça ao LLM 10 respostas em JSON, algumas com instruções para errar o formato, e valide cada uma com o modelo.",
+      "Registre quais falharam e qual regra as pegou."
+    ],
+    "sucesso": "O modelo rejeita todas as respostas fora do formato e você sabe dizer qual regra barrou cada uma."
+  },
+  "consolidado_em": "2026-11-30T10:16:00+00:00"
+}

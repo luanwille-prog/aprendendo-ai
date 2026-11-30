@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Limites para o agente e para quem trabalha com ele · Aprendendo AI</title>
+<meta name="description" content="Resumos diários dos talks do canal AI Engineer, explicados no estilo Quadro Anotado.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/atom+xml" title="Aprendendo AI: edições" href="../feed.xml">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("tema");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;500;700;900&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Kalam:wght@400;700&display=swap">
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body class="pg-edicao">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo wrap">
+  <a class="marca" href="../index.html">Aprendendo <span>AI</span></a>
+  <nav class="topo-links" aria-label="Navegação principal">
+    <a href="../index.html#edicoes" aria-current="page">Edições</a>
+    <a href="../talks.html">Talks</a>
+    <a href="../glossario.html">Glossário</a>
+    <button type="button" class="tema-botao js-only" aria-label="Tema de cores: automático">◐</button>
+  </nav>
+</header>
+<main id="conteudo" class="wrap" tabindex="-1">
+<div class="edicao" id="e-2026-11-29">
+  <div class="edicao-corpo">
+  <header class="edicao-head">
+    <nav class="paginacao-topo" aria-label="Edições vizinhas">
+<a rel="prev" href="2026-11-28.html">← 28 nov</a>      <a href="../index.html#edicoes">Todas as edições</a>
+    </nav>
+    <h1 class="h-edicao">Limites para o agente e para quem trabalha com ele</h1>
+    <p class="meta">Talks de domingo, 29 nov 2026 · 2 talks · ≈ 10 min de leitura</p>
+<p class="abertura">Os dois talks tratam de limites. Scott Tolinski usa uma pesquisa com devs para discutir o cansaço de programar com agentes e propõe regras de parada e menos tarefas em paralelo. Frank Coyle abre o loop (ciclo) do agente e mostra onde validar cada chamada de ferramenta, com regras apoiadas numa ontologia, um acordo escrito sobre os termos do domínio. Você vai aprender a definir limites para sua rotina e a escolher pontos de checagem no código em volta do modelo.</p>    <div class="plano card">
+      <div class="plano-txt">
+        <p class="rotulo-mao">Hoje você vai conseguir</p>
+        <ul class="acoes"><li>reconhecer os sinais de sobrecarga ao programar com agentes e montar regras pessoais de parada e de limite de agentes em paralelo</li><li>indicar em que pontos do loop de um agente colocar validações e qual ferramenta (Pydantic, SHACL ou SPARQL) usar em cada uma</li></ul>
+      </div>
+      <a class="botao plano-cta" href="#v-6zJIyE-Wy_8">Começar · ≈ 10 min <span aria-hidden="true">↓</span></a>
+    </div>
+  </header>
+
+    <details class="indice card" id="indice" open>
+      <summary class="indice-titulo">Ordem de leitura <span class="muted">(2)</span></summary>
+      <div class="indice-progresso">
+        <span class="progresso" data-ids="6zJIyE-Wy_8 438fSpJ-FjE" data-rotulo="essenciais"></span>
+      </div>
+      <p class="indice-grupo">Essenciais</p>
+      <ol><li data-id="6zJIyE-Wy_8"><a href="#v-6zJIyE-Wy_8"><span class="ind-t">O custo humano de programar com agentes de IA</span><span class="ind-min">5 min</span></a></li><li data-id="438fSpJ-FjE"><a href="#v-438fSpJ-FjE"><span class="ind-t">Ontologias como guardrails para agentes</span><span class="ind-min">5 min</span></a></li></ol>
+      <p class="indice-atalhos js-only"><button type="button" class="abrir-atalhos">Atalhos de teclado <kbd>?</kbd></button></p>
+    </details>
+
+    <div class="talks">
+<article class="video essencial" id="v-6zJIyE-Wy_8" data-tema="carreira-e-equipes" data-n="1" data-total="2" aria-labelledby="t-6zJIyE-Wy_8">
+  <header class="sec-head">
+    <span class="step" aria-hidden="true">01</span>
+    <div class="sec-titulo">
+<p class="selo-essencial">essencial do dia<span>: Reúne respostas de devs sobre sobrecarga e sugere limites que você pode testar na própria rotina, com dados autorrelatados.</span></p>      <h2 id="t-6zJIyE-Wy_8">O custo humano de programar com agentes de IA</h2>
+      <p class="titulo-original" lang="en">The True Cost of AI Coding</p>
+      <p class="tese">Programar com agentes cansa de um jeito novo, e só hábitos e sistemas de parada protegem sua atenção; força de vontade sozinha falha.</p>
+      <p class="selo-estudado" aria-hidden="true">estudado ✓</p>
+    </div>
+  </header>
+
+  <div class="chips">
+    <a class="chip chip-tema" href="../trilhas/carreira-e-equipes.html">Carreira e equipes<span class="sr">: ver a trilha do tema</span></a>
+    <span class="chip">≈ 5 min de leitura</span>
+    <span class="chip" role="img" aria-label="Complexidade 1 de 5">nível ●○○○○</span>
+<span class="chip">Scott Tolinski, Syntax</span>    <a class="chip chip-link" href="https://www.youtube.com/watch?v=6zJIyE-Wy_8" target="_blank" rel="noopener" data-yt="6zJIyE-Wy_8" data-t="0"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>Assistir (26:53)</a>
+  </div>
+
+<p class="objetivo"><span class="objetivo-rotulo">Depois deste talk você consegue</span> reconhecer os sinais de sobrecarga ao programar com agentes e montar regras pessoais de parada e de limite de agentes em paralelo</p>
+  <section class="card resumo">
+    <h3>Em 3 frases</h3>
+<p>Scott Tolinski, do podcast Syntax, cruzou sua própria experiência com uma pesquisa de mais de 4.000 devs e mostrou que prompts sem fim, pressão por entregar mais e agentes em paralelo trazem estresse, insônia e fadiga de decisão.</p><p>Os dados da pesquisa indicam que 52% passaram do horário planejado para parar, 71% sentem que precisam produzir mais só porque a IA permite e 63% sentem que suas habilidades de código diminuem.</p><p>Ele propõe hábitos concretos, como rodar menos agentes ao mesmo tempo, sair das telas, tirar o agente do celular nas folgas e usar status automático em vez de ficar conferindo, e admite que a evidência sobre produtividade com vários agentes é fraca.</p>  </section>
+
+  <section class="antes-de-ler">
+    <h3 class="rotulo-mao">Antes de ler</h3>
+    <ul class="termos">
+<li><a href="../glossario.html#g-coding-agent"><strong>Coding agent</strong> <span>agente de código</span> <em>analogia no glossário</em></a></li><li><a href="../glossario.html#g-carga-cognitiva"><strong>Carga cognitiva</strong> <span>cognitive overhead</span></a></li><li><a href="../glossario.html#g-slop"><strong>Slop</strong> <span>trabalho que parece pronto, sem raciocínio por trás</span> <em>analogia no glossário</em></a></li><li><a href="../glossario.html#g-variable-reward"><strong>Variable reward</strong> <span>recompensa variável, resultado imprevisível que estimula repetir a ação</span></a></li><li><a href="../glossario.html#g-decision-fatigue"><strong>Decision fatigue</strong> <span>fadiga de decisão</span></a></li><li><a href="../glossario.html#g-context-switching"><strong>Context switching</strong> <span>troca de contexto</span></a></li>    </ul>
+    <details class="mais-termos">
+      <summary>Mais 1 termo</summary>
+      <ul class="termos"><li><a href="../glossario.html#g-neuroplasticidade"><strong>Neuroplasticidade</strong> <span>capacidade do cérebro de fortalecer ou enfraquecer caminhos conforme o uso</span></a></li></ul>
+    </details>
+  </section>
+
+  <div class="ideias">
+<div class="ideia ideia-sem-print">
+  <div class="ideia-texto">
+    <h3>O ciclo do só mais um prompt</h3>
+    <p>O resultado de um prompt varia: às vezes acerta, às vezes quebra o layout. Essa incerteza funciona como recompensa variável, parecida com a de caixas de loot em jogos. O desejo de tentar mais uma vez empurra a sessão para a noite e prejudica o sono. Na pesquisa, 52% passaram do horário que tinham planejado para parar.</p>
+<p class="sem-print"><a class="minuto" href="https://www.youtube.com/watch?v=6zJIyE-Wy_8&amp;t=261s" target="_blank" rel="noopener" data-yt="6zJIyE-Wy_8" data-t="261" aria-label="Assistir a partir de 04:21"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>04:21</a> Mais da metade dos devs pesquisados passa do horário que planejou para parar.</p>  </div>
+</div><div class="ideia">
+  <div class="ideia-texto">
+    <h3>Pressão para produzir mais</h3>
+    <p>Como a IA torna possível entregar mais, 71% dos respondentes sentem que precisam produzir mais. Um respondente relata que a empresa passou a esperar uma entrega grande por dia e pune quem não aumentou a produtividade. A pressão vem da organização, dos colegas e das redes sociais, e apaga a fronteira entre trabalho e pausa.</p>
+  </div>
+  <figure class="shot" style="--tilt: 0.6deg">
+    <a class="ampliar" href="../img/6zJIyE-Wy_8/1.jpg" data-legenda="A maioria sente pressão para entregar mais só porque a IA permite."><img src="../img/6zJIyE-Wy_8/1.jpg" alt="Gráfico &#39;Feeling you should produce more because AI makes it possible&#39;, 71%: barras de 1 (never) a 5 (daily) com 195, 350, 513, 1190 e 1345." loading="lazy" decoding="async" width="1280" height="720"><span class="sr"> (ampliar imagem)</span></a>
+    <figcaption><span>A maioria sente pressão para entregar mais só porque a IA permite.</span><a class="minuto" href="https://www.youtube.com/watch?v=6zJIyE-Wy_8&amp;t=450s" target="_blank" rel="noopener" data-yt="6zJIyE-Wy_8" data-t="450" aria-label="Assistir a partir de 07:30"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>07:30</a></figcaption>
+  </figure>
+</div><div class="ideia">
+  <div class="ideia-texto">
+    <h3>Agentes em paralelo e fadiga de decisão</h3>
+    <p>Cada agente faz muitas perguntas. Com cinco rodando, o dev toma decisões o dia todo e fica exausto, mesmo se sentindo mais produtivo. Quem roda quatro ou mais agentes também relatou mais dificuldade para parar. Tolinski prefere focar em uma tarefa com um agente, porque trocar de contexto o faz abrir threads (conversas) laterais sem fim.</p>
+  </div>
+  <figure class="shot" style="--tilt: -0.6deg">
+    <a class="ampliar" href="../img/6zJIyE-Wy_8/2.jpg" data-legenda="Mostra a distribuição de agentes por pessoa e a origem da fadiga de decisão."><img src="../img/6zJIyE-Wy_8/2.jpg" alt="Gráfico &#39;Coding agents typically run at once&#39;, 63%: 1 agente 1109, 2 agentes 1144, 3 agentes 771, 4 agentes 255, 5+ agentes 314." loading="lazy" decoding="async" width="1280" height="720"><span class="sr"> (ampliar imagem)</span></a>
+    <figcaption><span>Mostra a distribuição de agentes por pessoa e a origem da fadiga de decisão.</span><a class="minuto" href="https://www.youtube.com/watch?v=6zJIyE-Wy_8&amp;t=572s" target="_blank" rel="noopener" data-yt="6zJIyE-Wy_8" data-t="572" aria-label="Assistir a partir de 09:32"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>09:32</a></figcaption>
+  </figure>
+</div>    <details class="mais-ideias">
+      <summary>Mais 2 ideias deste talk</summary>
+<div class="ideia">
+  <div class="ideia-texto">
+    <h3>Habilidades que diminuem e o que fazer</h3>
+    <p>63% dizem que suas habilidades de programação estão diminuindo e só 120 marcaram a nota mais alta de melhora. Tolinski explica o efeito pela neuroplasticidade, em que caminhos pouco usados enfraquecem, e relativiza: ele esqueceu truques de Internet Explorer 5 e de Angular 1 sem que a IA fosse a causa. Ele defende hábitos, como lazer fora das telas, em vez de simples autocontrole.</p>
+  </div>
+  <figure class="shot" style="--tilt: -0.6deg">
+    <a class="ampliar" href="../img/6zJIyE-Wy_8/3.jpg" data-legenda="A maioria percebe perda de habilidade, e o dado vem de autorrelato."><img src="../img/6zJIyE-Wy_8/3.jpg" alt="Gráfico &#39;Are your coding skills sharpening or diminishing?&#39;, 63%: sharpening 120, 2 325, steady 869, 4 1366, diminishing 913." loading="lazy" decoding="async" width="1280" height="720"><span class="sr"> (ampliar imagem)</span></a>
+    <figcaption><span>A maioria percebe perda de habilidade, e o dado vem de autorrelato.</span><a class="minuto" href="https://www.youtube.com/watch?v=6zJIyE-Wy_8&amp;t=821s" target="_blank" rel="noopener" data-yt="6zJIyE-Wy_8" data-t="821" aria-label="Assistir a partir de 13:41"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>13:41</a></figcaption>
+  </figure>
+</div><div class="ideia">
+  <div class="ideia-texto">
+    <h3>Sistemas de parada em vez de força de vontade</h3>
+    <p>Os comentários dizendo que basta autocontrole ignoram o problema. Tolinski sugere tirar ou bloquear o agente do celular, não conferir progresso no tempo de folga, rodar menos tarefas em paralelo e usar ferramentas que reportam o status dos agentes para evitar a checagem constante.</p>
+  </div>
+  <figure class="shot" style="--tilt: 0.6deg">
+    <a class="ampliar" href="../img/6zJIyE-Wy_8/4.jpg" data-legenda="Propõe separar tempo de agente e tempo de descanso com barreiras reais."><img src="../img/6zJIyE-Wy_8/4.jpg" alt="Citação: &#39;I could be checking Claude progress on my phone now... Instead I&#39;m relaxing&#39;, com ilustração de árvores, rede e celular." loading="lazy" decoding="async" width="1280" height="720"><span class="sr"> (ampliar imagem)</span></a>
+    <figcaption><span>Propõe separar tempo de agente e tempo de descanso com barreiras reais.</span><a class="minuto" href="https://www.youtube.com/watch?v=6zJIyE-Wy_8&amp;t=1288s" target="_blank" rel="noopener" data-yt="6zJIyE-Wy_8" data-t="1288" aria-label="Assistir a partir de 21:28"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>21:28</a></figcaption>
+  </figure>
+</div>    </details>
+  </div>
+
+  <div class="nums">
+    <a class="num" href="https://www.youtube.com/watch?v=6zJIyE-Wy_8&amp;t=230s" target="_blank" rel="noopener" data-yt="6zJIyE-Wy_8" data-t="230"><strong>4.000+</strong><span>respondentes da pesquisa com devs sobre IA e saúde mental</span><span class="num-t"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>03:50<span class="sr">, assistir neste minuto</span></span></a>
+    <a class="num" href="https://www.youtube.com/watch?v=6zJIyE-Wy_8&amp;t=261s" target="_blank" rel="noopener" data-yt="6zJIyE-Wy_8" data-t="261"><strong>52%</strong><span>passaram do horário previsto para parar de dar prompts</span><span class="num-t"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>04:21<span class="sr">, assistir neste minuto</span></span></a>
+    <a class="num" href="https://www.youtube.com/watch?v=6zJIyE-Wy_8&amp;t=448s" target="_blank" rel="noopener" data-yt="6zJIyE-Wy_8" data-t="448"><strong>71%</strong><span>sentem que precisam produzir mais só porque a IA permite</span><span class="num-t"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>07:28<span class="sr">, assistir neste minuto</span></span></a>
+    <a class="num" href="https://www.youtube.com/watch?v=6zJIyE-Wy_8&amp;t=821s" target="_blank" rel="noopener" data-yt="6zJIyE-Wy_8" data-t="821"><strong>63%</strong><span>dizem que suas habilidades de código estão diminuindo</span><span class="num-t"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>13:41<span class="sr">, assistir neste minuto</span></span></a>
+  </div>
+
+
+  <div class="casper critica">
+    <span class="tag">leitura crítica</span>
+    <p>A pesquisa é autosselecionada e feita pelo próprio podcast, então tende a atrair quem já está esgotado, e as respostas são autorrelatadas. O talk não traz grupo de comparação nem mede produtividade ou perda de habilidade. A citação de um estudo sobre agentes em paralelo vem com ressalva do palestrante, que diz não saber se vale como fato e que o estudo foi criticado. O palestrante também é produtor executivo da Sentry e a divulga no começo, e o tema chama público para o canal dele.</p>
+  </div>
+
+  <section class="card autoteste">
+    <h3>Teste você mesmo</h3>
+    <p class="muted">Responda de cabeça antes de abrir. Lembrar com esforço é o que fixa.</p>
+    <ol class="perguntas">
+      <li><span class="tipo">lembrar</span> Por que o resultado imprevisível dos prompts pode levar a sessões longas demais, segundo Tolinski?
+        <details class="resposta"><summary>Ver resposta</summary><p>Funciona como recompensa variável, parecida com caixa de loot. Como a próxima resposta pode finalmente acertar, surge o impulso de tentar mais uma vez, e a sessão se estende noite adentro.</p></details>
+      </li>
+      <li><span class="tipo">aplicar</span> Você costuma rodar vários agentes ao mesmo tempo. Que regra concreta pode adotar para reduzir fadiga de decisão?
+        <details class="resposta"><summary>Ver resposta</summary><p>Limite o número de agentes por tarefa e termine uma antes de abrir outra. Use ferramentas de status em vez de conferir o tempo todo, e anote ideias paralelas para depois em vez de abrir novas threads.</p></details>
+      </li>
+      <li><span class="tipo">criticar</span> Que limites tornam frágil concluir, a partir da pesquisa, que a IA causa o estresse e a perda de habilidade?
+        <details class="resposta"><summary>Ver resposta</summary><p>A amostra é autosselecionada, os dados são autorrelatados e não há grupo de comparação nem medição objetiva. O estudo citado sobre agentes em paralelo foi criticado e o próprio palestrante hesita em tratá-lo como fato.</p></details>
+      </li>
+    </ol>
+  </section>
+
+  <div class="casper experimento">
+    <span class="tag">experimente · 20 min</span>
+    <p class="exp-titulo"><strong>Registro de uma semana de sessões com agentes</strong></p>
+    <p class="muted">Você precisa de: Uma planilha ou bloco de notas e o agente de código que você já usa</p>
+    <ol class="passos"><li>Crie uma planilha com as colunas data, hora de início, hora de parar planejada, hora real de parar e número de agentes ao mesmo tempo.</li><li>Defina hoje uma hora de parada e um alarme no celular, e escreva a regra em uma linha no topo da planilha.</li><li>Preencha a planilha ao fim de cada sessão durante cinco dias úteis.</li><li>No último dia, conte em quantos dias você passou do horário e compare os dias com mais de dois agentes com os de um só.</li></ol>
+    <p><strong>Deu certo se:</strong> Você tem cinco dias de dados e consegue dizer, com números seus, se mais agentes ou sessões longas coincidem com passar do horário.</p>
+  </div>
+
+  <section class="card painel">
+    <h3>O que fazer com isso</h3>
+    <ul class="acoes"><li>Escreva hoje uma hora de parada para o trabalho com agentes e marque um alarme para ela, sem depender de lembrar.</li><li>Durante uma semana, anote quantos agentes rodam ao mesmo tempo e quando você passou do horário, para ver seu próprio padrão.</li><li>Remova ou bloqueie o app do agente de código no celular fora do expediente.</li><li>Teste por três dias trabalhar com um agente por tarefa até o fim, e compare o que entregou e como se sentiu.</li></ul>
+  </section>
+
+  <section class="relacionados">
+    <h3 class="rotulo-mao">Conversa com outros talks</h3>
+    <ul>
+<li><span class="relacao">complementa</span> <a href="../edicoes/2026-10-09.html#v-6qkzlT962es">Slop e o custo de revisar código gerado por IA</a> <span class="muted">· Martinez trata do custo de revisar o que a IA gera. Tolinski trata do cansaço de decidir com vários agentes em paralelo.</span></li><li><a href="../edicoes/2026-10-09.html#v-6qkzlT962es">Slop e o custo de revisar código gerado por IA</a> <span class="muted">· 9 out · em comum: Carga cognitiva, Slop</span></li><li><a href="../edicoes/2026-10-16.html#v-0JZy5AuuQzc">Por que agentes de código entregam o produto mediano</a> <span class="muted">· 16 out · em comum: Coding agent, Slop</span></li><li><a href="../edicoes/2026-11-17.html#v-9RKrSF9d2SE">2026 em LLMs: três pontos de virada segundo Simon Willison</a> <span class="muted">· 17 nov · em comum: Coding agent, Slop</span></li>    </ul>
+  </section>
+
+  <footer class="talk-fim">
+    <div class="talk-acoes">
+      <label class="estudei js-only"><input type="checkbox" data-id="6zJIyE-Wy_8"> <span class="estudei-txt">Marquei como estudado</span><span class="sr">: <span lang="en">The True Cost of AI Coding</span></span></label>
+      <details class="levo js-only" data-levo="6zJIyE-Wy_8">
+        <summary>O que eu levo deste talk</summary>
+        <label class="sr" for="nota-6zJIyE-Wy_8">O que eu levo deste talk (fica só neste aparelho)</label>
+        <textarea id="nota-6zJIyE-Wy_8" data-nota="6zJIyE-Wy_8" rows="2" placeholder="Uma frase com as suas palavras. Fica salva só neste aparelho."></textarea>
+      </details>
+    </div>
+    <div class="talk-nav">
+      <a class="voltar-indice" href="#indice">↑ Índice</a>
+      <a class="proximo" href="#v-438fSpJ-FjE">Próximo <span>Ontologias como guardrails para agentes</span> <span aria-hidden="true">↓</span></a>
+    </div>
+  </footer>
+</article><article class="video essencial" id="v-438fSpJ-FjE" data-tema="agentes" data-n="2" data-total="2" aria-labelledby="t-438fSpJ-FjE">
+  <header class="sec-head">
+    <span class="step" aria-hidden="true">02</span>
+    <div class="sec-titulo">
+<p class="selo-essencial">essencial do dia<span>: Mostra onde colocar checagens antes e depois de cada ferramenta e que pergunta Pydantic, SHACL e SPARQL respondem. Faltam medições.</span></p>      <h2 id="t-438fSpJ-FjE">Ontologias como guardrails para agentes</h2>
+      <p class="titulo-original" lang="en">Ontologies as Guardrails for Agents</p>
+      <p class="tese">O LLM raciocina por probabilidade; ontologias e validadores põem regras lógicas nos pontos do loop onde o agente chama ferramentas.</p>
+      <p class="selo-estudado" aria-hidden="true">estudado ✓</p>
+    </div>
+  </header>
+
+  <div class="chips">
+    <a class="chip chip-tema" href="../trilhas/agentes.html">Agentes<span class="sr">: ver a trilha do tema</span></a>
+    <span class="chip">≈ 5 min de leitura</span>
+    <span class="chip" role="img" aria-label="Complexidade 3 de 5">nível ●●●○○</span>
+<span class="chip">Frank Coyle, UC Berkeley</span>    <a class="chip chip-link" href="https://www.youtube.com/watch?v=438fSpJ-FjE" target="_blank" rel="noopener" data-yt="438fSpJ-FjE" data-t="0"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>Assistir (26:36)</a>
+  </div>
+
+<p class="objetivo"><span class="objetivo-rotulo">Depois deste talk você consegue</span> indicar em que pontos do loop de um agente colocar validações e qual ferramenta (Pydantic, SHACL ou SPARQL) usar em cada uma</p>
+  <section class="card resumo">
+    <h3>Em 3 frases</h3>
+<p>O LLM não guarda fatos, ele opera num espaço de embeddings (vetores que representam significado) e por isso alucina. Para Coyle, o loop (ciclo de repetição) é o que dá ao agente poder de computação geral.</p><p>Se você desenha o loop como fluxo de dados, os pontos antes e depois de cada chamada de ferramenta viram lugares para guardrails (barreiras de proteção). Os hooks (gatilhos) do Claude Code expõem esses pontos sem mexer no código do agente.</p><p>Para definir as regras, Coyle propõe uma escada: glossário, taxonomia, ontologia, grafo de conhecimento e restrições. Pydantic, SHACL, SPARQL e SWRL fazem a validação.</p>  </section>
+
+  <section class="antes-de-ler">
+    <h3 class="rotulo-mao">Antes de ler</h3>
+    <ul class="termos">
+      <li><a href="#a-438fSpJ-FjE-ontologia"><strong>Ontologia</strong> <span>mapa de conceitos usado para etiquetar documentos</span> <em>analogia abaixo</em></a></li>
+<li><a href="../glossario.html#g-neuro-simbolico"><strong>Neuro-simbólico</strong> <span>rede neural combinada com representação simbólica, como código</span> <em>analogia no glossário</em></a></li><li><a href="../glossario.html#g-agent-loop"><strong>Agent loop</strong> <span>ciclo do agente</span> <em>analogia no glossário</em></a></li><li><a href="../glossario.html#g-hooks"><strong>Hooks</strong> <span>gatilhos determinísticos em pontos do fluxo do agente</span> <em>analogia no glossário</em></a></li><li><a href="../glossario.html#g-hallucination"><strong>Hallucination</strong> <span>alucinação</span> <em>analogia no glossário</em></a></li><li><a href="../glossario.html#g-knowledge-graph"><strong>Knowledge graph</strong> <span>grafo de conhecimento</span></a></li>    </ul>
+    <details class="mais-termos">
+      <summary>Mais 2 termos</summary>
+      <ul class="termos"><li><a href="../glossario.html#g-provenance"><strong>Provenance</strong> <span>proveniência (origem da informação)</span> <em>analogia no glossário</em></a></li><li><a href="../glossario.html#g-guardrails-de-entrada-e-saida"><strong>Guardrails de entrada e saída</strong> <span>filtros antes e depois do modelo</span> <em>analogia no glossário</em></a></li></ul>
+    </details>
+  </section>
+
+  <div class="ideias">
+<div class="ideia">
+  <div class="ideia-texto">
+    <h3>O loop do agente por dentro</h3>
+    <p>O código Python recebe o prompt, envia ao LLM junto com a lista de ferramentas e recebe de volta qual ferramenta usar e com quais parâmetros. O código executa a ferramenta e devolve o resultado ao modelo, que redige a resposta. O LLM só decide, quem age é o código.</p>
+  </div>
+  <figure class="shot" style="--tilt: -0.6deg">
+    <a class="ampliar" href="../img/438fSpJ-FjE/0.jpg" data-legenda="O modelo só escolhe a ferramenta; o código em volta é quem executa."><img src="../img/438fSpJ-FjE/0.jpg" alt="Slide &#39;The LOOP&#39;: LLM numa caixa com ferramentas (busca web, arquivos, bancos, APIs, código) e código executando; legenda sobre agentes obedecerem o LLM." loading="lazy" decoding="async" width="1280" height="720"><span class="sr"> (ampliar imagem)</span></a>
+    <figcaption><span>O modelo só escolhe a ferramenta; o código em volta é quem executa.</span><a class="minuto" href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=459s" target="_blank" rel="noopener" data-yt="438fSpJ-FjE" data-t="459" aria-label="Assistir a partir de 07:39"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>07:39</a></figcaption>
+  </figure>
+</div><div class="ideia">
+  <div class="ideia-texto">
+    <h3>O loop como fluxo de dados</h3>
+    <p>Separando o while loop em etapas, como num diagrama de fluxo de dados, aparecem pontos entre os passos. Ali entram as validações. Antes da ferramenta, você confere o formato da entrada. Depois, confere se o resultado faz sentido para o domínio. O stop reason (motivo da parada) indica se o modelo parou ou pediu uma ferramenta.</p>
+  </div>
+  <figure class="shot" style="--tilt: 0.6deg">
+    <a class="ampliar" href="../img/438fSpJ-FjE/1.jpg" data-legenda="Os guardrails ficam entre os passos do loop, fora do modelo."><img src="../img/438fSpJ-FjE/1.jpg" alt="Slide &#39;The Agent Loop Is a Data Flow&#39;: loop de 5 etapas (gather, reason, act, observe, update) em pipeline, com &#39;Guardrail Opportunities&#39; entre elas." loading="lazy" decoding="async" width="1280" height="720"><span class="sr"> (ampliar imagem)</span></a>
+    <figcaption><span>Os guardrails ficam entre os passos do loop, fora do modelo.</span><a class="minuto" href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=587s" target="_blank" rel="noopener" data-yt="438fSpJ-FjE" data-t="587" aria-label="Assistir a partir de 09:47"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>09:47</a></figcaption>
+  </figure>
+</div><div class="ideia">
+  <div class="ideia-texto">
+    <h3>Hooks como pontos de controle</h3>
+    <p>O Claude Code dispara eventos como início de sessão, envio de prompt, pedido de permissão, pre-tool use e post-tool use. Você registra um hook para cada evento e roda sua checagem sem alterar o código do agente. Coyle avisa que a Anthropic muda esses eventos com o tempo.</p>
+  </div>
+  <figure class="shot" style="--tilt: -0.6deg">
+    <a class="ampliar" href="../img/438fSpJ-FjE/2.jpg" data-legenda="Pre-tool use e post-tool use são os dois pontos onde um guardrail pode bloquear ou validar."><img src="../img/438fSpJ-FjE/2.jpg" alt="Slide &#39;HOOKS = guardrail opportunities&#39;: eventos do Claude Code, com PreToolUse e PostToolUse destacados em laranja entre os pontos de checagem." loading="lazy" decoding="async" width="1280" height="720"><span class="sr"> (ampliar imagem)</span></a>
+    <figcaption><span>Pre-tool use e post-tool use são os dois pontos onde um guardrail pode bloquear ou validar.</span><a class="minuto" href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=713s" target="_blank" rel="noopener" data-yt="438fSpJ-FjE" data-t="713" aria-label="Assistir a partir de 11:53"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>11:53</a></figcaption>
+  </figure>
+</div>    <details class="mais-ideias">
+      <summary>Mais 2 ideias deste talk</summary>
+<div class="ideia">
+  <div class="ideia-texto">
+    <h3>A escada até o guardrail</h3>
+    <p>Antes de ter regras, é preciso concordar sobre os termos. A escada vai de glossário e sinônimos para taxonomia, depois ontologia com classes e atributos, depois grafo de conhecimento com os fatos e, por fim, as restrições. O exemplo do hot dog mostra que a definição precisa ser combinada antes de virar regra.</p>
+  </div>
+  <figure class="shot" style="--tilt: -0.6deg">
+    <a class="ampliar" href="../img/438fSpJ-FjE/3.jpg" data-legenda="Guardrails ficam no topo; sem glossário combinado embaixo, as regras não se sustentam."><img src="../img/438fSpJ-FjE/3.jpg" alt="Slide &#39;Information Hierarchy&#39;: pirâmide com taxonomia, ontologia, grafo de conhecimento e guardrails no topo, cada um com sua descrição à direita." loading="lazy" decoding="async" width="1280" height="720"><span class="sr"> (ampliar imagem)</span></a>
+    <figcaption><span>Guardrails ficam no topo; sem glossário combinado embaixo, as regras não se sustentam.</span><a class="minuto" href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=935s" target="_blank" rel="noopener" data-yt="438fSpJ-FjE" data-t="935" aria-label="Assistir a partir de 15:35"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>15:35</a></figcaption>
+  </figure>
+</div><div class="ideia">
+  <div class="ideia-texto">
+    <h3>Quatro ferramentas, quatro perguntas</h3>
+    <p>Pydantic verifica se o dado está bem formado, por exemplo um campo de reembolso que segue uma expressão regular. SHACL verifica se o JSON tem a forma esperada, com contagem mínima e máxima de campos. SPARQL consulta o grafo para checar se uma afirmação é verdadeira. SWRL escreve regras de política.</p>
+  </div>
+  <figure class="shot" style="--tilt: 0.6deg">
+    <a class="ampliar" href="../img/438fSpJ-FjE/4.jpg" data-legenda="Cada ferramenta cobre uma camada diferente da validação."><img src="../img/438fSpJ-FjE/4.jpg" alt="Slide &#39;The Tools informs the guardrails&#39;: Pydantic (gate 1, taxonomia), SHACL e SPARQL (gate 2, ontologia e grafo), SWRL (deriva fatos da ontologia)." loading="lazy" decoding="async" width="1280" height="720"><span class="sr"> (ampliar imagem)</span></a>
+    <figcaption><span>Cada ferramenta cobre uma camada diferente da validação.</span><a class="minuto" href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=1468s" target="_blank" rel="noopener" data-yt="438fSpJ-FjE" data-t="1468" aria-label="Assistir a partir de 24:28"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>24:28</a></figcaption>
+  </figure>
+</div>    </details>
+  </div>
+
+  <div class="nums">
+    <a class="num" href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=238s" target="_blank" rel="noopener" data-yt="438fSpJ-FjE" data-t="238"><strong>4.096</strong><span>números por embedding, pontos num espaço latente</span><span class="num-t"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>03:58<span class="sr">, assistir neste minuto</span></span></a>
+    <a class="num" href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=1184s" target="_blank" rel="noopener" data-yt="438fSpJ-FjE" data-t="1184"><strong>12</strong><span>termos do FOAF relacionados no exemplo do OntoExplorer</span><span class="num-t"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>19:44<span class="sr">, assistir neste minuto</span></span></a>
+    <a class="num" href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=13s" target="_blank" rel="noopener" data-yt="438fSpJ-FjE" data-t="13"><strong>1983</strong><span>ano da West Coast Computer Fair em São Francisco</span><span class="num-t"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>00:13<span class="sr">, assistir neste minuto</span></span></a>
+  </div>
+
+  <div class="casper" id="a-438fSpJ-FjE-ontologia">
+    <span class="tag">analogia</span>
+    <p class="analogia"><strong>Ontologia (mapa de conceitos usado para etiquetar documentos).</strong> Uma ontologia é como o manual de organização de uma escola, que define o que é aluno, professor e turma e diz que todo aluno pertence a uma turma.</p>
+    <ol class="passos"><li>Ontologia (ontology) é um acordo escrito sobre quais coisas existem num assunto, o que cada uma significa e como elas se ligam. Pessoas e programas passam a usar os mesmos significados.</li><li>Ela define classes (tipos de coisa), atributos (características) e relações. Numa loja, Cliente e Pedido são classes, valor é um atributo de Pedido e &#34;fez&#34; liga Cliente a Pedido.</li><li>O talk cita a definição de Gruber, uma especificação formal de uma conceitualização compartilhada. Formal quer dizer que um programa consegue ler. Compartilhada quer dizer que o grupo concordou com os termos.</li><li>A ontologia descreve os tipos e as relações possíveis. Os fatos concretos, como &#34;Ana fez o pedido 42&#34;, podem ficar num grafo de conhecimento (knowledge graph) que segue essa estrutura.</li><li>O LLM gera respostas por probabilidade. Um validador fora do modelo pode usar os termos da ontologia e regras explícitas para checar uma ação do agente. A ontologia sozinha não bloqueia nada, a checagem precisa rodar no código.</li></ol>
+<p class="pre">Ajuda saber antes: <a href="../glossario.html#g-llm">LLM</a>, <a href="../glossario.html#g-agente-de-ia">Agente de IA</a></p>  </div>
+
+  <div class="casper critica">
+    <span class="tag">leitura crítica</span>
+    <p>O talk é conceitual e não traz demo de um agente bloqueado por uma ontologia, nem medição de quantos erros isso evita. O palestrante promove o OntoExplorer e o próprio site, e a ferramenta só sugere ontologias existentes. As afirmações sobre computabilidade do loop e sobre alucinação são simplificações. O custo de manter uma ontologia, que fez os sistemas especialistas encolherem, é minimizado. Os nomes SHACL, SPARQL e SWRL saem errados na legenda (Shackle, Sparkle, Swirl).</p>
+  </div>
+
+  <section class="card autoteste">
+    <h3>Teste você mesmo</h3>
+    <p class="muted">Responda de cabeça antes de abrir. Lembrar com esforço é o que fixa.</p>
+    <ol class="perguntas">
+      <li><span class="tipo">lembrar</span> Em que pontos do loop do agente Coyle sugere colocar guardrails e o que se checa em cada um?
+        <details class="resposta"><summary>Ver resposta</summary><p>Antes da ferramenta, valida-se o formato da entrada. Depois, examina-se a saída para ver se respeita a semântica do domínio. No Claude Code isso corresponde aos hooks pre-tool use e post-tool use.</p></details>
+      </li>
+      <li><span class="tipo">aplicar</span> Seu agente de suporte devolve um JSON de reembolso. Qual ferramenta checa o formato do campo valor e qual checa se o cliente existe no grafo?
+        <details class="resposta"><summary>Ver resposta</summary><p>Pydantic ou SHACL checam formato e campos obrigatórios, como o padrão do valor. Para saber se o cliente existe e tem direito ao reembolso, consulta-se o grafo de conhecimento com SPARQL.</p></details>
+      </li>
+      <li><span class="tipo">criticar</span> Que evidência falta para concluir que ontologias funcionam como guardrails para agentes e que lado do palestrante pode enviesar o argumento?
+        <details class="resposta"><summary>Ver resposta</summary><p>Faltam medições de erros evitados e de custo de manutenção da ontologia. Os sistemas especialistas citados já falharam por escala. Coyle também divulga o OntoExplorer, o que pode favorecer a defesa do tema.</p></details>
+      </li>
+    </ol>
+  </section>
+
+  <div class="casper experimento">
+    <span class="tag">experimente · 25 min</span>
+    <p class="exp-titulo"><strong>Guardrail pós-ferramenta com Pydantic</strong></p>
+    <p class="muted">Você precisa de: Python 3, pip install pydantic e um chat com Claude ou ChatGPT</p>
+    <ol class="passos"><li>Escolha uma tarefa simples, como gerar um JSON de reembolso com id, valor e motivo.</li><li>Escreva um modelo Pydantic com valor positivo, id em formato fixo (regex) e motivo de uma lista permitida.</li><li>Peça ao LLM 10 respostas em JSON, algumas com instruções para errar o formato, e valide cada uma com o modelo.</li><li>Registre quais falharam e qual regra as pegou.</li></ol>
+    <p><strong>Deu certo se:</strong> O modelo rejeita todas as respostas fora do formato e você sabe dizer qual regra barrou cada uma.</p>
+  </div>
+
+  <section class="card painel">
+    <h3>O que fazer com isso</h3>
+    <ul class="acoes"><li>Desenhe o loop do seu agente como fluxo de dados e marque os dois pontos onde uma checagem entraria, antes e depois da chamada de ferramenta.</li><li>Crie um modelo Pydantic para a saída de uma ferramenta sua e rejeite qualquer resposta do LLM que não passe nele.</li><li>Escreva um glossário de 10 termos do seu domínio, com sinônimos, antes de pensar em regras ou grafos.</li></ul>
+  </section>
+
+  <section class="relacionados">
+    <h3 class="rotulo-mao">Conversa com outros talks</h3>
+    <ul>
+<li><span class="relacao">complementa</span> <a href="../edicoes/2026-11-02.html#v-1_lX0m64-aI">Memória e conhecimento como diferencial de agentes</a> <span class="muted">· A Oracle usa a ontologia para o agente acertar mais respostas. Coyle a usa como base para validar as ações do agente.</span></li><li><span class="relacao">complementa</span> <a href="../edicoes/2026-10-12.html#v-LJ2a9nX3vlo">GraphRAG para perguntas de contagem e vários saltos</a> <span class="muted">· O workshop da Neo4j usa o grafo para buscar contexto. Coyle usa consultas ao grafo para checar afirmações.</span></li><li><a href="../edicoes/2026-10-12.html#v-YXiLj4tJt5A">Controlar agentes com hooks, skills e steering</a> <span class="muted">· 12 out · em comum: Agent loop, Hooks</span></li><li><a href="../edicoes/2026-11-07.html#v-RdQCY_-SXbA">Como impedir que a IA invente números</a> <span class="muted">· 7 nov · em comum: Hallucination, Provenance</span></li><li><a href="../edicoes/2026-10-20.html#v-UHbODjuviAU">Onde fica a vantagem do investidor na era da IA</a> <span class="muted">· 20 out · em comum: Hallucination, Provenance</span></li>    </ul>
+  </section>
+
+  <footer class="talk-fim">
+    <div class="talk-acoes">
+      <label class="estudei js-only"><input type="checkbox" data-id="438fSpJ-FjE"> <span class="estudei-txt">Marquei como estudado</span><span class="sr">: <span lang="en">Ontologies as Guardrails for Agents</span></span></label>
+      <details class="levo js-only" data-levo="438fSpJ-FjE">
+        <summary>O que eu levo deste talk</summary>
+        <label class="sr" for="nota-438fSpJ-FjE">O que eu levo deste talk (fica só neste aparelho)</label>
+        <textarea id="nota-438fSpJ-FjE" data-nota="438fSpJ-FjE" rows="2" placeholder="Uma frase com as suas palavras. Fica salva só neste aparelho."></textarea>
+      </details>
+    </div>
+    <div class="talk-nav">
+      <a class="voltar-indice" href="#indice">↑ Índice</a>
+      <a class="proximo" href="#fim">Fechar a edição <span aria-hidden="true">↓</span></a>
+    </div>
+  </footer>
+</article>
+
+      <section class="fim-edicao card" id="fim" aria-labelledby="fim-titulo">
+        <h2 id="fim-titulo">Fim da edição</h2>
+        <span class="progresso" data-ids="6zJIyE-Wy_8 438fSpJ-FjE"></span>
+        <div class="revise">
+          <h3>Revise</h3>
+          <p class="muted">Uma pergunta de dias anteriores. Responda de cabeça antes de abrir: é a revisão espaçada que faz o conteúdo ficar.</p>
+          <ol class="perguntas">
+            <li><span class="tipo">ontem</span> Que duas etapas formam o autocomplete de ações da Workday?
+              <details class="resposta"><summary>Ver resposta</summary><p>Primeiro o modelo de decisão escolhe o cartão de ação pela intenção enquanto a pessoa digita. Depois o time do domínio define as perguntas que preenchem o cartão até a tarefa terminar.</p><p class="muted">Do talk <a href="../edicoes/2026-11-28.html#v-5hhlNHRVxB4">Modelo de decisão barato da interface ao banco de dados</a>, edição de 28 nov.</p></details>
+            </li>
+            <li><span class="tipo">há 7 dias</span> O que mudou no agente Pi em um ano, segundo Armin, e o que explica o desempenho maior?
+              <details class="resposta"><summary>Ver resposta</summary><p>O harness central quase não mudou e tem as mesmas ferramentas de dezembro do ano anterior. O ganho vem dos modelos melhores.</p><p class="muted">Do talk <a href="../edicoes/2026-11-22.html#v-JNexz3Tbiu8">Oficina antes da fábrica: usar agentes de código com critério</a>, edição de 22 nov.</p></details>
+            </li>
+            <li><span class="tipo">há 30 dias</span> Por que um modelo com preço por token menor pode custar mais?
+              <details class="resposta"><summary>Ver resposta</summary><p>Porque gasta mais tokens para fazer o trabalho. No benchmark de impostos, o modelo de segunda linha saiu cerca de 14% mais caro e ainda tirou nota 3% menor. Compare custo por tarefa, não por token.</p><p class="muted">Do talk <a href="../edicoes/2026-10-30.html#v-rWtbOgl5FTU">O modelo mais barato que sai mais caro</a>, edição de 30 out.</p></details>
+            </li>
+          </ol>
+        </div>
+        <p>Termos novos no glossário:
+<a href="../glossario.html#g-ontologia">Ontologia</a>.
+        </p>
+        <nav class="paginacao" aria-label="Outras edições">
+<a rel="prev" href="2026-11-28.html"><span class="paginacao-dir">← Edição anterior</span><strong>Modelos de decisão na interface, no banco e no juiz</strong><span class="muted">sábado, 28 nov 2026</span></a>          <a class="voltar" href="../index.html#edicoes"><span class="paginacao-dir">Todas as edições</span><strong>Voltar ao início</strong></a>
+        </nav>
+      </section>
+    </div>
+  </div>
+
+  <div class="progresso-leitura js-only" aria-hidden="true"><i></i></div>
+  <nav class="barra-leitura js-only" aria-label="Navegação da leitura" hidden>
+    <a href="#indice" class="bl-indice">Índice</a>
+    <span class="bl-pos" aria-live="off"></span>
+    <a href="#fim" class="bl-proximo">Próximo ↓</a>
+  </nav>
+</div>
+</main>
+<footer class="rodape wrap">
+  <p>Resumos em português dos talks do canal <a href="https://www.youtube.com/@aiDotEngineer" target="_blank" rel="noopener">AI Engineer<span class="sr"> (abre em nova aba)</span></a>. Atualizado em 30 nov 2026, 07:16. <a href="../status.html">Status da rotina</a> · <a href="../feed.xml">Assinar por RSS</a></p>
+</footer>
+<script src="../app.js" defer></script>
+</body>
+</html>
