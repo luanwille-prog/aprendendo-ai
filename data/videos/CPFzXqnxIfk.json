@@ -1,0 +1,212 @@
+{
+  "id": "CPFzXqnxIfk",
+  "titulo": "Scaling Enterprise AI: Platform Challenges Beyond MCP — Utkarsh Shrivastava, Netflix",
+  "titulo_curto": "Scaling Enterprise AI: Platform Challenges Beyond MCP",
+  "palestrante": "Utkarsh Shrivastava, Netflix",
+  "url": "https://www.youtube.com/watch?v=CPFzXqnxIfk",
+  "duracao": 1650,
+  "publicado_ts": 1796068808,
+  "edicao": "2026-11-30",
+  "tese": "Conectar mais ferramentas via MCP cria conflitos de resposta. Evals no CI, evidência e donos definidos resolvem o que a conexão não resolve.",
+  "tldr": [
+    "A Netflix liberou um assistente interno de agentes para mais de 10 mil pessoas e viu que cada conector novo é mais uma chance de o agente escolher a fonte errada.",
+    "O exemplo central é a audiência de uma luta ao vivo, que deu 12,4 milhões no conector de analytics (média) e quase 17 milhões no transacional (pico). Os dois estavam certos e nenhum respondia o que o usuário queria.",
+    "A saída combina RBAC como primeiro passo, suíte de evals rodando no CI a cada mudança e três juízes (donos, evidência e intuição), com cuidado extra em ações irreversíveis."
+  ],
+  "tema": "agentes",
+  "complexidade": 3,
+  "ideias": [
+    {
+      "titulo": "A ferramenta de IA é só a ponta do iceberg",
+      "texto": "Shrivastava diz que a escolha da ferramenta importa pouco, porque os fornecedores mudam rápido. O valor está abaixo da superfície: harness (estrutura que roda o agente, trocável), skills e MCPs da empresa, e humano no circuito. É onde o time deve investir.",
+      "t": 167,
+      "legenda": "O contexto corporativo fica abaixo da linha d'água, não na ferramenta escolhida.",
+      "print": "img/CPFzXqnxIfk/0.jpg",
+      "descricao": "Slide 'Company context is the key': iceberg com a ferramenta de IA acima da água e, abaixo, agent harness, enterprise skills and MCPs e human in the loop."
+    },
+    {
+      "titulo": "Duas respostas corretas para a mesma pergunta",
+      "texto": "Perguntaram quantas pessoas viram a luta. O conector de analytics respondeu 12,4 milhões (média do card). Semanas depois, o conector transacional respondeu quase 17 milhões (pico). A ferramenta nunca errou, só devolveu uma resposta que não era a esperada.",
+      "t": 326,
+      "legenda": "Mesma pergunta, dois conectores, dois números válidos.",
+      "print": "img/CPFzXqnxIfk/1.jpg",
+      "descricao": "Chat de exemplo: 'How many people watched the Rousey vs. Carano fight?' e resposta do agente via analytics-tools: 12.4M viewers."
+    },
+    {
+      "titulo": "Três tipos de colisão",
+      "texto": "Mesma palavra com sentidos diferentes (audiência pode ser média ou pico), escopos que se sobrepõem (dois conectores têm o dado) e ausência de dono. Nenhum LLM resolve isso sozinho, porque o significado é específico da empresa e precisa de padrão de negócio.",
+      "t": 419,
+      "legenda": "As três causas dos conflitos entre conectores.",
+      "print": "img/CPFzXqnxIfk/2.jpg",
+      "descricao": "Slide 'Three tool collisions to watch out for': 1 mesma palavra com significados diferentes, 2 escopo sobreposto, 3 ninguém é dono."
+    },
+    {
+      "titulo": "Eval no CI com 20 a 50 casos",
+      "texto": "A regressão deve rodar a cada commit, a cada skill, plugin ou conector novo, e a cada troca de modelo, porque um modelo pode passar e outro falhar. O ponto de partida são 20 a 50 casos tirados de falhas reais. Se o check falha, o time dono do dado recebe um e-mail e descobre a disputa de propriedade.",
+      "t": 765,
+      "legenda": "Evals rodam a cada mudança e a cada modelo, começando com poucos casos.",
+      "print": "img/CPFzXqnxIfk/3.jpg",
+      "descricao": "Slide 'CI runs the cases on every change': gatilhos (conector, descrição de tool, prompt ou modelo), trials e 20 a 50 casos de falhas reais."
+    },
+    {
+      "titulo": "O risco cresce com o tipo de ação",
+      "texto": "Leitura errada corrói confiança, mas dá para corrigir. Escrita reversível, como atualizar um dashboard, exige observabilidade para rastrear e desfazer. Ação irreversível, como enviar e-mail à empresa ou mexer em números de resultados, pede controle bem mais forte.",
+      "t": 1013,
+      "legenda": "O rigor sobe conforme a ação fica mais difícil de desfazer.",
+      "print": "img/CPFzXqnxIfk/4.jpg",
+      "descricao": "Slide 'Stakes decide how hard you look': leitura, escrita reversível com dono e log, e irreversível com 'stop and ask a human'."
+    }
+  ],
+  "conceitos": [
+    {
+      "nome": "MCP",
+      "traducao": "protocolo para conectar ferramentas a agentes",
+      "nivel": "basico",
+      "chave": "mcp",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Harness",
+      "traducao": "estrutura que roda o agente",
+      "nivel": "intermediario",
+      "chave": "harness",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Skill",
+      "traducao": "habilidade, julgamento institucional escrito para o agente executar",
+      "nivel": "intermediario",
+      "chave": "skill",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Model routing",
+      "traducao": "roteamento de modelos",
+      "nivel": "avancado",
+      "chave": "model routing",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "RBAC",
+      "traducao": "controle de acesso por papel, cada um vê só o que lhe cabe",
+      "nivel": "intermediario",
+      "chave": "rbac",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": false
+    },
+    {
+      "nome": "Eval suite",
+      "traducao": "conjunto de avaliações automáticas",
+      "nivel": "intermediario",
+      "chave": "eval suite",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": false
+    },
+    {
+      "nome": "CI (integração contínua)",
+      "traducao": "testes e checagens automáticas a cada mudança",
+      "nivel": "basico",
+      "chave": "ci (integração contínua)",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Teste de regressão",
+      "traducao": "teste que detecta o que quebrou após uma mudança",
+      "nivel": "basico",
+      "chave": "teste de regressão",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    }
+  ],
+  "leitura_critica": "É um relato de experiência de uma única empresa, sem métricas de resultado do método. Os números citados são do exemplo, não da eficácia das soluções. A avaliação de roteamento aparece como ideia (menos desvios para fontes alternativas e novas tentativas), sem dados. Shrivastava admite que não há solução padrão e que donos de entidades e retirada de conectores seguem em aberto. Os conselhos valem para empresas com muitos domínios e times de dados, e menos para equipes pequenas.",
+  "acoes": [
+    "Liste as perguntas de negócio que dois conectores ou fontes diferentes podem responder e anote qual definição (média, pico, total) cada um usa.",
+    "Escreva de 20 a 50 casos de eval a partir de falhas reais do seu assistente, cada um com pergunta e fonte esperada.",
+    "Adicione a suíte de regressão ao CI e rode também com cada modelo que seus usuários podem escolher.",
+    "Defina o que o agente faz em ambiguidade: mostrar as duas respostas rotuladas quando for leitura e assumir e declarar a hipótese quando rodar sozinho."
+  ],
+  "numeros": [
+    {
+      "valor": "10 mil+",
+      "contexto": "funcionários que receberam o assistente interno de agentes",
+      "t": 12
+    },
+    {
+      "valor": "12,4 milhões",
+      "contexto": "audiência da luta segundo o conector de analytics",
+      "t": 326
+    },
+    {
+      "valor": "~17 milhões",
+      "contexto": "audiência segundo o conector transacional (pico)",
+      "t": 358
+    },
+    {
+      "valor": "20 a 50",
+      "contexto": "casos de eval para começar, vindos de falhas reais",
+      "t": 765
+    }
+  ],
+  "rotulo": "Quando conectores MCP discordam: evals e donos de dados",
+  "objetivo": "desenhar uma suíte de regressão e uma regra de arbitragem para conectores MCP que respondem a mesma pergunta de formas diferentes",
+  "perguntas": [
+    {
+      "tipo": "lembrar",
+      "pergunta": "Por que o conector de analytics e o transacional deram 12,4 milhões e quase 17 milhões para a mesma luta?",
+      "resposta": "O analytics trazia a média da audiência do card e o transacional refletia o pico de tráfego da luta. Os dois estavam corretos para definições diferentes de audiência."
+    },
+    {
+      "tipo": "aplicar",
+      "pergunta": "Seu assistente interno tem um conector de CRM e outro de financeiro que respondem 'receita do cliente'. O que você faz primeiro?",
+      "resposta": "Escreva casos de eval com essa pergunta e a fonte esperada, rode-os no CI a cada mudança e, enquanto o dono não define o termo, faça o agente mostrar as duas respostas rotuladas."
+    },
+    {
+      "tipo": "criticar",
+      "pergunta": "Que evidência o talk apresenta de que os três juízes e a suíte de evals funcionam na Netflix?",
+      "resposta": "Quase nenhuma. Há o relato de escalações e perda de confiança e uma lista de métricas desejadas, mas sem números antes e depois. O ganho precisa ser medido por quem adotar o método."
+    }
+  ],
+  "experimento": {
+    "titulo": "Eval de conflito entre duas fontes",
+    "minutos": 30,
+    "precisa": "Claude ou ChatGPT e duas planilhas ou CSVs com a mesma métrica definida de formas diferentes",
+    "passos": [
+      "Escolha uma métrica ambígua, como usuários ativos, e prepare dois arquivos que a calculem de modos diferentes (média diária e pico).",
+      "Escreva 10 perguntas sobre essa métrica e, para cada uma, a fonte e o rótulo esperados.",
+      "Dê os dois arquivos ao modelo e rode as 10 perguntas, anotando quando ele escolhe uma só fonte sem avisar.",
+      "Acrescente ao prompt a regra 'se duas fontes divergem, mostre as duas rotuladas' e rode de novo.",
+      "Troque de modelo e repita para ver se o resultado muda."
+    ],
+    "sucesso": "Você tem uma tabela de 10 casos com acertos antes e depois da regra, e sabe dizer se a troca de modelo mudou o resultado."
+  },
+  "consolidado_em": "2026-12-01T10:14:44+00:00"
+}
