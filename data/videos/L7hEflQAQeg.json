@@ -1,0 +1,239 @@
+{
+  "id": "L7hEflQAQeg",
+  "titulo": "Your Automation Is Overthinking It — Chibi Vikram & Kevin Bernstein, UiPath",
+  "titulo_curto": "Your Automation Is Overthinking It",
+  "palestrante": "Chibi Vikram & Kevin Bernstein, UiPath",
+  "url": "https://www.youtube.com/watch?v=L7hEflQAQeg",
+  "duracao": 943,
+  "publicado_ts": 1796220024,
+  "edicao": "2026-12-02",
+  "tese": "Reserve o LLM para o raciocínio difícil e deixe decisões repetitivas para um modelo de decisão rápido e barato dentro de um workflow.",
+  "tldr": [
+    "A UiPath mostra como combinar passos determinísticos, decisões rápidas do modelo Jev e agentes mais lentos em um mesmo fluxo, usando um caso de fraude bancária.",
+    "Em reranking (reordenação de trechos), uma busca automática por estratégias com eval subiu a nota de 0,866 para 0,889 ao organizar as chamadas ao Jev em formato de torneio.",
+    "Na triagem de e-mails, um LLM propõe e refina as categorias com base nos resultados do Jev, e depois só o Jev classifica cada mensagem nova."
+  ],
+  "tema": "agentes",
+  "complexidade": 3,
+  "ideias": [
+    {
+      "titulo": "A decisão rápida fica entre a regra e o agente",
+      "texto": "O fluxo de controle segue determinístico, com pontos de decisão claros onde um modelo escolhe o caminho. Os palestrantes colocam o Jev entre o if/else e o agente completo. Ele é rápido e roda muitas chamadas em paralelo, mas não substitui um LLM inteiro em inteligência.",
+      "t": 130,
+      "legenda": "Onde o modelo de decisão se encaixa na automação",
+      "print": "img/L7hEflQAQeg/0.jpg",
+      "descricao": "Slide 'What inspired our talk' compara Traditional, Just-in-time e Smart Software: processo conhecido com julgamentos do modelo em passos específicos."
+    },
+    {
+      "titulo": "Escalar para o agente só quando falta evidência",
+      "texto": "Na demo, o Jev analisa 60 transações e pergunta se há informação suficiente sobre uma cobrança de US$ 48 mil. Como não há, um agente System 2 (lento e investigativo) consulta a API do banco. Depois o Jev responde de novo, outro modelo dá a nota e, no processo típico, um humano revisa.",
+      "t": 346,
+      "legenda": "A falta de evidência dispara a investigação mais cara",
+      "print": "img/L7hEflQAQeg/1.jpg",
+      "descricao": "Canvas UiPath do fluxo AccountFraudReview: System 1 faz 61 chamadas em 10 s; System 2 roda 1 vez em 22 s, acionado para buscar evidência na bank API."
+    },
+    {
+      "titulo": "Eval mais busca automática encontra arquiteturas",
+      "texto": "A equipe deu a um modelo os evals de reranking, a nota alcançada com LLM e as três APIs do Jev, e pediu uma estratégia que igualasse a nota. A sessão rodou por 14 horas em hill climbing (melhoria em pequenos passos guiada pela métrica). A nota foi de 0,866 na chamada direta para 0,889.",
+      "t": 561,
+      "legenda": "A forma de chamar o modelo mudou o resultado",
+      "print": "img/L7hEflQAQeg/2.jpg",
+      "descricao": "Gráfico de NDCG@10 do reranking: Pointwise 0,850; fusão 0,875; 0,887; Tournament 0,889 (melhor); comparação única 0,866; sem reranker 0,834."
+    },
+    {
+      "titulo": "Reranking em formato de torneio",
+      "texto": "Em vez de dar nota a cada trecho isolado, a estratégia divide os trechos em grupos que competem entre si. Os vencedores avançam de rodada até sobrarem os mais relevantes. São milhares de chamadas ao Jev e, segundo os palestrantes, o total ainda ficou abaixo de um segundo.",
+      "t": 625,
+      "legenda": "Comparar em grupos e promover os melhores",
+      "print": "img/L7hEflQAQeg/3.jpg",
+      "descricao": "Diagrama 'Tournament Strategy': 100 candidatos do hybrid top 100 divididos em quatro grupos paralelos, com avanço por rodadas até a comparação final."
+    },
+    {
+      "titulo": "LLM desenha as categorias, Jev opera",
+      "texto": "Um LLM propõe categorias iniciais. O Jev classifica todos os e-mails e mostra quais categorias ficam vazias, inchadas ou mal preenchidas. O LLM ajusta a lista e o ciclo repete. Com a lista pronta, cada e-mail novo passa só pelo Jev e segue para o time certo.",
+      "t": 781,
+      "legenda": "O raciocínio caro é usado na criação, fora da operação",
+      "print": "img/L7hEflQAQeg/4.jpg",
+      "descricao": "Slide 'Mining': LLM propõe categorias (technical issue, billing etc.); Jev julga 480 e-mails de teste e o código aponta o que refinar."
+    }
+  ],
+  "conceitos": [
+    {
+      "nome": "Decision model",
+      "traducao": "modelo barato que devolve rótulo e probabilidade",
+      "nivel": "intermediario",
+      "chave": "decision model",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Sistema determinístico",
+      "traducao": "deterministic system (mesma entrada, mesma saída)",
+      "nivel": "basico",
+      "chave": "sistema determinístico",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "System 2 thinking",
+      "traducao": "pensamento lento e deliberado",
+      "nivel": "basico",
+      "chave": "system 2 thinking",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "RAG",
+      "traducao": "geração com recuperação de memória",
+      "nivel": "basico",
+      "chave": "rag",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Re-ranker",
+      "traducao": "modelo que reordena candidatos e escolhe os melhores",
+      "nivel": "intermediario",
+      "chave": "re-ranker",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Hill climbing",
+      "traducao": "melhoria em pequenos passos guiada pela métrica",
+      "nivel": "intermediario",
+      "chave": "hill climbing",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Eval suite",
+      "traducao": "conjunto de avaliações automáticas",
+      "nivel": "intermediario",
+      "chave": "eval suite",
+      "analogia": "Uma eval suite é como a prova padrão que a escola aplica todo ano, com as mesmas questões e o mesmo gabarito, para comparar turmas diferentes de forma justa.",
+      "explicacao": [
+        "Uma eval suite (conjunto de avaliações) é uma lista fixa de perguntas com a resposta certa já conhecida, usada para dar nota a um sistema de IA.",
+        "Cada exemplo junta uma entrada e o resultado esperado. No reranking do talk, a entrada é uma pergunta com vários trechos, e o esperado é saber quais trechos são relevantes.",
+        "Um script roda o sistema em todos os exemplos, compara as saídas com o gabarito e devolve uma nota única, como 0,866.",
+        "Como as perguntas não mudam, a mesma suíte serve para comparar opções. A equipe da UiPath usava a sua para decidir a troca de um modelo por outro.",
+        "A nota também pode guiar uma busca automática, como as 14 horas de hill climbing do talk. Nesse uso, guarde exemplos que a busca nunca viu para checar se o ganho se mantém fora da suíte."
+      ],
+      "pre_requisitos": [
+        "Eval",
+        "LLM",
+        "Re-ranker"
+      ],
+      "desenho": {
+        "nos": [
+          {
+            "rotulo": "EXEMPLOS COM GABARITO",
+            "nota": "entrada e resposta esperada"
+          },
+          {
+            "rotulo": "RODAR O SISTEMA",
+            "nota": "modelo ou estratégia em teste"
+          },
+          {
+            "rotulo": "COMPARAR SAÍDAS",
+            "nota": "acertos contra o gabarito"
+          },
+          {
+            "rotulo": "NOTA ÚNICA",
+            "nota": "número para comparar versões"
+          }
+        ]
+      },
+      "no_glossario": false
+    },
+    {
+      "nome": "Fine-tuning",
+      "traducao": "ajuste fino de um modelo",
+      "nivel": "basico",
+      "chave": "fine-tuning",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    }
+  ],
+  "leitura_critica": "É um talk de fornecedor, que termina divulgando o Maestro Flow. O ganho de 50 vezes em velocidade e 7,1 vezes em custo vem de clientes não identificados, sem método. A demo é um caso só e roteirizado. As notas 0,866 e 0,889 aparecem sem nome da métrica na fala, tamanho do eval, nota do LLM de referência ou teste em dados separados. Uma busca de 14 horas sobre o mesmo eval pode causar ajuste excessivo. A triagem de e-mails não traz medida de acerto, e o custo das milhares de chamadas do torneio não é informado.",
+  "acoes": [
+    "Liste as chamadas de LLM de um fluxo seu e marque quais só respondem sim, não ou uma categoria.",
+    "Para uma dessas chamadas, monte 30 exemplos rotulados e compare um modelo menor com o atual em acerto, latência e custo.",
+    "Adicione a um agente seu um passo que pergunta se há evidência suficiente antes de acionar a investigação mais cara."
+  ],
+  "numeros": [
+    {
+      "valor": "50x",
+      "contexto": "ganho de velocidade relatado em clientes que trocaram LLM por Jev",
+      "t": 408
+    },
+    {
+      "valor": "7,1x",
+      "contexto": "redução de custo relatada frente a um LLM tradicional",
+      "t": 439
+    },
+    {
+      "valor": "14 horas",
+      "contexto": "duração da sessão automática de busca por estratégias de reranking",
+      "t": 530
+    },
+    {
+      "valor": "0,866 a 0,889",
+      "contexto": "nota de reranking, da chamada direta à estratégia melhorada",
+      "t": 561
+    }
+  ],
+  "rotulo": "Quando trocar o LLM por um modelo de decisão no workflow",
+  "objetivo": "desenhar um workflow que separa regras fixas, decisões rápidas e investigação por agente",
+  "perguntas": [
+    {
+      "tipo": "lembrar",
+      "pergunta": "Como funciona o reranking em torneio mostrado no talk?",
+      "resposta": "Os trechos são divididos em grupos e competem pela maior relevância em muitas chamadas ao Jev. Os vencedores de cada grupo avançam para novas rodadas até restarem os mais relevantes."
+    },
+    {
+      "tipo": "aplicar",
+      "pergunta": "Sua caixa de suporte precisa encaminhar mensagens a times diferentes. Como usar o padrão do talk?",
+      "resposta": "Um LLM propõe categorias, um modelo barato classifica o histórico, o LLM revisa categorias vazias ou inchadas e o ciclo repete. Depois só o modelo barato classifica as mensagens novas, com o acerto medido em uma amostra rotulada."
+    },
+    {
+      "tipo": "criticar",
+      "pergunta": "O que falta para confiar no ganho de 0,866 para 0,889 em reranking?",
+      "resposta": "A métrica, o tamanho do eval, a variação entre execuções, a nota do LLM de referência e um teste em dados que a busca de 14 horas não viu. Sem isso, o ganho pode ser ajuste excessivo ao eval."
+    }
+  ],
+  "experimento": {
+    "titulo": "Compare nota individual e torneio no reranking",
+    "minutos": 45,
+    "precisa": "Python ou Claude Code, acesso por API a um modelo pequeno e 10 perguntas com 20 trechos cada",
+    "passos": [
+      "Marque à mão o trecho correto de cada uma das 10 perguntas.",
+      "Peça ao modelo uma nota de 0 a 10 para cada trecho isolado e guarde os 3 melhores.",
+      "Rode um torneio com grupos de 5 trechos, promova os 2 melhores de cada grupo e repita até restarem 3.",
+      "Compare em quantas perguntas o trecho correto ficou entre os 3, além do tempo e do número de chamadas."
+    ],
+    "sucesso": "Você tem uma tabela com acerto, tempo e chamadas das duas estratégias e sabe dizer qual usaria no seu caso."
+  },
+  "consolidado_em": "2026-12-03T11:07:55+00:00"
+}

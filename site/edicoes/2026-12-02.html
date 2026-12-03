@@ -1,0 +1,907 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Dar ao agente um contexto confiável e um limite claro · Aprendendo AI</title>
+<meta name="description" content="Resumos diários dos talks do canal AI Engineer, explicados no estilo Quadro Anotado.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/atom+xml" title="Aprendendo AI: edições" href="../feed.xml">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("tema");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;500;700;900&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Kalam:wght@400;700&display=swap">
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body class="pg-edicao">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo wrap">
+  <a class="marca" href="../index.html">Aprendendo <span>AI</span></a>
+  <nav class="topo-links" aria-label="Navegação principal">
+    <a href="../index.html#edicoes" aria-current="page">Edições</a>
+    <a href="../talks.html">Talks</a>
+    <a href="../glossario.html">Glossário</a>
+    <button type="button" class="tema-botao js-only" aria-label="Tema de cores: automático">◐</button>
+  </nav>
+</header>
+<main id="conteudo" class="wrap" tabindex="-1">
+<div class="edicao" id="e-2026-12-02">
+  <div class="edicao-corpo">
+  <header class="edicao-head">
+    <nav class="paginacao-topo" aria-label="Edições vizinhas">
+<a rel="prev" href="2026-11-30.html">← 30 nov</a>      <a href="../index.html#edicoes">Todas as edições</a>
+    </nav>
+    <h1 class="h-edicao">Dar ao agente um contexto confiável e um limite claro</h1>
+    <p class="meta">Talks de quarta, 2 dez 2026 · 5 talks · ≈ 23 min de leitura</p>
+<p class="abertura">Os cinco talks tratam do que cerca o modelo para o agente acertar. Fivetran e Soal Labs mostram como preparar os dados que ele consulta, Monaco grava o julgamento de vendedores em memória e avaliações, UiPath separa o que vira decisão barata do que pede investigação e Kent C. Dodds explica como liberar merge conforme o risco. Você vai aprender a montar essas camadas e a perceber onde falta medição.</p>    <div class="plano card">
+      <div class="plano-txt">
+        <p class="rotulo-mao">Hoje você vai conseguir</p>
+        <ul class="acoes"><li>desenhar um workflow que separa regras fixas, decisões rápidas e investigação por agente</li><li>montar um fluxo de PR para agentes com intenção declarada, classificação de risco e regra de merge</li><li>desenhar um pipeline em cascata que extrai, deduplica e unifica entidades de documentos em um banco relacional</li></ul>
+<p class="muted plano-radar">Os outros 2 talks ficam no <a href="#radar">radar</a>, resumidos, para abrir se o tema interessar.</p>      </div>
+      <a class="botao plano-cta" href="#v-L7hEflQAQeg">Começar pelos 3 essenciais · ≈ 15 min <span aria-hidden="true">↓</span></a>
+    </div>
+  </header>
+
+    <details class="indice card" id="indice" open>
+      <summary class="indice-titulo">Ordem de leitura <span class="muted">(5)</span></summary>
+      <div class="indice-progresso">
+        <span class="progresso" data-ids="L7hEflQAQeg Zo4hSRXD1Ww EQHbmhPT4oY" data-rotulo="essenciais"></span>
+<span class="progresso" data-ids="L7hEflQAQeg Zo4hSRXD1Ww EQHbmhPT4oY sMkeP2FQWbc TI9MiZJnFSg" data-sufixo="no total"></span>      </div>
+      <p class="indice-grupo">Essenciais</p>
+      <ol><li data-id="L7hEflQAQeg"><a href="#v-L7hEflQAQeg"><span class="ind-t">Quando trocar o LLM por um modelo de decisão no workflow</span><span class="ind-min">5 min</span></a></li><li data-id="Zo4hSRXD1Ww"><a href="#v-Zo4hSRXD1Ww"><span class="ind-t">Como fechar o ciclo de agentes de código até a produção</span><span class="ind-min">5 min</span></a></li><li data-id="EQHbmhPT4oY"><a href="#v-EQHbmhPT4oY"><span class="ind-t">De pastas de arquivos a um banco que agentes consultam</span><span class="ind-min">5 min</span></a></li></ol>
+      <p class="indice-grupo">Radar</p>
+      <ol start="4"><li data-id="sMkeP2FQWbc"><a href="#v-sMkeP2FQWbc"><span class="ind-t">Como dar contexto de negócio a um agente de dados</span><span class="ind-min">4 min</span></a></li><li data-id="TI9MiZJnFSg"><a href="#v-TI9MiZJnFSg"><span class="ind-t">Como levar o saber de vendedores para um agente vertical</span><span class="ind-min">4 min</span></a></li></ol>
+      <p class="indice-atalhos js-only"><button type="button" class="abrir-atalhos">Atalhos de teclado <kbd>?</kbd></button></p>
+    </details>
+
+    <div class="talks">
+<article class="video essencial" id="v-L7hEflQAQeg" data-tema="agentes" data-n="1" data-total="5" aria-labelledby="t-L7hEflQAQeg">
+  <header class="sec-head">
+    <span class="step" aria-hidden="true">01</span>
+    <div class="sec-titulo">
+<p class="selo-essencial">essencial do dia<span>: Mostra como separar decisão rápida de investigação cara e usar avaliações para buscar estratégias. É talk de fornecedor, com pouco método.</span></p>      <h2 id="t-L7hEflQAQeg">Quando trocar o LLM por um modelo de decisão no workflow</h2>
+      <p class="titulo-original" lang="en">Your Automation Is Overthinking It</p>
+      <p class="tese">Reserve o LLM para o raciocínio difícil e deixe decisões repetitivas para um modelo de decisão rápido e barato dentro de um workflow.</p>
+      <p class="selo-estudado" aria-hidden="true">estudado ✓</p>
+    </div>
+  </header>
+
+  <div class="chips">
+    <a class="chip chip-tema" href="../trilhas/agentes.html">Agentes<span class="sr">: ver a trilha do tema</span></a>
+    <span class="chip">≈ 5 min de leitura</span>
+    <span class="chip" role="img" aria-label="Complexidade 3 de 5">nível ●●●○○</span>
+<span class="chip">Chibi Vikram &amp; Kevin Bernstein, UiPath</span>    <a class="chip chip-link" href="https://www.youtube.com/watch?v=L7hEflQAQeg" target="_blank" rel="noopener" data-yt="L7hEflQAQeg" data-t="0"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>Assistir (15:43)</a>
+  </div>
+
+<p class="objetivo"><span class="objetivo-rotulo">Depois deste talk você consegue</span> desenhar um workflow que separa regras fixas, decisões rápidas e investigação por agente</p>
+  <section class="card resumo">
+    <h3>Em 3 frases</h3>
+<p>A UiPath mostra como combinar passos determinísticos, decisões rápidas do modelo Jev e agentes mais lentos em um mesmo fluxo, usando um caso de fraude bancária.</p><p>Em reranking (reordenação de trechos), uma busca automática por estratégias com eval subiu a nota de 0,866 para 0,889 ao organizar as chamadas ao Jev em formato de torneio.</p><p>Na triagem de e-mails, um LLM propõe e refina as categorias com base nos resultados do Jev, e depois só o Jev classifica cada mensagem nova.</p>  </section>
+
+  <section class="antes-de-ler">
+    <h3 class="rotulo-mao">Antes de ler</h3>
+    <ul class="termos">
+      <li><a href="#a-L7hEflQAQeg-eval-suite"><strong>Eval suite</strong> <span>conjunto de avaliações automáticas</span> <em>analogia abaixo</em></a></li>
+<li><a href="../glossario.html#g-decision-model"><strong>Decision model</strong> <span>modelo barato que devolve rótulo e probabilidade</span> <em>analogia no glossário</em></a></li><li><a href="../glossario.html#g-sistema-deterministico"><strong>Sistema determinístico</strong> <span>deterministic system (mesma entrada, mesma saída)</span> <em>analogia no glossário</em></a></li><li><a href="../glossario.html#g-system-2-thinking"><strong>System 2 thinking</strong> <span>pensamento lento e deliberado</span> <em>analogia no glossário</em></a></li><li><a href="../glossario.html#g-rag"><strong>RAG</strong> <span>geração com recuperação de memória</span> <em>analogia no glossário</em></a></li><li><a href="../glossario.html#g-re-ranker"><strong>Re-ranker</strong> <span>modelo que reordena candidatos e escolhe os melhores</span> <em>analogia no glossário</em></a></li>    </ul>
+    <details class="mais-termos">
+      <summary>Mais 2 termos</summary>
+      <ul class="termos"><li><a href="../glossario.html#g-hill-climbing"><strong>Hill climbing</strong> <span>melhoria em pequenos passos guiada pela métrica</span> <em>analogia no glossário</em></a></li><li><a href="../glossario.html#g-fine-tuning"><strong>Fine-tuning</strong> <span>ajuste fino de um modelo</span> <em>analogia no glossário</em></a></li></ul>
+    </details>
+  </section>
+
+  <div class="ideias">
+<div class="ideia">
+  <div class="ideia-texto">
+    <h3>A decisão rápida fica entre a regra e o agente</h3>
+    <p>O fluxo de controle segue determinístico, com pontos de decisão claros onde um modelo escolhe o caminho. Os palestrantes colocam o Jev entre o if/else e o agente completo. Ele é rápido e roda muitas chamadas em paralelo, mas não substitui um LLM inteiro em inteligência.</p>
+  </div>
+  <figure class="shot" style="--tilt: -0.6deg">
+    <a class="ampliar" href="../img/L7hEflQAQeg/0.jpg" data-legenda="Onde o modelo de decisão se encaixa na automação"><img src="../img/L7hEflQAQeg/0.jpg" alt="Slide &#39;What inspired our talk&#39; compara Traditional, Just-in-time e Smart Software: processo conhecido com julgamentos do modelo em passos específicos." loading="lazy" decoding="async" width="1280" height="720"><span class="sr"> (ampliar imagem)</span></a>
+    <figcaption><span>Onde o modelo de decisão se encaixa na automação</span><a class="minuto" href="https://www.youtube.com/watch?v=L7hEflQAQeg&amp;t=130s" target="_blank" rel="noopener" data-yt="L7hEflQAQeg" data-t="130" aria-label="Assistir a partir de 02:10"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>02:10</a></figcaption>
+  </figure>
+</div><div class="ideia">
+  <div class="ideia-texto">
+    <h3>Escalar para o agente só quando falta evidência</h3>
+    <p>Na demo, o Jev analisa 60 transações e pergunta se há informação suficiente sobre uma cobrança de US$ 48 mil. Como não há, um agente System 2 (lento e investigativo) consulta a API do banco. Depois o Jev responde de novo, outro modelo dá a nota e, no processo típico, um humano revisa.</p>
+  </div>
+  <figure class="shot" style="--tilt: 0.6deg">
+    <a class="ampliar" href="../img/L7hEflQAQeg/1.jpg" data-legenda="A falta de evidência dispara a investigação mais cara"><img src="../img/L7hEflQAQeg/1.jpg" alt="Canvas UiPath do fluxo AccountFraudReview: System 1 faz 61 chamadas em 10 s; System 2 roda 1 vez em 22 s, acionado para buscar evidência na bank API." loading="lazy" decoding="async" width="1280" height="720"><span class="sr"> (ampliar imagem)</span></a>
+    <figcaption><span>A falta de evidência dispara a investigação mais cara</span><a class="minuto" href="https://www.youtube.com/watch?v=L7hEflQAQeg&amp;t=346s" target="_blank" rel="noopener" data-yt="L7hEflQAQeg" data-t="346" aria-label="Assistir a partir de 05:46"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>05:46</a></figcaption>
+  </figure>
+</div><div class="ideia">
+  <div class="ideia-texto">
+    <h3>Eval mais busca automática encontra arquiteturas</h3>
+    <p>A equipe deu a um modelo os evals de reranking, a nota alcançada com LLM e as três APIs do Jev, e pediu uma estratégia que igualasse a nota. A sessão rodou por 14 horas em hill climbing (melhoria em pequenos passos guiada pela métrica). A nota foi de 0,866 na chamada direta para 0,889.</p>
+  </div>
+  <figure class="shot" style="--tilt: -0.6deg">
+    <a class="ampliar" href="../img/L7hEflQAQeg/2.jpg" data-legenda="A forma de chamar o modelo mudou o resultado"><img src="../img/L7hEflQAQeg/2.jpg" alt="Gráfico de NDCG@10 do reranking: Pointwise 0,850; fusão 0,875; 0,887; Tournament 0,889 (melhor); comparação única 0,866; sem reranker 0,834." loading="lazy" decoding="async" width="1280" height="720"><span class="sr"> (ampliar imagem)</span></a>
+    <figcaption><span>A forma de chamar o modelo mudou o resultado</span><a class="minuto" href="https://www.youtube.com/watch?v=L7hEflQAQeg&amp;t=561s" target="_blank" rel="noopener" data-yt="L7hEflQAQeg" data-t="561" aria-label="Assistir a partir de 09:21"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>09:21</a></figcaption>
+  </figure>
+</div>    <details class="mais-ideias">
+      <summary>Mais 2 ideias deste talk</summary>
+<div class="ideia">
+  <div class="ideia-texto">
+    <h3>Reranking em formato de torneio</h3>
+    <p>Em vez de dar nota a cada trecho isolado, a estratégia divide os trechos em grupos que competem entre si. Os vencedores avançam de rodada até sobrarem os mais relevantes. São milhares de chamadas ao Jev e, segundo os palestrantes, o total ainda ficou abaixo de um segundo.</p>
+  </div>
+  <figure class="shot" style="--tilt: -0.6deg">
+    <a class="ampliar" href="../img/L7hEflQAQeg/3.jpg" data-legenda="Comparar em grupos e promover os melhores"><img src="../img/L7hEflQAQeg/3.jpg" alt="Diagrama &#39;Tournament Strategy&#39;: 100 candidatos do hybrid top 100 divididos em quatro grupos paralelos, com avanço por rodadas até a comparação final." loading="lazy" decoding="async" width="1280" height="720"><span class="sr"> (ampliar imagem)</span></a>
+    <figcaption><span>Comparar em grupos e promover os melhores</span><a class="minuto" href="https://www.youtube.com/watch?v=L7hEflQAQeg&amp;t=625s" target="_blank" rel="noopener" data-yt="L7hEflQAQeg" data-t="625" aria-label="Assistir a partir de 10:25"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>10:25</a></figcaption>
+  </figure>
+</div><div class="ideia">
+  <div class="ideia-texto">
+    <h3>LLM desenha as categorias, Jev opera</h3>
+    <p>Um LLM propõe categorias iniciais. O Jev classifica todos os e-mails e mostra quais categorias ficam vazias, inchadas ou mal preenchidas. O LLM ajusta a lista e o ciclo repete. Com a lista pronta, cada e-mail novo passa só pelo Jev e segue para o time certo.</p>
+  </div>
+  <figure class="shot" style="--tilt: 0.6deg">
+    <a class="ampliar" href="../img/L7hEflQAQeg/4.jpg" data-legenda="O raciocínio caro é usado na criação, fora da operação"><img src="../img/L7hEflQAQeg/4.jpg" alt="Slide &#39;Mining&#39;: LLM propõe categorias (technical issue, billing etc.); Jev julga 480 e-mails de teste e o código aponta o que refinar." loading="lazy" decoding="async" width="1280" height="720"><span class="sr"> (ampliar imagem)</span></a>
+    <figcaption><span>O raciocínio caro é usado na criação, fora da operação</span><a class="minuto" href="https://www.youtube.com/watch?v=L7hEflQAQeg&amp;t=781s" target="_blank" rel="noopener" data-yt="L7hEflQAQeg" data-t="781" aria-label="Assistir a partir de 13:01"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>13:01</a></figcaption>
+  </figure>
+</div>    </details>
+  </div>
+
+  <div class="nums">
+    <a class="num" href="https://www.youtube.com/watch?v=L7hEflQAQeg&amp;t=408s" target="_blank" rel="noopener" data-yt="L7hEflQAQeg" data-t="408"><strong>50x</strong><span>ganho de velocidade relatado em clientes que trocaram LLM por Jev</span><span class="num-t"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>06:48<span class="sr">, assistir neste minuto</span></span></a>
+    <a class="num" href="https://www.youtube.com/watch?v=L7hEflQAQeg&amp;t=439s" target="_blank" rel="noopener" data-yt="L7hEflQAQeg" data-t="439"><strong>7,1x</strong><span>redução de custo relatada frente a um LLM tradicional</span><span class="num-t"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>07:19<span class="sr">, assistir neste minuto</span></span></a>
+    <a class="num" href="https://www.youtube.com/watch?v=L7hEflQAQeg&amp;t=530s" target="_blank" rel="noopener" data-yt="L7hEflQAQeg" data-t="530"><strong>14 horas</strong><span>duração da sessão automática de busca por estratégias de reranking</span><span class="num-t"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>08:50<span class="sr">, assistir neste minuto</span></span></a>
+    <a class="num" href="https://www.youtube.com/watch?v=L7hEflQAQeg&amp;t=561s" target="_blank" rel="noopener" data-yt="L7hEflQAQeg" data-t="561"><strong>0,866 a 0,889</strong><span>nota de reranking, da chamada direta à estratégia melhorada</span><span class="num-t"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>09:21<span class="sr">, assistir neste minuto</span></span></a>
+  </div>
+
+  <div class="casper" id="a-L7hEflQAQeg-eval-suite">
+    <span class="tag">analogia</span>
+    <p class="analogia"><strong>Eval suite (conjunto de avaliações automáticas).</strong> Uma eval suite é como a prova padrão que a escola aplica todo ano, com as mesmas questões e o mesmo gabarito, para comparar turmas diferentes de forma justa.</p>
+    <ol class="passos"><li>Uma eval suite (conjunto de avaliações) é uma lista fixa de perguntas com a resposta certa já conhecida, usada para dar nota a um sistema de IA.</li><li>Cada exemplo junta uma entrada e o resultado esperado. No reranking do talk, a entrada é uma pergunta com vários trechos, e o esperado é saber quais trechos são relevantes.</li><li>Um script roda o sistema em todos os exemplos, compara as saídas com o gabarito e devolve uma nota única, como 0,866.</li><li>Como as perguntas não mudam, a mesma suíte serve para comparar opções. A equipe da UiPath usava a sua para decidir a troca de um modelo por outro.</li><li>A nota também pode guiar uma busca automática, como as 14 horas de hill climbing do talk. Nesse uso, guarde exemplos que a busca nunca viu para checar se o ganho se mantém fora da suíte.</li></ol>
+    <div class="fluxo" role="list" aria-label="Como funciona">
+      <div class="no" role="listitem"><strong>EXEMPLOS COM GABARITO</strong><span>entrada e resposta esperada</span></div>
+<span class="seta" aria-hidden="true">→</span>      <div class="no" role="listitem"><strong>RODAR O SISTEMA</strong><span>modelo ou estratégia em teste</span></div>
+<span class="seta" aria-hidden="true">→</span>      <div class="no" role="listitem"><strong>COMPARAR SAÍDAS</strong><span>acertos contra o gabarito</span></div>
+<span class="seta" aria-hidden="true">→</span>      <div class="no fim" role="listitem"><strong>NOTA ÚNICA</strong><span>número para comparar versões</span></div>
+    </div>
+<p class="pre">Ajuda saber antes: <a href="../glossario.html#g-eval">Eval</a>, <a href="../glossario.html#g-llm">LLM</a>, <a href="../glossario.html#g-re-ranker">Re-ranker</a></p>  </div>
+
+  <div class="casper critica">
+    <span class="tag">leitura crítica</span>
+    <p>É um talk de fornecedor, que termina divulgando o Maestro Flow. O ganho de 50 vezes em velocidade e 7,1 vezes em custo vem de clientes não identificados, sem método. A demo é um caso só e roteirizado. As notas 0,866 e 0,889 aparecem sem nome da métrica na fala, tamanho do eval, nota do LLM de referência ou teste em dados separados. Uma busca de 14 horas sobre o mesmo eval pode causar ajuste excessivo. A triagem de e-mails não traz medida de acerto, e o custo das milhares de chamadas do torneio não é informado.</p>
+  </div>
+
+  <section class="card autoteste">
+    <h3>Teste você mesmo</h3>
+    <p class="muted">Responda de cabeça antes de abrir. Lembrar com esforço é o que fixa.</p>
+    <ol class="perguntas">
+      <li><span class="tipo">lembrar</span> Como funciona o reranking em torneio mostrado no talk?
+        <details class="resposta"><summary>Ver resposta</summary><p>Os trechos são divididos em grupos e competem pela maior relevância em muitas chamadas ao Jev. Os vencedores de cada grupo avançam para novas rodadas até restarem os mais relevantes.</p></details>
+      </li>
+      <li><span class="tipo">aplicar</span> Sua caixa de suporte precisa encaminhar mensagens a times diferentes. Como usar o padrão do talk?
+        <details class="resposta"><summary>Ver resposta</summary><p>Um LLM propõe categorias, um modelo barato classifica o histórico, o LLM revisa categorias vazias ou inchadas e o ciclo repete. Depois só o modelo barato classifica as mensagens novas, com o acerto medido em uma amostra rotulada.</p></details>
+      </li>
+      <li><span class="tipo">criticar</span> O que falta para confiar no ganho de 0,866 para 0,889 em reranking?
+        <details class="resposta"><summary>Ver resposta</summary><p>A métrica, o tamanho do eval, a variação entre execuções, a nota do LLM de referência e um teste em dados que a busca de 14 horas não viu. Sem isso, o ganho pode ser ajuste excessivo ao eval.</p></details>
+      </li>
+    </ol>
+  </section>
+
+  <div class="casper experimento">
+    <span class="tag">experimente · 45 min</span>
+    <p class="exp-titulo"><strong>Compare nota individual e torneio no reranking</strong></p>
+    <p class="muted">Você precisa de: Python ou Claude Code, acesso por API a um modelo pequeno e 10 perguntas com 20 trechos cada</p>
+    <ol class="passos"><li>Marque à mão o trecho correto de cada uma das 10 perguntas.</li><li>Peça ao modelo uma nota de 0 a 10 para cada trecho isolado e guarde os 3 melhores.</li><li>Rode um torneio com grupos de 5 trechos, promova os 2 melhores de cada grupo e repita até restarem 3.</li><li>Compare em quantas perguntas o trecho correto ficou entre os 3, além do tempo e do número de chamadas.</li></ol>
+    <p><strong>Deu certo se:</strong> Você tem uma tabela com acerto, tempo e chamadas das duas estratégias e sabe dizer qual usaria no seu caso.</p>
+  </div>
+
+  <section class="card painel">
+    <h3>O que fazer com isso</h3>
+    <ul class="acoes"><li>Liste as chamadas de LLM de um fluxo seu e marque quais só respondem sim, não ou uma categoria.</li><li>Para uma dessas chamadas, monte 30 exemplos rotulados e compare um modelo menor com o atual em acerto, latência e custo.</li><li>Adicione a um agente seu um passo que pergunta se há evidência suficiente antes de acionar a investigação mais cara.</li></ul>
+  </section>
+
+  <section class="relacionados">
+    <h3 class="rotulo-mao">Conversa com outros talks</h3>
+    <ul>
+<li><span class="relacao">complementa</span> <a href="../edicoes/2026-11-27.html#v-K5_ST-kMrvY">Quando trocar o LLM por um modelo de decisão</a> <span class="muted">· Goyal indica o decision model quando a saída cabe em rótulos. A UiPath o encaixa num workflow que escala para o agente.</span></li><li><a href="../edicoes/2026-11-28.html#v-5hhlNHRVxB4">Modelo de decisão barato da interface ao banco de dados</a> <span class="muted">· 28 nov · em comum: Decision model, Re-ranker, System 2 thinking</span></li><li><a href="../edicoes/2026-11-27.html#v-K5_ST-kMrvY">Quando trocar o LLM por um modelo de decisão</a> <span class="muted">· 27 nov · em comum: Decision model, Fine-tuning, Re-ranker</span></li><li><a href="../edicoes/2026-10-25.html#v-dZgA6btnb_s">Como impedir o modelo de inventar números</a> <span class="muted">· 25 out · em comum: RAG, Re-ranker, Sistema determinístico</span></li>    </ul>
+  </section>
+
+  <footer class="talk-fim">
+    <div class="talk-acoes">
+      <label class="estudei js-only"><input type="checkbox" data-id="L7hEflQAQeg"> <span class="estudei-txt">Marquei como estudado</span><span class="sr">: <span lang="en">Your Automation Is Overthinking It</span></span></label>
+      <details class="levo js-only" data-levo="L7hEflQAQeg">
+        <summary>O que eu levo deste talk</summary>
+        <label class="sr" for="nota-L7hEflQAQeg">O que eu levo deste talk (fica só neste aparelho)</label>
+        <textarea id="nota-L7hEflQAQeg" data-nota="L7hEflQAQeg" rows="2" placeholder="Uma frase com as suas palavras. Fica salva só neste aparelho."></textarea>
+      </details>
+    </div>
+    <div class="talk-nav">
+      <a class="voltar-indice" href="#indice">↑ Índice</a>
+      <a class="proximo" href="#v-Zo4hSRXD1Ww">Próximo <span>Como fechar o ciclo de agentes de código até a produção</span> <span aria-hidden="true">↓</span></a>
+    </div>
+  </footer>
+</article><article class="video essencial" id="v-Zo4hSRXD1Ww" data-tema="engenharia-de-software" data-n="2" data-total="5" aria-labelledby="t-Zo4hSRXD1Ww">
+  <header class="sec-head">
+    <span class="step" aria-hidden="true">02</span>
+    <div class="sec-titulo">
+<p class="selo-essencial">essencial do dia<span>: Dá um fluxo copiável para agentes de código: mapa da base, risco declarado no PR e merge conduzido por script. É o relato de um único desenvolvedor.</span></p>      <h2 id="t-Zo4hSRXD1Ww">Como fechar o ciclo de agentes de código até a produção</h2>
+      <p class="titulo-original" lang="en">Closing the Agentic Loop</p>
+      <p class="tese">Agente ganha autonomia por etapas: mapa da base, verificação em script, dano limitado e atrito que volta como tarefa.</p>
+      <p class="selo-estudado" aria-hidden="true">estudado ✓</p>
+    </div>
+  </header>
+
+  <div class="chips">
+    <a class="chip chip-tema" href="../trilhas/engenharia-de-software.html">Engenharia de software<span class="sr">: ver a trilha do tema</span></a>
+    <span class="chip">≈ 5 min de leitura</span>
+    <span class="chip" role="img" aria-label="Complexidade 3 de 5">nível ●●●○○</span>
+<span class="chip">Kent C. Dodds</span>    <a class="chip chip-link" href="https://www.youtube.com/watch?v=Zo4hSRXD1Ww" target="_blank" rel="noopener" data-yt="Zo4hSRXD1Ww" data-t="0"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>Assistir (1:02:59)</a>
+  </div>
+
+<p class="objetivo"><span class="objetivo-rotulo">Depois deste talk você consegue</span> montar um fluxo de PR para agentes com intenção declarada, classificação de risco e regra de merge</p>
+  <section class="card resumo">
+    <h3>Em 3 frases</h3>
+<p>Kent C. Dodds relata como mantém sozinho um produto de 1,5 milhão de linhas com agentes que, em boa parte, fazem merge sem revisão humana.</p><p>O processo se apoia em um mapa de primitivas, ADRs (registros de decisão de arquitetura), um modelo de PR (pull request) e um script que conduz verificação e merge conforme o risco.</p><p>Depois de publicar, o agente confere a produção e registra o que atrapalhou, e esses registros viram novas correções.</p>  </section>
+
+  <section class="antes-de-ler">
+    <h3 class="rotulo-mao">Antes de ler</h3>
+    <ul class="termos">
+      <li><a href="#a-Zo4hSRXD1Ww-primitivas-do-sistema"><strong>Primitivas do sistema</strong> <span>primitives</span> <em>analogia abaixo</em></a></li>
+<li><a href="../glossario.html#g-adr-architectural-decision-record"><strong>ADR (architectural decision record)</strong> <span>registro de decisão de arquitetura</span></a></li><li><a href="../glossario.html#g-claude-md-agents-md"><strong>CLAUDE.md / AGENTS.md</strong> <span>arquivo de instruções carregado no contexto do agente</span> <em>analogia no glossário</em></a></li><li><a href="../glossario.html#g-one-way-door-two-way-door"><strong>One-way door / two-way door</strong> <span>porta de mão única / de mão dupla</span></a></li><li><a href="../glossario.html#g-progressive-disclosure"><strong>Progressive disclosure</strong> <span>revelar ferramentas ao agente só quando necessário</span> <em>analogia no glossário</em></a></li><li><a href="../glossario.html#g-blast-radius"><strong>Blast radius</strong> <span>raio de impacto</span> <em>analogia no glossário</em></a></li>    </ul>
+    <details class="mais-termos">
+      <summary>Mais 2 termos</summary>
+      <ul class="termos"><li><a href="../glossario.html#g-feature-flag"><strong>Feature flag</strong> <span>chave que liga ou desliga um recurso sem novo deploy</span> <em>analogia no glossário</em></a></li><li><a href="../glossario.html#g-skill"><strong>Skill</strong> <span>habilidade, julgamento institucional escrito para o agente executar</span> <em>analogia no glossário</em></a></li></ul>
+    </details>
+  </section>
+
+  <div class="ideias">
+<div class="ideia">
+  <div class="ideia-texto">
+    <h3>Mapa de primitivas da base de código</h3>
+    <p>Um arquivo YAML lista as peças com que o produto é construído, como superfícies de entrada, autenticação, runtime e armazenamento. Cada peça aponta para código, documentação e ADRs. O formato permite checagens determinísticas, e o agente discute mudanças sabendo o que já existe. Kent considera este o item mais crítico para começar.</p>
+  </div>
+  <figure class="shot" style="--tilt: -0.6deg">
+    <a class="ampliar" href="../img/Zo4hSRXD1Ww/0.jpg" data-legenda="O mapa liga cada peça do produto ao código, à documentação e às decisões."><img src="../img/Zo4hSRXD1Ww/0.jpg" alt="Arquivo primitives.yaml no GitHub, com o cabeçalho &#39;Kody system primitives map (taxonomy)&#39; e comentários sobre vocabulário e riscos." loading="lazy" decoding="async" width="1280" height="720"><span class="sr"> (ampliar imagem)</span></a>
+    <figcaption><span>O mapa liga cada peça do produto ao código, à documentação e às decisões.</span><a class="minuto" href="https://www.youtube.com/watch?v=Zo4hSRXD1Ww&amp;t=980s" target="_blank" rel="noopener" data-yt="Zo4hSRXD1Ww" data-t="980" aria-label="Assistir a partir de 16:20"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>16:20</a></figcaption>
+  </figure>
+</div><div class="ideia">
+  <div class="ideia-texto">
+    <h3>Decisões registradas e AGENTS.md curto</h3>
+    <p>Cada ADR guarda contexto, decisão, consequências e status (aceita ou substituída). Kent cria os registros conversando com o agente e diz que já não os lê. O AGENTS.md fica mínimo, com o propósito do projeto, a verificação local e um mapa de onde procurar. Um teste quebra o build se ele passar de 21 linhas.</p>
+  </div>
+  <figure class="shot" style="--tilt: 0.6deg">
+    <a class="ampliar" href="../img/Zo4hSRXD1Ww/1.jpg" data-legenda="A estrutura mínima de um registro de decisão."><img src="../img/Zo4hSRXD1Ww/1.jpg" alt="ADR 0100-explicit-state-machines.md renderizado, com a seção Consequences: agentes descobrem transições legais; validação falha em estados malformados." loading="lazy" decoding="async" width="1280" height="720"><span class="sr"> (ampliar imagem)</span></a>
+    <figcaption><span>A estrutura mínima de um registro de decisão.</span><a class="minuto" href="https://www.youtube.com/watch?v=Zo4hSRXD1Ww&amp;t=1413s" target="_blank" rel="noopener" data-yt="Zo4hSRXD1Ww" data-t="1413" aria-label="Assistir a partir de 23:33"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>23:33</a></figcaption>
+  </figure>
+</div><div class="ideia">
+  <div class="ideia-texto">
+    <h3>Modelo de PR que ensina na hora certa</h3>
+    <p>O PR declara a intenção, se a porta é de mão única ou dupla, o que limpar, a verificação manual e as primitivas tocadas, com diagrama. O agente descobre cada exigência no momento de cumpri-la. Segundo Kent, ao preencher os campos ele às vezes percebe código a apagar ou algo a simplificar antes de abrir o PR.</p>
+  </div>
+  <figure class="shot" style="--tilt: -0.6deg">
+    <a class="ampliar" href="../img/Zo4hSRXD1Ww/2.jpg" data-legenda="O modelo de PR funciona como instrução revelada só quando necessária."><img src="../img/Zo4hSRXD1Ww/2.jpg" alt="Modelo de PR bruto com seções Intent, Door (two-way ou one-way), Cleanup (none, needed, done) e What to delete." loading="lazy" decoding="async" width="1280" height="720"><span class="sr"> (ampliar imagem)</span></a>
+    <figcaption><span>O modelo de PR funciona como instrução revelada só quando necessária.</span><a class="minuto" href="https://www.youtube.com/watch?v=Zo4hSRXD1Ww&amp;t=2412s" target="_blank" rel="noopener" data-yt="Zo4hSRXD1Ww" data-t="2412" aria-label="Assistir a partir de 40:12"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>40:12</a></figcaption>
+  </figure>
+</div>    <details class="mais-ideias">
+      <summary>Mais 2 ideias deste talk</summary>
+<div class="ideia">
+  <div class="ideia-texto">
+    <h3>Ship PR como script, com merge por risco</h3>
+    <p>Em vez de uma skill longa, o agente pergunta a um script qual é o próximo passo: tirar o PR de rascunho, esperar o CI, corrigir falhas e comentários. Riscos baixo e médio fazem merge com CI verde. Risco alto, como autenticação, cobrança ou migração de dados, espera o humano. Depois o agente confirma a publicação no endpoint de saúde.</p>
+  </div>
+  <figure class="shot" style="--tilt: -0.6deg">
+    <a class="ampliar" href="../img/Zo4hSRXD1Ww/3.jpg" data-legenda="O código decide o próximo passo e o agente executa."><img src="../img/Zo4hSRXD1Ww/3.jpg" alt="Tabela &#39;What it covers&#39; do pacote ship-pr com os passos ready, ci, ai-review, merge, deploy, friction e report, e o que cada um checa." loading="lazy" decoding="async" width="1280" height="720"><span class="sr"> (ampliar imagem)</span></a>
+    <figcaption><span>O código decide o próximo passo e o agente executa.</span><a class="minuto" href="https://www.youtube.com/watch?v=Zo4hSRXD1Ww&amp;t=3094s" target="_blank" rel="noopener" data-yt="Zo4hSRXD1Ww" data-t="3094" aria-label="Assistir a partir de 51:34"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>51:34</a></figcaption>
+  </figure>
+</div><div class="ideia">
+  <div class="ideia-texto">
+    <h3>Registro de atrito e erros baratos</h3>
+    <p>Ao terminar, o agente relata o que dificultou o trabalho, com reprodução e custo. Outro agente agrupa os relatos e dispara correções. Feature flags (chaves que ligam e desligam recursos) e backups com restauração testada reduzem o custo de errar. Erros de produção e feedback de usuários também acionam agentes.</p>
+  </div>
+  <figure class="shot" style="--tilt: 0.6deg">
+    <a class="ampliar" href="../img/Zo4hSRXD1Ww/4.jpg" data-legenda="O agente registrou um defeito fora da sua tarefa, com passos de reprodução."><img src="../img/Zo4hSRXD1Ww/4.jpg" alt="Issue #4697 fechada: &#39;Expires [object Object]&#39; em convites de pacote; seções O que aconteceu, como reproduzir e o que se esperava." loading="lazy" decoding="async" width="1280" height="720"><span class="sr"> (ampliar imagem)</span></a>
+    <figcaption><span>O agente registrou um defeito fora da sua tarefa, com passos de reprodução.</span><a class="minuto" href="https://www.youtube.com/watch?v=Zo4hSRXD1Ww&amp;t=3621s" target="_blank" rel="noopener" data-yt="Zo4hSRXD1Ww" data-t="3621" aria-label="Assistir a partir de 1:00:21"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>1:00:21</a></figcaption>
+  </figure>
+</div>    </details>
+  </div>
+
+  <div class="nums">
+    <a class="num" href="https://www.youtube.com/watch?v=Zo4hSRXD1Ww&amp;t=263s" target="_blank" rel="noopener" data-yt="Zo4hSRXD1Ww" data-t="263"><strong>1,5 milhão</strong><span>linhas de código do produto que Kent mantém sozinho</span><span class="num-t"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>04:23<span class="sr">, assistir neste minuto</span></span></a>
+    <a class="num" href="https://www.youtube.com/watch?v=Zo4hSRXD1Ww&amp;t=759s" target="_blank" rel="noopener" data-yt="Zo4hSRXD1Ww" data-t="759"><strong>US$ 20-25 mil</strong><span>estimativa dele para os créditos de tokens usados no produto</span><span class="num-t"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>12:39<span class="sr">, assistir neste minuto</span></span></a>
+    <a class="num" href="https://www.youtube.com/watch?v=Zo4hSRXD1Ww&amp;t=1726s" target="_blank" rel="noopener" data-yt="Zo4hSRXD1Ww" data-t="1726"><strong>100</strong><span>ADRs acumulados no projeto</span><span class="num-t"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>28:46<span class="sr">, assistir neste minuto</span></span></a>
+    <a class="num" href="https://www.youtube.com/watch?v=Zo4hSRXD1Ww&amp;t=1818s" target="_blank" rel="noopener" data-yt="Zo4hSRXD1Ww" data-t="1818"><strong>21</strong><span>limite de linhas do AGENTS.md antes de o build falhar</span><span class="num-t"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>30:18<span class="sr">, assistir neste minuto</span></span></a>
+  </div>
+
+  <div class="casper" id="a-Zo4hSRXD1Ww-primitivas-do-sistema">
+    <span class="tag">analogia</span>
+    <p class="analogia"><strong>Primitivas do sistema (primitives).</strong> As primitivas do sistema são como o inventário de uma cozinha de restaurante, que lista panelas, fornos e ingredientes da casa para o chef montar um prato novo sem comprar o que já tem.</p>
+    <ol class="passos"><li>Todo produto de software é montado com peças básicas que se repetem, como a tela do site, o login e o lugar onde os dados ficam guardados.</li><li>Primitivas (primitives, peças básicas) são essas peças, agrupadas por tipo, como superfícies de entrada, autenticação, runtime (ambiente que executa o código) e armazenamento.</li><li>Um arquivo estruturado, como YAML ou JSON, lista cada primitiva e aponta para o código, a documentação e os registros de decisão ligados a ela.</li><li>Com esse mapa, o agente acha o que precisa sem vasculhar milhões de linhas, o que economiza tempo e tokens, e scripts conseguem checar o arquivo de forma determinística.</li><li>Ao discutir uma mudança, o agente consulta o mapa e propõe expandir uma primitiva, juntar duas que se sobrepõem ou remover as que só serviam a um recurso apagado.</li></ol>
+    <div class="fluxo" role="list" aria-label="Como funciona">
+      <div class="no" role="listitem"><strong>PEDIDO DE MUDANÇA</strong><span>Você descreve o recurso ao agente</span></div>
+<span class="seta" aria-hidden="true">→</span>      <div class="no" role="listitem"><strong>MAPA DE PRIMITIVAS</strong><span>Arquivo YAML com as peças do produto</span></div>
+<span class="seta" aria-hidden="true">→</span>      <div class="no" role="listitem"><strong>CÓDIGO, DOCS E ADRS</strong><span>Cada peça aponta onde procurar</span></div>
+<span class="seta" aria-hidden="true">→</span>      <div class="no fim" role="listitem"><strong>PLANO DA MUDANÇA</strong><span>Expandir, combinar ou remover peças</span></div>
+    </div>
+<p class="pre">Ajuda saber antes: <a href="../glossario.html#g-agente-de-ia">Agente de IA</a>, <a href="../glossario.html#g-token">Token</a></p>  </div>
+
+  <div class="casper critica">
+    <span class="tag">leitura crítica</span>
+    <p>É o relato de um único desenvolvedor sobre o próprio produto, o Kody, que ele vende durante o talk e usa no fluxo de Ship PR. Ele diz ter recebido créditos de tokens de Cursor, Devin e GitHub em troca de feedback, o que reduz o peso do custo. Não há dados de defeitos, incidentes, usuários ou comparação com revisão humana. Linhas de código não medem valor, como ele mesmo admite. Fazer merge sem ler pode não servir a times maiores ou áreas reguladas.</p>
+  </div>
+
+  <section class="card autoteste">
+    <h3>Teste você mesmo</h3>
+    <p class="muted">Responda de cabeça antes de abrir. Lembrar com esforço é o que fixa.</p>
+    <ol class="perguntas">
+      <li><span class="tipo">lembrar</span> Quais são os três pilares para o agente ganhar confiança e o que o script de Ship PR faz com mudanças de alto risco?
+        <details class="resposta"><summary>Ver resposta</summary><p>Gerar um bom PR, revisar e verificar, e limitar o raio de impacto. Mudança de alto risco espera aprovação explícita do humano antes do merge.</p></details>
+      </li>
+      <li><span class="tipo">aplicar</span> Um agente propõe unir as colunas nome e sobrenome do seu banco em uma só. Como classificar e tratar essa mudança?
+        <details class="resposta"><summary>Ver resposta</summary><p>É porta de mão única, porque não dá para separar com segurança depois. Trate como alto risco, revise antes do merge, tenha backup testado e, se possível, faça a transição atrás de uma feature flag mantendo os dados antigos.</p></details>
+      </li>
+      <li><span class="tipo">criticar</span> Por que o relato não basta para concluir que fazer merge sem revisão humana é seguro?
+        <details class="resposta"><summary>Ver resposta</summary><p>É um caso único, de um desenvolvedor solo, sem métricas de defeitos ou incidentes nem comparação. Ele vende o produto usado no fluxo e recebeu créditos de tokens de fornecedores.</p></details>
+      </li>
+    </ol>
+  </section>
+
+  <div class="casper experimento">
+    <span class="tag">experimente · 30 min</span>
+    <p class="exp-titulo"><strong>Teste um modelo de PR com porta e limpeza</strong></p>
+    <p class="muted">Você precisa de: Claude Code ou outro agente de código e um repositório seu ou um fork de projeto público</p>
+    <ol class="passos"><li>Crie um modelo de PR com os campos intenção, porta (mão única ou dupla, com motivo), limpeza e verificação manual.</li><li>Peça ao agente uma mudança pequena e que escreva a descrição do PR seguindo o modelo.</li><li>Confira se a classificação da porta está correta e se o agente apagou ou apontou código sobrando.</li><li>Peça ao agente que registre em um arquivo o que atrapalhou a tarefa e como reproduzir.</li></ol>
+    <p><strong>Deu certo se:</strong> Você tem uma descrição de PR que permite decidir sobre o merge sem abrir o diff inteiro e ao menos um item de atrito reproduzível.</p>
+  </div>
+
+  <section class="card painel">
+    <h3>O que fazer com isso</h3>
+    <ul class="acoes"><li>Liste as primitivas de um repositório seu em um YAML, com o caminho do código e da documentação de cada uma.</li><li>Enxugue seu AGENTS.md ou CLAUDE.md para propósito, verificação local e mapa de leitura, e crie um teste que limite o tamanho.</li><li>Acrescente ao modelo de PR os campos intenção, porta de mão única ou dupla e o que limpar.</li><li>Peça ao agente, ao fim de cada tarefa, que registre o que atrapalhou, com passos de reprodução.</li></ul>
+  </section>
+
+  <section class="relacionados">
+    <h3 class="rotulo-mao">Conversa com outros talks</h3>
+    <ul>
+<li><span class="relacao">complementa</span> <a href="../edicoes/2026-11-09.html#v-MQiojLnK-E0">Revisor híbrido de PRs de dados na Robinhood</a> <span class="muted">· Joshi divide o trabalho entre script, agente e pessoa. Dodds aplica divisão parecida ao ciclo de PR e merge.</span></li><li><a href="../edicoes/2026-09-25.html#v-LlgiOCmFG_w">Como destravar o gargalo dos PRs com agentes</a> <span class="muted">· 25 set · em comum: Blast radius, One-way door / two-way door</span></li><li><a href="../edicoes/2026-11-04.html#v-5UgnatzpZ9E">Provar que um agente de banco é seguro antes de liberar</a> <span class="muted">· 4 nov · em comum: Blast radius, Feature flag</span></li><li><a href="../edicoes/2026-10-05.html#v-ZUZVNKFSmTM">Agente com zero credenciais: sandboxes por papel</a> <span class="muted">· 5 out · em comum: Blast radius, Progressive disclosure</span></li>    </ul>
+  </section>
+
+  <footer class="talk-fim">
+    <div class="talk-acoes">
+      <label class="estudei js-only"><input type="checkbox" data-id="Zo4hSRXD1Ww"> <span class="estudei-txt">Marquei como estudado</span><span class="sr">: <span lang="en">Closing the Agentic Loop</span></span></label>
+      <details class="levo js-only" data-levo="Zo4hSRXD1Ww">
+        <summary>O que eu levo deste talk</summary>
+        <label class="sr" for="nota-Zo4hSRXD1Ww">O que eu levo deste talk (fica só neste aparelho)</label>
+        <textarea id="nota-Zo4hSRXD1Ww" data-nota="Zo4hSRXD1Ww" rows="2" placeholder="Uma frase com as suas palavras. Fica salva só neste aparelho."></textarea>
+      </details>
+    </div>
+    <div class="talk-nav">
+      <a class="voltar-indice" href="#indice">↑ Índice</a>
+      <a class="proximo" href="#v-EQHbmhPT4oY">Próximo <span>De pastas de arquivos a um banco que agentes consultam</span> <span aria-hidden="true">↓</span></a>
+    </div>
+  </footer>
+</article><article class="video essencial" id="v-EQHbmhPT4oY" data-tema="dados-e-rag" data-n="3" data-total="5" aria-labelledby="t-EQHbmhPT4oY">
+  <header class="sec-head">
+    <span class="step" aria-hidden="true">03</span>
+    <div class="sec-titulo">
+<p class="selo-essencial">essencial do dia<span>: Ensina uma cascata reutilizável de deduplicação, extração com origem e resolução de entidades. Faltam medições de precisão e custo.</span></p>      <h2 id="t-EQHbmhPT4oY">De pastas de arquivos a um banco que agentes consultam</h2>
+      <p class="titulo-original" lang="en">From Filesystems to Databases</p>
+      <p class="tese">O que diferencia um agente é o registro próprio da firma, e montá-lo é engenharia de dados antes de ser prompt.</p>
+      <p class="selo-estudado" aria-hidden="true">estudado ✓</p>
+    </div>
+  </header>
+
+  <div class="chips">
+    <a class="chip chip-tema" href="../trilhas/dados-e-rag.html">Dados e RAG<span class="sr">: ver a trilha do tema</span></a>
+    <span class="chip">≈ 5 min de leitura</span>
+    <span class="chip" role="img" aria-label="Complexidade 4 de 5">nível ●●●●○</span>
+<span class="chip">Joe Zein, Soal Labs</span>    <a class="chip chip-link" href="https://www.youtube.com/watch?v=EQHbmhPT4oY" target="_blank" rel="noopener" data-yt="EQHbmhPT4oY" data-t="0"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>Assistir (26:34)</a>
+  </div>
+
+<p class="objetivo"><span class="objetivo-rotulo">Depois deste talk você consegue</span> desenhar um pipeline em cascata que extrai, deduplica e unifica entidades de documentos em um banco relacional</p>
+  <section class="card resumo">
+    <h3>Em 3 frases</h3>
+<p>Joe Zein, da consultoria Soal Labs, mostra como transformar 20 anos de pastas de fundos de private equity em um banco Postgres que agentes consultam.</p><p>O pipeline tem oito etapas, tenta primeiro o método mais barato e só entrega ao LLM o que sobrou, sempre guardando o documento de origem.</p><p>O agente lê o banco por ferramentas MCP restritas, e o que ele quer gravar vira proposta para revisão humana.</p>  </section>
+
+  <section class="antes-de-ler">
+    <h3 class="rotulo-mao">Antes de ler</h3>
+    <ul class="termos">
+      <li><a href="#a-EQHbmhPT4oY-minhash-e-lsh"><strong>MinHash e LSH</strong> <span>assinaturas curtas para achar documentos quase iguais</span> <em>analogia abaixo</em></a></li>
+      <li><a href="#a-EQHbmhPT4oY-structured-output"><strong>Structured output</strong> <span>saída estruturada em JSON Schema</span> <em>analogia abaixo</em></a></li>
+<li><a href="../glossario.html#g-rag"><strong>RAG</strong> <span>geração com recuperação de memória</span> <em>analogia no glossário</em></a></li><li><a href="../glossario.html#g-mcp"><strong>MCP</strong> <span>protocolo para conectar ferramentas a agentes</span> <em>analogia no glossário</em></a></li><li><a href="../glossario.html#g-sistema-de-registro"><strong>Sistema de registro</strong> <span>system of record, banco único que vale como fonte de um domínio</span></a></li><li><a href="../glossario.html#g-provenance"><strong>Provenance</strong> <span>proveniência (origem da informação)</span> <em>analogia no glossário</em></a></li>    </ul>
+    <details class="mais-termos">
+      <summary>Mais 2 termos</summary>
+      <ul class="termos"><li><a href="../glossario.html#g-entity-resolution"><strong>Entity resolution</strong> <span>resolução de entidades</span> <em>analogia no glossário</em></a></li><li><a href="../glossario.html#g-similaridade-de-jaccard"><strong>Similaridade de Jaccard</strong> <span>mede a sobreposição entre dois conjuntos de alvos, de 0 a 1</span> <em>analogia no glossário</em></a></li></ul>
+    </details>
+  </section>
+
+  <div class="ideias">
+<div class="ideia">
+  <div class="ideia-texto">
+    <h3>Do RAG ao sistema de registro</h3>
+    <p>Segundo o palestrante, RAG sobre pastas bagunçadas dá respostas inconsistentes e não soma valores de mil arquivos. Conectores MCP leem sistemas fragmentados e gastam muitos tokens juntando dados na hora. A proposta é um sistema de registro, um banco único do domínio, com um harness (estrutura que roda o agente) por cima.</p>
+  </div>
+  <figure class="shot" style="--tilt: -0.6deg">
+    <a class="ampliar" href="../img/EQHbmhPT4oY/0.jpg" data-legenda="A arquitetura alvo vai de arquivos e CRM até o agente passando por um banco"><img src="../img/EQHbmhPT4oY/0.jpg" alt="Slide &#39;The target architecture&#39;: Files, Email, Transcripts e Systems passam pelo Pipeline até o Postgres (system of record), lido pelo harness." loading="lazy" decoding="async" width="1280" height="720"><span class="sr"> (ampliar imagem)</span></a>
+    <figcaption><span>A arquitetura alvo vai de arquivos e CRM até o agente passando por um banco</span><a class="minuto" href="https://www.youtube.com/watch?v=EQHbmhPT4oY&amp;t=485s" target="_blank" rel="noopener" data-yt="EQHbmhPT4oY" data-t="485" aria-label="Assistir a partir de 08:05"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>08:05</a></figcaption>
+  </figure>
+</div><div class="ideia">
+  <div class="ideia-texto">
+    <h3>Barato primeiro, modelo só no que sobra</h3>
+    <p>As oito etapas vão de listar arquivos a servir o agente. Catálogo e deduplicação não chamam modelo: leem metadados, comparam hash SHA-256 e usam MinHash para quase duplicatas. Regras classificam a maioria dos arquivos e um modelo barato lê uma página dos que restam. Cada etapa tem tela de revisão humana.</p>
+  </div>
+  <figure class="shot" style="--tilt: 0.6deg">
+    <a class="ampliar" href="../img/EQHbmhPT4oY/1.jpg" data-legenda="O modelo entra apenas onde o método mais barato falhou"><img src="../img/EQHbmhPT4oY/1.jpg" alt="Slide &#39;The pipeline&#39; com oito etapas, de Crawl a Serve, e a faixa HITL REVIEW embaixo, com revisão humana em uma UI." loading="lazy" decoding="async" width="1280" height="720"><span class="sr"> (ampliar imagem)</span></a>
+    <figcaption><span>O modelo entra apenas onde o método mais barato falhou</span><a class="minuto" href="https://www.youtube.com/watch?v=EQHbmhPT4oY&amp;t=705s" target="_blank" rel="noopener" data-yt="EQHbmhPT4oY" data-t="705" aria-label="Assistir a partir de 11:45"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>11:45</a></figcaption>
+  </figure>
+</div><div class="ideia">
+  <div class="ideia-texto">
+    <h3>Extração em cascata com origem obrigatória</h3>
+    <p>Dados já estruturados vêm por API. No texto, spaCy e GLiNER marcam entidades antes do LLM. Os campos vazios vão ao Claude, forçado a chamar uma ferramenta com um schema Pydantic. Cada campo guarda página de origem, confiança e execução. O banco recusa linha sem documento de origem.</p>
+  </div>
+  <figure class="shot" style="--tilt: -0.6deg">
+    <a class="ampliar" href="../img/EQHbmhPT4oY/2.jpg" data-legenda="A extração já sai no formato das tabelas e com proveniência"><img src="../img/EQHbmhPT4oY/2.jpg" alt="Slide &#39;The extraction cascade&#39;: Map, Tag, Zero-shot e Schema em cascata, com código Python de spaCy, GLiNER e tool_choice para saída estruturada." loading="lazy" decoding="async" width="1280" height="720"><span class="sr"> (ampliar imagem)</span></a>
+    <figcaption><span>A extração já sai no formato das tabelas e com proveniência</span><a class="minuto" href="https://www.youtube.com/watch?v=EQHbmhPT4oY&amp;t=1040s" target="_blank" rel="noopener" data-yt="EQHbmhPT4oY" data-t="1040" aria-label="Assistir a partir de 17:20"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>17:20</a></figcaption>
+  </figure>
+</div>    <details class="mais-ideias">
+      <summary>Mais 2 ideias deste talk</summary>
+<div class="ideia">
+  <div class="ideia-texto">
+    <h3>Resolver entidades é o grosso do trabalho</h3>
+    <p>É preciso juntar menções como GS e Goldman Sachs sem fundir empresas homônimas. O fluxo normaliza nomes, compara só pares plausíveis e pontua com Splink. Acima de 0,95 funde com checagem por amostra, de 0,5 a 0,95 vai para uma pessoa e abaixo disso fica separado. Toda fusão é registrada e reversível.</p>
+  </div>
+  <figure class="shot" style="--tilt: -0.6deg">
+    <a class="ampliar" href="../img/EQHbmhPT4oY/3.jpg" data-legenda="Os casos que um casamento simples de nomes erra"><img src="../img/EQHbmhPT4oY/3.jpg" alt="Slide &#39;Entity resolution&#39;: seis etapas de Coreference a Review e casos difíceis como GS vs Goldman Sachs e Fund III vs Fund III-A vs Fund III Co-Invest." loading="lazy" decoding="async" width="1280" height="720"><span class="sr"> (ampliar imagem)</span></a>
+    <figcaption><span>Os casos que um casamento simples de nomes erra</span><a class="minuto" href="https://www.youtube.com/watch?v=EQHbmhPT4oY&amp;t=1105s" target="_blank" rel="noopener" data-yt="EQHbmhPT4oY" data-t="1105" aria-label="Assistir a partir de 18:25"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>18:25</a></figcaption>
+  </figure>
+</div><div class="ideia">
+  <div class="ideia-texto">
+    <h3>Postgres guarda, grafo só calcula</h3>
+    <p>O registro fica no Postgres, com transações e controle de acesso por linha. Quando um algoritmo precisa de grafo, as tabelas são projetadas em NetworkX ou igraph e o resultado volta como linhas. Perguntas como quem conhecemos numa empresa em dois saltos saem com CTE recursiva. Um banco de grafo seria um segundo sistema para sincronizar.</p>
+  </div>
+  <figure class="shot" style="--tilt: 0.6deg">
+    <a class="ampliar" href="../img/EQHbmhPT4oY/4.jpg" data-legenda="O grafo é etapa de cálculo e o banco relacional é a fonte de verdade"><img src="../img/EQHbmhPT4oY/4.jpg" alt="Slide &#39;Store relational, compute graphs&#39;: Postgres guarda, grafo é calculado em memória e volta como linhas, com CTE recursiva de dois saltos em SQL." loading="lazy" decoding="async" width="1280" height="720"><span class="sr"> (ampliar imagem)</span></a>
+    <figcaption><span>O grafo é etapa de cálculo e o banco relacional é a fonte de verdade</span><a class="minuto" href="https://www.youtube.com/watch?v=EQHbmhPT4oY&amp;t=1350s" target="_blank" rel="noopener" data-yt="EQHbmhPT4oY" data-t="1350" aria-label="Assistir a partir de 22:30"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>22:30</a></figcaption>
+  </figure>
+</div>    </details>
+  </div>
+
+  <div class="nums">
+    <a class="num" href="https://www.youtube.com/watch?v=EQHbmhPT4oY&amp;t=783s" target="_blank" rel="noopener" data-yt="EQHbmhPT4oY" data-t="783"><strong>25 a 35%</strong><span>arquivos pegos como cópias idênticas por hash, segundo o palestrante</span><span class="num-t"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>13:03<span class="sr">, assistir neste minuto</span></span></a>
+    <a class="num" href="https://www.youtube.com/watch?v=EQHbmhPT4oY&amp;t=687s" target="_blank" rel="noopener" data-yt="EQHbmhPT4oY" data-t="687"><strong>8</strong><span>etapas do pipeline, das mais baratas para as que usam modelo</span><span class="num-t"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>11:27<span class="sr">, assistir neste minuto</span></span></a>
+    <a class="num" href="https://www.youtube.com/watch?v=EQHbmhPT4oY&amp;t=1281s" target="_blank" rel="noopener" data-yt="EQHbmhPT4oY" data-t="1281"><strong>0,95</strong><span>probabilidade acima da qual dois registros são fundidos automaticamente</span><span class="num-t"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>21:21<span class="sr">, assistir neste minuto</span></span></a>
+    <a class="num" href="https://www.youtube.com/watch?v=EQHbmhPT4oY&amp;t=972s" target="_blank" rel="noopener" data-yt="EQHbmhPT4oY" data-t="972"><strong>4.000</strong><span>caracteres por trecho de documento longo, com 10% de sobreposição</span><span class="num-t"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>16:12<span class="sr">, assistir neste minuto</span></span></a>
+  </div>
+
+  <div class="casper" id="a-EQHbmhPT4oY-minhash-e-lsh">
+    <span class="tag">analogia</span>
+    <p class="analogia"><strong>MinHash e LSH (assinaturas curtas para achar documentos quase iguais).</strong> MinHash e LSH são como a bibliotecária que separa livros parecidos na mesma prateleira para só comparar de perto os vizinhos de prateleira.</p>
+    <ol class="passos"><li>MinHash e LSH servem para achar documentos quase iguais, como duas versões do mesmo relatório, sem ler tudo contra tudo.</li><li>Primeiro, cada documento é quebrado em trechos sobrepostos de cinco palavras, chamados shingles (telhas).</li><li>O MinHash comprime esse conjunto de trechos numa assinatura curta, e assinaturas parecidas indicam documentos com muita sobreposição.</li><li>O LSH (locality sensitive hashing, hash sensível à proximidade) joga assinaturas parecidas no mesmo balde, e só os pares do mesmo balde são comparados.</li><li>No vídeo, a biblioteca datasketch faz isso, e datas e nomes ordenam cada grupo numa cadeia de versões que vai para revisão humana.</li></ol>
+    <div class="fluxo" role="list" aria-label="Como funciona">
+      <div class="no" role="listitem"><strong>TRECHOS DE 5 PALAVRAS</strong><span>Documento vira conjunto sobreposto</span></div>
+<span class="seta" aria-hidden="true">→</span>      <div class="no" role="listitem"><strong>ASSINATURA MINHASH</strong><span>Resumo curto do conjunto</span></div>
+<span class="seta" aria-hidden="true">→</span>      <div class="no" role="listitem"><strong>BALDES LSH</strong><span>Assinaturas parecidas juntas</span></div>
+<span class="seta" aria-hidden="true">→</span>      <div class="no" role="listitem"><strong>PARES CANDIDATOS</strong><span>Só esses são comparados</span></div>
+<span class="seta" aria-hidden="true">→</span>      <div class="no fim" role="listitem"><strong>CADEIA DE VERSÕES</strong><span>Ordenada e enviada à revisão</span></div>
+    </div>
+<p class="pre">Ajuda saber antes: <a href="../glossario.html#g-similaridade-de-jaccard">Similaridade de Jaccard</a></p>  </div>
+  <div class="casper" id="a-EQHbmhPT4oY-structured-output">
+    <span class="tag">analogia</span>
+    <p class="analogia"><strong>Structured output (saída estruturada em JSON Schema).</strong> Structured output é como entregar ao atendente um formulário com campos fixos em vez de pedir que ele escreva uma carta livre.</p>
+    <ol class="passos"><li>Structured output (saída estruturada) é pedir ao modelo uma resposta em formato fixo, com campos definidos, em vez de texto solto.</li><li>Você descreve os campos e seus tipos, por exemplo nome como texto e data de início como data.</li><li>No vídeo, essa descrição é uma classe Pydantic, uma classe Python com campos tipados, convertida em JSON Schema (descrição formal de um JSON).</li><li>O schema vira uma ferramenta, e o Claude é obrigado a chamá-la, então a resposta volta como JSON que cabe no schema.</li><li>Cada campo também leva a página de origem, a confiança e a execução que o gerou, e o JSON vira direto uma linha de tabela.</li></ol>
+    <div class="fluxo" role="list" aria-label="Como funciona">
+      <div class="no" role="listitem"><strong>SCHEMA PYDANTIC</strong><span>Classe com campos e tipos</span></div>
+<span class="seta" aria-hidden="true">→</span>      <div class="no" role="listitem"><strong>JSON SCHEMA</strong><span>Schema entregue como ferramenta</span></div>
+<span class="seta" aria-hidden="true">→</span>      <div class="no" role="listitem"><strong>CHAMADA FORÇADA</strong><span>Modelo precisa usar a ferramenta</span></div>
+<span class="seta" aria-hidden="true">→</span>      <div class="no fim" role="listitem"><strong>JSON VÁLIDO</strong><span>Vira linha na tabela com origem</span></div>
+    </div>
+<p class="pre">Ajuda saber antes: <a href="../glossario.html#g-llm">LLM</a>, <a href="../glossario.html#g-prompt">Prompt</a>, <a href="../glossario.html#g-api">API</a></p>  </div>
+
+  <div class="casper critica">
+    <span class="tag">leitura crítica</span>
+    <p>O palestrante é cofundador de uma consultoria que vende esse tipo de projeto, então há interesse em apresentar o pipeline como necessário. Não há avaliação de precisão da extração ou das fusões, nem custo, prazo ou caso de cliente medido. Os limiares de 0,95 e 0,5 aparecem sem justificativa. A taxa de duplicatas vem sem amostra descrita. O teste de que o modelo reproduz a tese de um sócio é um único caso anedótico.</p>
+  </div>
+
+  <section class="card autoteste">
+    <h3>Teste você mesmo</h3>
+    <p class="muted">Responda de cabeça antes de abrir. Lembrar com esforço é o que fixa.</p>
+    <ol class="perguntas">
+      <li><span class="tipo">lembrar</span> O que acontece com um par de registros conforme a probabilidade de serem a mesma entidade?
+        <details class="resposta"><summary>Ver resposta</summary><p>Acima de 0,95 é fundido automaticamente, com checagem por amostra. Entre 0,5 e 0,95 vai para uma pessoa. Abaixo de 0,5 fica separado.</p></details>
+      </li>
+      <li><span class="tipo">aplicar</span> Você tem milhares de contratos em pastas e quer que um agente responda quantos vencem neste ano. Que caminho seguir?
+        <details class="resposta"><summary>Ver resposta</summary><p>Deduplicar e classificar os arquivos, extrair datas e partes para tabelas tipadas com documento de origem, unificar as partes e dar ao agente uma ferramenta que roda uma consulta SQL. Busca por trechos não conta nem soma de forma confiável.</p></details>
+      </li>
+      <li><span class="tipo">criticar</span> Que evidência falta para confiar no pipeline apresentado?
+        <details class="resposta"><summary>Ver resposta</summary><p>Faltam precisão e cobertura da extração e das fusões, custo, prazo e comparação com RAG ou conectores. Quem apresenta vende o serviço, e os limiares não têm justificativa mostrada.</p></details>
+      </li>
+    </ol>
+  </section>
+
+  <div class="casper experimento">
+    <span class="tag">experimente · 35 min</span>
+    <p class="exp-titulo"><strong>Deduplicar uma pasta sem chamar modelo</strong></p>
+    <p class="muted">Você precisa de: Python, uma pasta sua com documentos de texto e Claude Code ou ChatGPT para ajudar no código</p>
+    <ol class="passos"><li>Escreva um script que calcule o SHA-256 de cada arquivo com hashlib e agrupe os idênticos, sem apagar nada.</li><li>Instale datasketch e gere um MinHash de sequências de cinco palavras para cada arquivo de texto restante.</li><li>Use o índice LSH da biblioteca para listar os pares parecidos.</li><li>Abra dez pares e anote quais são versões do mesmo documento e quais são falsos positivos.</li></ol>
+    <p><strong>Deu certo se:</strong> Você sabe a fração de cópias exatas da pasta e quantos dos dez pares parecidos eram de fato versões do mesmo documento.</p>
+  </div>
+
+  <section class="card painel">
+    <h3>O que fazer com isso</h3>
+    <ul class="acoes"><li>Calcule o hash SHA-256 dos arquivos de uma pasta sua e meça a fração de cópias idênticas.</li><li>Escreva um schema Pydantic para um documento que você lê sempre e exija em cada campo a fonte, a página e a confiança.</li><li>Revise uma ferramenta de agente sua para que escritas virem propostas a confirmar, e não gravações diretas.</li></ul>
+  </section>
+
+  <section class="relacionados">
+    <h3 class="rotulo-mao">Conversa com outros talks</h3>
+    <ul>
+<li><a href="../edicoes/2026-10-05.html#v-9_oy4owGtPI">Aprendizado compartilhado entre agentes, além da memória</a> <span class="muted">· 5 out · em comum: MCP, Provenance, RAG</span></li><li><a href="../edicoes/2026-10-12.html#v-ORVh4GivEU0">Motor de contexto relacional para perguntas de estrutura</a> <span class="muted">· 12 out · em comum: Entity resolution, RAG</span></li><li><a href="../edicoes/2026-11-08.html#v-jDwc0aXTAFg">Agentes que constroem a memória institucional da empresa</a> <span class="muted">· 8 nov · em comum: Entity resolution, RAG</span></li>    </ul>
+  </section>
+
+  <footer class="talk-fim">
+    <div class="talk-acoes">
+      <label class="estudei js-only"><input type="checkbox" data-id="EQHbmhPT4oY"> <span class="estudei-txt">Marquei como estudado</span><span class="sr">: <span lang="en">From Filesystems to Databases</span></span></label>
+      <details class="levo js-only" data-levo="EQHbmhPT4oY">
+        <summary>O que eu levo deste talk</summary>
+        <label class="sr" for="nota-EQHbmhPT4oY">O que eu levo deste talk (fica só neste aparelho)</label>
+        <textarea id="nota-EQHbmhPT4oY" data-nota="EQHbmhPT4oY" rows="2" placeholder="Uma frase com as suas palavras. Fica salva só neste aparelho."></textarea>
+      </details>
+    </div>
+    <div class="talk-nav">
+      <a class="voltar-indice" href="#indice">↑ Índice</a>
+      <a class="proximo" href="#v-sMkeP2FQWbc">Próximo <span>Como dar contexto de negócio a um agente de dados</span> <span aria-hidden="true">↓</span></a>
+    </div>
+  </footer>
+</article>
+      <section class="radar" id="radar" aria-labelledby="radar-titulo">
+        <h2 id="radar-titulo">Radar</h2>
+        <p class="hand">os outros talks do dia, em resumo. Abra o que interessar.</p>
+        <details class="radar-item" data-id="sMkeP2FQWbc">
+          <summary>
+            <span class="radar-n" aria-hidden="true">04</span>
+            <span class="radar-txt">
+              <strong>Como dar contexto de negócio a um agente de dados</strong>
+              <span class="radar-tese">Agente de dados responde melhor sobre o data warehouse já modelado, com um mapa do banco guardado no próprio banco.</span>
+              <span class="radar-meta">Dados e RAG · ≈ 4 min · <span lang="en">The New Job of the Data Team Is Providing Context to AI</span></span>
+            </span>
+          </summary>
+          <article class="video" id="v-sMkeP2FQWbc" data-tema="dados-e-rag" data-n="4" data-total="5" aria-labelledby="t-sMkeP2FQWbc">
+  <header class="sec-head">
+    <span class="step" aria-hidden="true">04</span>
+    <div class="sec-titulo">
+      <h2 id="t-sMkeP2FQWbc">Como dar contexto de negócio a um agente de dados</h2>
+      <p class="titulo-original" lang="en">The New Job of the Data Team Is Providing Context to AI</p>
+      <p class="tese">Agente de dados responde melhor sobre o data warehouse já modelado, com um mapa do banco guardado no próprio banco.</p>
+      <p class="selo-estudado" aria-hidden="true">estudado ✓</p>
+    </div>
+  </header>
+
+  <div class="chips">
+    <a class="chip chip-tema" href="../trilhas/dados-e-rag.html">Dados e RAG<span class="sr">: ver a trilha do tema</span></a>
+    <span class="chip">≈ 4 min de leitura</span>
+    <span class="chip" role="img" aria-label="Complexidade 3 de 5">nível ●●●○○</span>
+<span class="chip">George Fraser, Fivetran</span>    <a class="chip chip-link" href="https://www.youtube.com/watch?v=sMkeP2FQWbc" target="_blank" rel="noopener" data-yt="sMkeP2FQWbc" data-t="0"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>Assistir (27:21)</a>
+  </div>
+
+<p class="objetivo"><span class="objetivo-rotulo">Depois deste talk você consegue</span> desenhar um agente de dados que consulta um warehouse modelado guiado por um mapa em tabelas</p>
+  <section class="card resumo">
+    <h3>Em 3 frases</h3>
+<p>George Fraser, da Fivetran, defende que o novo trabalho do time de dados é entregar contexto confiável aos agentes de IA.</p><p>Ele recomenda reaproveitar o data warehouse e os modelos dbt já usados em BI (business intelligence), em vez de ligar o agente por MCP a cada sistema de origem.</p><p>Um schema chamado agents descreve tabelas, colunas e joins, e a demo com dados de F1 combina SQL com busca vetorial no mesmo banco.</p>  </section>
+
+  <section class="antes-de-ler">
+    <h3 class="rotulo-mao">Antes de ler</h3>
+    <ul class="termos">
+<li><a href="../glossario.html#g-mcp"><strong>MCP</strong> <span>protocolo para conectar ferramentas a agentes</span> <em>analogia no glossário</em></a></li><li><a href="../glossario.html#g-data-warehouse"><strong>Data warehouse</strong> <span>repositório central de dados organizados para análise</span></a></li><li><a href="../glossario.html#g-dbt"><strong>dbt</strong> <span>ferramenta que transforma dados com modelos escritos em SQL</span></a></li><li><a href="../glossario.html#g-agents-schema"><strong>AGENTS schema</strong> <span>schema do banco com metadados que guiam o agente</span></a></li><li><a href="../glossario.html#g-embedding"><strong>Embedding</strong> <span>vetor que representa o sentido do texto</span> <em>analogia no glossário</em></a></li><li><a href="../glossario.html#g-busca-vetorial"><strong>Busca vetorial</strong> <span>busca por proximidade de significado entre vetores</span> <em>analogia no glossário</em></a></li>    </ul>
+    <details class="mais-termos">
+      <summary>Mais 2 termos</summary>
+      <ul class="termos"><li><a href="../glossario.html#g-busca-hibrida"><strong>Busca híbrida</strong> <span>combinação de keyword e semântica</span> <em>analogia no glossário</em></a></li><li><a href="../glossario.html#g-eval"><strong>Eval</strong> <span>avaliação</span> <em>analogia no glossário</em></a></li></ul>
+    </details>
+  </section>
+
+  <div class="ideias">
+<div class="ideia">
+  <div class="ideia-texto">
+    <h3>O agente é mais um consumidor da pilha de dados</h3>
+    <p>Ramp, Stripe e DoorDash, segundo Fraser, ligam seus agentes aos mesmos dados modelados que atendem o BI. Os dados saem dos sistemas, vão para um warehouse (repositório central de análise) e são simplificados conforme as regras do negócio. O que ajuda pessoas a analisar também ajuda o agente.</p>
+  </div>
+  <figure class="shot" style="--tilt: -0.6deg">
+    <a class="ampliar" href="../img/sMkeP2FQWbc/0.jpg" data-legenda="BI e agentes leem a mesma fonte de verdade."><img src="../img/sMkeP2FQWbc/0.jpg" alt="" loading="lazy" decoding="async" width="1280" height="720"><span class="sr"> (ampliar imagem)</span></a>
+    <figcaption><span>BI e agentes leem a mesma fonte de verdade.</span><a class="minuto" href="https://www.youtube.com/watch?v=sMkeP2FQWbc&amp;t=272s" target="_blank" rel="noopener" data-yt="sMkeP2FQWbc" data-t="272" aria-label="Assistir a partir de 04:32"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>04:32</a></figcaption>
+  </figure>
+</div><div class="ideia">
+  <div class="ideia-texto">
+    <h3>Evite juntar contexto por MCP em cada sistema</h3>
+    <p>Conectar o agente direto a Salesforce, Jira e Slack falha para análise. Os dados de origem são sujos, as linguagens de consulta são fracas e não há join entre sistemas. Fraser reserva o MCP para executar ações e buscar registros recém-atualizados. O problema está nas ferramentas expostas, e o protocolo em si serve.</p>
+  </div>
+  <figure class="shot" style="--tilt: 0.6deg">
+    <a class="ampliar" href="../img/sMkeP2FQWbc/1.jpg" data-legenda="A teia de MCPs deixa os dados separados e sem joins."><img src="../img/sMkeP2FQWbc/1.jpg" alt="" loading="lazy" decoding="async" width="1280" height="720"><span class="sr"> (ampliar imagem)</span></a>
+    <figcaption><span>A teia de MCPs deixa os dados separados e sem joins.</span><a class="minuto" href="https://www.youtube.com/watch?v=sMkeP2FQWbc&amp;t=386s" target="_blank" rel="noopener" data-yt="sMkeP2FQWbc" data-t="386" aria-label="Assistir a partir de 06:26"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>06:26</a></figcaption>
+  </figure>
+</div><div class="ideia">
+  <div class="ideia-texto">
+    <h3>O mapa do banco mora dentro do banco</h3>
+    <p>Fraser propõe um schema chamado agents. Nele, a tabela root guarda textos em markdown que explicam as demais tabelas de metadados. Na demo, são três: tabelas, joins e colunas. O prompt de sistema apenas manda ler agents.root. Assim o agente acompanha mudanças nos dados. Quanta informação é ideal ainda é uma questão aberta.</p>
+  </div>
+  <figure class="shot" style="--tilt: -0.6deg">
+    <a class="ampliar" href="../img/sMkeP2FQWbc/2.jpg" data-legenda="Metadados viram tabelas que o agente consulta primeiro."><img src="../img/sMkeP2FQWbc/2.jpg" alt="" loading="lazy" decoding="async" width="1280" height="720"><span class="sr"> (ampliar imagem)</span></a>
+    <figcaption><span>Metadados viram tabelas que o agente consulta primeiro.</span><a class="minuto" href="https://www.youtube.com/watch?v=sMkeP2FQWbc&amp;t=695s" target="_blank" rel="noopener" data-yt="sMkeP2FQWbc" data-t="695" aria-label="Assistir a partir de 11:35"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>11:35</a></figcaption>
+  </figure>
+</div>    <details class="mais-ideias">
+      <summary>Mais 2 ideias deste talk</summary>
+<div class="ideia">
+  <div class="ideia-texto">
+    <h3>Consulta híbrida no mesmo banco</h3>
+    <p>Textos longos, como transcrições, podem ficar em colunas de texto. Um modelo dbt gera os embeddings de forma incremental e cria o índice vetorial. A consulta une busca por assunto com filtros estruturados, como ano e tipo de coletiva. Fraser prefere isso a um banco vetorial separado.</p>
+  </div>
+  <figure class="shot" style="--tilt: -0.6deg">
+    <a class="ampliar" href="../img/sMkeP2FQWbc/3.jpg" data-legenda="Uma query cruza significado do texto e filtros exatos."><img src="../img/sMkeP2FQWbc/3.jpg" alt="" loading="lazy" decoding="async" width="1280" height="720"><span class="sr"> (ampliar imagem)</span></a>
+    <figcaption><span>Uma query cruza significado do texto e filtros exatos.</span><a class="minuto" href="https://www.youtube.com/watch?v=sMkeP2FQWbc&amp;t=1193s" target="_blank" rel="noopener" data-yt="sMkeP2FQWbc" data-t="1193" aria-label="Assistir a partir de 19:53"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>19:53</a></figcaption>
+  </figure>
+</div><div class="ideia">
+  <div class="ideia-texto">
+    <h3>Evals para não quebrar o que funcionava</h3>
+    <p>A demo tem evals (avaliações) escritas em Python que rodam na integração contínua. São perguntas com resposta correta conhecida, montadas como múltipla escolha com 10 opções. Elas servem para detectar quando uma mudança piora o agente.</p>
+  </div>
+  <figure class="shot" style="--tilt: 0.6deg">
+    <a class="ampliar" href="../img/sMkeP2FQWbc/4.jpg" data-legenda="Perguntas com gabarito protegem o agente de regressões."><img src="../img/sMkeP2FQWbc/4.jpg" alt="" loading="lazy" decoding="async" width="1280" height="720"><span class="sr"> (ampliar imagem)</span></a>
+    <figcaption><span>Perguntas com gabarito protegem o agente de regressões.</span><a class="minuto" href="https://www.youtube.com/watch?v=sMkeP2FQWbc&amp;t=1163s" target="_blank" rel="noopener" data-yt="sMkeP2FQWbc" data-t="1163" aria-label="Assistir a partir de 19:23"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>19:23</a></figcaption>
+  </figure>
+</div>    </details>
+  </div>
+
+  <div class="nums">
+    <a class="num" href="https://www.youtube.com/watch?v=sMkeP2FQWbc&amp;t=603s" target="_blank" rel="noopener" data-yt="sMkeP2FQWbc" data-t="603"><strong>10 anos</strong><span>tempo de evolução do modelo dbt interno da Fivetran</span><span class="num-t"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>10:03<span class="sr">, assistir neste minuto</span></span></a>
+    <a class="num" href="https://www.youtube.com/watch?v=sMkeP2FQWbc&amp;t=1286s" target="_blank" rel="noopener" data-yt="sMkeP2FQWbc" data-t="1286"><strong>5 horas</strong><span>tempo total para construir o agente analista de F1</span><span class="num-t"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>21:26<span class="sr">, assistir neste minuto</span></span></a>
+    <a class="num" href="https://www.youtube.com/watch?v=sMkeP2FQWbc&amp;t=1255s" target="_blank" rel="noopener" data-yt="sMkeP2FQWbc" data-t="1255"><strong>3 tabelas</strong><span>schema agents da demo: tabelas, joins e colunas</span><span class="num-t"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>20:55<span class="sr">, assistir neste minuto</span></span></a>
+    <a class="num" href="https://www.youtube.com/watch?v=sMkeP2FQWbc&amp;t=1163s" target="_blank" rel="noopener" data-yt="sMkeP2FQWbc" data-t="1163"><strong>10 opções</strong><span>alternativas por pergunta de eval, com uma correta</span><span class="num-t"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>19:23<span class="sr">, assistir neste minuto</span></span></a>
+  </div>
+
+
+  <div class="casper critica">
+    <span class="tag">leitura crítica</span>
+    <p>Fraser representa a Fivetran, que se uniu à dbt Labs e vende as peças de replicação e modelagem recomendadas. A falha da abordagem por MCP e o sucesso do padrão são afirmados sem medições comparativas. Os casos de outras empresas vêm citados de passagem. A demo usa dados públicos de F1, levou cerca de 5 horas e não mostra taxa de acerto das evals. Custo, permissões de acesso e latência ficam de fora. Em consulta híbrida, o termo usado no talk significa busca vetorial somada a filtros estruturados.</p>
+  </div>
+
+  <section class="card autoteste">
+    <h3>Teste você mesmo</h3>
+    <p class="muted">Responda de cabeça antes de abrir. Lembrar com esforço é o que fixa.</p>
+    <ol class="perguntas">
+      <li><span class="tipo">lembrar</span> Como o agente descobre a estrutura do banco no padrão AGENTS schema?
+        <details class="resposta"><summary>Ver resposta</summary><p>O prompt de sistema manda ler agents.root. Essa tabela traz textos em markdown que explicam as outras tabelas de metadados, como tabelas, joins e colunas.</p></details>
+      </li>
+      <li><span class="tipo">aplicar</span> Seu time quer perguntar quais clientes grandes reclamaram de um problema no último trimestre, usando CRM e tickets. Como montar isso?
+        <details class="resposta"><summary>Ver resposta</summary><p>Replicar CRM e tickets para um banco único, modelar clientes e porte, vetorizar o texto dos tickets e consultar com busca vetorial mais filtros de porte e data. Descrever tabelas e joins para o agente.</p></details>
+      </li>
+      <li><span class="tipo">criticar</span> Que evidência falta para aceitar que o warehouse supera as conexões MCP diretas, e qual é o interesse do palestrante?
+        <details class="resposta"><summary>Ver resposta</summary><p>Falta comparar acerto, custo e tempo nas mesmas perguntas pelas duas abordagens. A Fivetran vende replicação de dados e se uniu à dbt Labs, então ganha com a adoção do padrão.</p></details>
+      </li>
+    </ol>
+  </section>
+
+  <div class="casper experimento">
+    <span class="tag">experimente · 40 min</span>
+    <p class="exp-titulo"><strong>Dê um mapa do banco ao seu agente</strong></p>
+    <p class="muted">Você precisa de: Python com SQLite, Claude Code e um banco público de exemplo, como o Chinook</p>
+    <ol class="passos"><li>Escreva 5 perguntas que exijam joins e confira as respostas corretas com SQL próprio.</li><li>Peça ao agente para responder às 5 perguntas sem nenhuma descrição do banco e anote os acertos.</li><li>Crie as tabelas agents_root, agents_tables, agents_columns e agents_joins, com descrições curtas revisadas por você.</li><li>Abra uma sessão nova, mande o agente ler agents_root primeiro e repita as perguntas.</li></ol>
+    <p><strong>Deu certo se:</strong> Você tem uma tabela comparando acertos e erros com e sem o mapa, e sabe quais descrições mudaram o resultado.</p>
+  </div>
+
+  <section class="card painel">
+    <h3>O que fazer com isso</h3>
+    <ul class="acoes"><li>Escreva descrições de tabelas, colunas e joins para as cinco tabelas que você mais consulta e entregue ao agente antes das perguntas.</li><li>Anote 10 perguntas de negócio com resposta conferida à mão e rode-as sempre que mudar o schema ou o prompt.</li><li>Compare a resposta do agente a uma mesma pergunta com e sem o mapa do banco, e registre erros de join e de definição.</li></ul>
+  </section>
+
+  <section class="relacionados">
+    <h3 class="rotulo-mao">Conversa com outros talks</h3>
+    <ul>
+<li><a href="../edicoes/2026-10-05.html#v-T3SS931wU0I">Busca agêntica ou vetorial? Decida com um eval</a> <span class="muted">· 5 out · em comum: Busca vetorial, Embedding, Eval</span></li><li><a href="../edicoes/2026-10-04.html#v-YXb2Wx1r_Pk">Catálogo pronto para agentes de compra</a> <span class="muted">· 4 out · em comum: Busca híbrida, Busca vetorial</span></li><li><a href="../edicoes/2026-10-09.html#v-BIhiYL4U9_M">Memória de agente como banco de dados com regras</a> <span class="muted">· 9 out · em comum: Busca híbrida, Embedding</span></li>    </ul>
+  </section>
+
+  <footer class="talk-fim">
+    <div class="talk-acoes">
+      <label class="estudei js-only"><input type="checkbox" data-id="sMkeP2FQWbc"> <span class="estudei-txt">Marquei como estudado</span><span class="sr">: <span lang="en">The New Job of the Data Team Is Providing Context to AI</span></span></label>
+      <details class="levo js-only" data-levo="sMkeP2FQWbc">
+        <summary>O que eu levo deste talk</summary>
+        <label class="sr" for="nota-sMkeP2FQWbc">O que eu levo deste talk (fica só neste aparelho)</label>
+        <textarea id="nota-sMkeP2FQWbc" data-nota="sMkeP2FQWbc" rows="2" placeholder="Uma frase com as suas palavras. Fica salva só neste aparelho."></textarea>
+      </details>
+    </div>
+    <div class="talk-nav">
+      <a class="voltar-indice" href="#indice">↑ Índice</a>
+      <a class="proximo" href="#v-TI9MiZJnFSg">Próximo <span>Como levar o saber de vendedores para um agente vertical</span> <span aria-hidden="true">↓</span></a>
+    </div>
+  </footer>
+</article>
+        </details>
+        <details class="radar-item" data-id="TI9MiZJnFSg">
+          <summary>
+            <span class="radar-n" aria-hidden="true">05</span>
+            <span class="radar-txt">
+              <strong>Como levar o saber de vendedores para um agente vertical</strong>
+              <span class="radar-tese">Num agente vertical, o diferencial vem do julgamento de especialistas gravado em dados, memória, workflows e evals.</span>
+              <span class="radar-meta">Agentes · ≈ 4 min · <span lang="en">Building World-Class GTM into an Agent</span></span>
+            </span>
+          </summary>
+          <article class="video" id="v-TI9MiZJnFSg" data-tema="agentes" data-n="5" data-total="5" aria-labelledby="t-TI9MiZJnFSg">
+  <header class="sec-head">
+    <span class="step" aria-hidden="true">05</span>
+    <div class="sec-titulo">
+      <h2 id="t-TI9MiZJnFSg">Como levar o saber de vendedores para um agente vertical</h2>
+      <p class="titulo-original" lang="en">Building World-Class GTM into an Agent</p>
+      <p class="tese">Num agente vertical, o diferencial vem do julgamento de especialistas gravado em dados, memória, workflows e evals.</p>
+      <p class="selo-estudado" aria-hidden="true">estudado ✓</p>
+    </div>
+  </header>
+
+  <div class="chips">
+    <a class="chip chip-tema" href="../trilhas/agentes.html">Agentes<span class="sr">: ver a trilha do tema</span></a>
+    <span class="chip">≈ 4 min de leitura</span>
+    <span class="chip" role="img" aria-label="Complexidade 3 de 5">nível ●●●○○</span>
+<span class="chip">Mihail Eric, Monaco</span>    <a class="chip chip-link" href="https://www.youtube.com/watch?v=TI9MiZJnFSg" target="_blank" rel="noopener" data-yt="TI9MiZJnFSg" data-t="0"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>Assistir (29:13)</a>
+  </div>
+
+<p class="objetivo"><span class="objetivo-rotulo">Depois deste talk você consegue</span> desenhar as camadas de um agente vertical, incluindo memória com reflexões e evals guiadas por especialistas</p>
+  <section class="card resumo">
+    <h3>Em 3 frases</h3>
+<p>Mihail Eric mostra como a Monaco leva o conhecimento de bons vendedores para dentro de um harness (estrutura que roda o agente) voltado a go-to-market, o processo de levar o produto ao mercado e vender.</p><p>A arquitetura junta dados do domínio, ambiente de execução com ferramentas via MCP, memória que evolui por reflexões, workflows e evals (avaliações) definidos com especialistas.</p><p>Ele também defende colocar o melhor vendedor dentro do time de produto e usar o próprio produto na empresa.</p>  </section>
+
+  <section class="antes-de-ler">
+    <h3 class="rotulo-mao">Antes de ler</h3>
+    <ul class="termos">
+<li><a href="../glossario.html#g-harness"><strong>Harness</strong> <span>estrutura que roda o agente</span> <em>analogia no glossário</em></a></li><li><a href="../glossario.html#g-enriquecimento-de-dados"><strong>Enriquecimento de dados</strong> <span>data enrichment, completar registros com informação nova</span></a></li><li><a href="../glossario.html#g-sandbox"><strong>Sandbox</strong> <span>ambiente isolado para rodar o código</span> <em>analogia no glossário</em></a></li><li><a href="../glossario.html#g-mcp"><strong>MCP</strong> <span>protocolo para conectar ferramentas a agentes</span> <em>analogia no glossário</em></a></li><li><a href="../glossario.html#g-memory-promotion"><strong>Memory promotion</strong> <span>promoção de memória</span></a></li><li><a href="../glossario.html#g-trace"><strong>Trace</strong> <span>registro estruturado da execução</span> <em>analogia no glossário</em></a></li>    </ul>
+    <details class="mais-termos">
+      <summary>Mais 2 termos</summary>
+      <ul class="termos"><li><a href="../glossario.html#g-subject-matter-expert"><strong>Subject matter expert</strong> <span>especialista de domínio</span> <em>analogia no glossário</em></a></li><li><a href="../glossario.html#g-dogfooding"><strong>Dogfooding</strong> <span>usar o próprio produto internamente</span> <em>analogia no glossário</em></a></li></ul>
+    </details>
+  </section>
+
+  <div class="ideias">
+<div class="ideia">
+  <div class="ideia-texto">
+    <h3>Camadas comuns a um agente vertical</h3>
+    <p>A base são os dados do domínio. Sobre eles fica o workspace, onde o agente executa tarefas e grava resultados. Depois vêm a memória e os workflows específicos do setor. As evals atravessam tudo. Eric diz que o desenho vale para qualquer setor, e as particularidades entram em cada camada.</p>
+  </div>
+  <figure class="shot" style="--tilt: -0.6deg">
+    <a class="ampliar" href="../img/TI9MiZJnFSg/0.jpg" data-legenda="As camadas que Eric propõe para um agente vertical"><img src="../img/TI9MiZJnFSg/0.jpg" alt="" loading="lazy" decoding="async" width="1280" height="720"><span class="sr"> (ampliar imagem)</span></a>
+    <figcaption><span>As camadas que Eric propõe para um agente vertical</span><a class="minuto" href="https://www.youtube.com/watch?v=TI9MiZJnFSg&amp;t=415s" target="_blank" rel="noopener" data-yt="TI9MiZJnFSg" data-t="415" aria-label="Assistir a partir de 06:55"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>06:55</a></figcaption>
+  </figure>
+</div><div class="ideia">
+  <div class="ideia-texto">
+    <h3>Memória semeada no onboarding e atualizada por reflexões</h3>
+    <p>A memória começa com e-mails, preferências e a definição do cliente ideal, por usuário e por organização. Eventos como uma reunião convertida ou um negócio fechado disparam agentes que leem o contexto e gravam candidatos a memória. Periodicamente, os candidatos são ranqueados e promovidos à memória principal.</p>
+  </div>
+  <figure class="shot" style="--tilt: 0.6deg">
+    <a class="ampliar" href="../img/TI9MiZJnFSg/1.jpg" data-legenda="Eventos geram candidatos, que depois são promovidos à memória"><img src="../img/TI9MiZJnFSg/1.jpg" alt="" loading="lazy" decoding="async" width="1280" height="720"><span class="sr"> (ampliar imagem)</span></a>
+    <figcaption><span>Eventos geram candidatos, que depois são promovidos à memória</span><a class="minuto" href="https://www.youtube.com/watch?v=TI9MiZJnFSg&amp;t=725s" target="_blank" rel="noopener" data-yt="TI9MiZJnFSg" data-t="725" aria-label="Assistir a partir de 12:05"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>12:05</a></figcaption>
+  </figure>
+</div><div class="ideia">
+  <div class="ideia-texto">
+    <h3>Workflows prontos e workflows do cliente</h3>
+    <p>A Monaco oferece agentes opinativos para tarefas como preparar reuniões, revisar o pipeline e treinar vendedores. Como não conhece todos os nichos, também oferece um construtor de agentes. O exemplo é um cliente que pontua transcrições de ligações e envia o coaching pelo Slack.</p>
+  </div>
+  <figure class="shot" style="--tilt: -0.6deg">
+    <a class="ampliar" href="../img/TI9MiZJnFSg/2.jpg" data-legenda="Um modo embute a opinião da empresa, o outro aceita a do cliente"><img src="../img/TI9MiZJnFSg/2.jpg" alt="" loading="lazy" decoding="async" width="1280" height="720"><span class="sr"> (ampliar imagem)</span></a>
+    <figcaption><span>Um modo embute a opinião da empresa, o outro aceita a do cliente</span><a class="minuto" href="https://www.youtube.com/watch?v=TI9MiZJnFSg&amp;t=816s" target="_blank" rel="noopener" data-yt="TI9MiZJnFSg" data-t="816" aria-label="Assistir a partir de 13:36"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>13:36</a></figcaption>
+  </figure>
+</div>    <details class="mais-ideias">
+      <summary>Mais 2 ideias deste talk</summary>
+<div class="ideia">
+  <div class="ideia-texto">
+    <h3>Correto depende do contexto</h3>
+    <p>A empresa diz ter mais de 100 tarefas de agente no ciclo de vendas. Tudo é registrado em traces, e o time interno de vendas define o que é uma boa saída em cada tarefa. Para Eric, em IA vertical não existe correção absoluta, só a julgada por quem entende do assunto.</p>
+  </div>
+  <figure class="shot" style="--tilt: -0.6deg">
+    <a class="ampliar" href="../img/TI9MiZJnFSg/3.jpg" data-legenda="Traces e especialistas sustentam a avaliação"><img src="../img/TI9MiZJnFSg/3.jpg" alt="" loading="lazy" decoding="async" width="1280" height="720"><span class="sr"> (ampliar imagem)</span></a>
+    <figcaption><span>Traces e especialistas sustentam a avaliação</span><a class="minuto" href="https://www.youtube.com/watch?v=TI9MiZJnFSg&amp;t=940s" target="_blank" rel="noopener" data-yt="TI9MiZJnFSg" data-t="940" aria-label="Assistir a partir de 15:40"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>15:40</a></figcaption>
+  </figure>
+</div><div class="ideia">
+  <div class="ideia-texto">
+    <h3>O especialista entra no time de produto</h3>
+    <p>O melhor vendedor da Monaco passou a integrar a área de produto. Vendedores votam com o mesmo peso de engenheiros sobre o que construir. Vendas e engenharia compartilham ferramentas MCP, bot no Slack, skills e acesso aos traces, e a empresa usa o próprio produto.</p>
+  </div>
+  <figure class="shot" style="--tilt: 0.6deg">
+    <a class="ampliar" href="../img/TI9MiZJnFSg/4.jpg" data-legenda="Como a Monaco aproxima vendas e engenharia"><img src="../img/TI9MiZJnFSg/4.jpg" alt="" loading="lazy" decoding="async" width="1280" height="720"><span class="sr"> (ampliar imagem)</span></a>
+    <figcaption><span>Como a Monaco aproxima vendas e engenharia</span><a class="minuto" href="https://www.youtube.com/watch?v=TI9MiZJnFSg&amp;t=1248s" target="_blank" rel="noopener" data-yt="TI9MiZJnFSg" data-t="1248" aria-label="Assistir a partir de 20:48"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>20:48</a></figcaption>
+  </figure>
+</div>    </details>
+  </div>
+
+  <div class="nums">
+    <a class="num" href="https://www.youtube.com/watch?v=TI9MiZJnFSg&amp;t=908s" target="_blank" rel="noopener" data-yt="TI9MiZJnFSg" data-t="908"><strong>100+</strong><span>tarefas de agente avaliadas no ciclo de vendas, segundo a Monaco</span><span class="num-t"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>15:08<span class="sr">, assistir neste minuto</span></span></a>
+    <a class="num" href="https://www.youtube.com/watch?v=TI9MiZJnFSg&amp;t=1033s" target="_blank" rel="noopener" data-yt="TI9MiZJnFSg" data-t="1033"><strong>30%+</strong><span>taxa de resposta citada no reengajamento de leads mornos</span><span class="num-t"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>17:13<span class="sr">, assistir neste minuto</span></span></a>
+    <a class="num" href="https://www.youtube.com/watch?v=TI9MiZJnFSg&amp;t=1095s" target="_blank" rel="noopener" data-yt="TI9MiZJnFSg" data-t="1095"><strong>5,8%</strong><span>resposta no agente lookalike, contra 2% a 3% no contato frio</span><span class="num-t"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>18:15<span class="sr">, assistir neste minuto</span></span></a>
+    <a class="num" href="https://www.youtube.com/watch?v=TI9MiZJnFSg&amp;t=507s" target="_blank" rel="noopener" data-yt="TI9MiZJnFSg" data-t="507"><strong>30 milhões</strong><span>registros de empresas na base de dados interna</span><span class="num-t"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>08:27<span class="sr">, assistir neste minuto</span></span></a>
+  </div>
+
+
+  <div class="casper critica">
+    <span class="tag">leitura crítica</span>
+    <p>O talk é de quem vende a plataforma e também divulga fornecedores que usa. As taxas de resposta (30% e 5,8%) vêm sem amostra, período ou grupo de controle, e a base de comparação é vaga. O caso do negócio de 15 milhões de dólares é anedota. Na sessão de perguntas, alguém da plateia contesta as taxas e a resposta fica genérica (multicanal). Não há resultado das evals, custos, falhas, nem discussão de privacidade no uso de e-mails e reuniões.</p>
+  </div>
+
+  <section class="card autoteste">
+    <h3>Teste você mesmo</h3>
+    <p class="muted">Responda de cabeça antes de abrir. Lembrar com esforço é o que fixa.</p>
+    <ol class="perguntas">
+      <li><span class="tipo">lembrar</span> Como funciona o processo de reflexões na memória da Monaco?
+        <details class="resposta"><summary>Ver resposta</summary><p>Eventos na plataforma disparam agentes que leem o contexto e gravam candidatos a memória. Depois, periodicamente, os candidatos são ranqueados e promovidos à memória principal.</p></details>
+      </li>
+      <li><span class="tipo">aplicar</span> Você vai criar um agente para o suporte da sua empresa. Como definiria o que é uma resposta correta?
+        <details class="resposta"><summary>Ver resposta</summary><p>Com quem atende bem hoje: escolher casos reais, registrar traces e pedir que o especialista escreva os critérios por tarefa. A correção depende do contexto da empresa.</p></details>
+      </li>
+      <li><span class="tipo">criticar</span> Por que a taxa de 30% de resposta no reengajamento não prova que o agente é bom?
+        <details class="resposta"><summary>Ver resposta</summary><p>São leads que já tinham contato, comparados a contato frio, que é outra população. Faltam amostra, período e controle com reengajamento feito sem o agente. Quem relata também vende o produto.</p></details>
+      </li>
+    </ol>
+  </section>
+
+  <div class="casper experimento">
+    <span class="tag">experimente · 30 min</span>
+    <p class="exp-titulo"><strong>Memória com candidatos e promoção</strong></p>
+    <p class="muted">Você precisa de: Claude ou ChatGPT e três anotações ou conversas de trabalho sem dados sensíveis</p>
+    <ol class="passos"><li>Cole a primeira anotação e peça até três candidatos a memória, cada um com o trecho que o justifica.</li><li>Repita com as outras duas anotações e junte os candidatos numa lista.</li><li>Peça que o modelo ranqueie por utilidade futura e marque contradições, depois escolha você os que serão promovidos.</li><li>Abra uma conversa nova, cole só as memórias promovidas e peça uma tarefa real. Compare com a mesma tarefa sem elas.</li></ol>
+    <p><strong>Deu certo se:</strong> A resposta com memórias usa ao menos uma preferência ou fato correto que a resposta sem memórias não usou.</p>
+  </div>
+
+  <section class="card painel">
+    <h3>O que fazer com isso</h3>
+    <ul class="acoes"><li>Escreva, para uma tarefa do seu agente, cinco critérios de boa saída tirados de uma conversa com quem domina o assunto.</li><li>Registre traces das execuções do seu agente ou script com LLM e leia dez deles anotando os erros.</li><li>Adicione a um projeto com agente um arquivo de memórias candidatas e revise cada uma antes de promover ao arquivo de instruções.</li></ul>
+  </section>
+
+  <section class="relacionados">
+    <h3 class="rotulo-mao">Conversa com outros talks</h3>
+    <ul>
+<li><span class="relacao">complementa</span> <a href="../edicoes/2026-10-30.html#v-qq2Hm4XNRgI">O que o agente deve lembrar: o portão da memória</a> <span class="muted">· O talk anterior trata do portão que decide o que entra na memória. A Monaco mostra candidatos gerados por eventos e promovidos depois.</span></li><li><a href="../edicoes/2026-10-30.html#v-qq2Hm4XNRgI">O que o agente deve lembrar: o portão da memória</a> <span class="muted">· 30 out · em comum: Harness, Memory promotion</span></li><li><a href="../edicoes/2026-09-30.html#v-9cJrbj23fOA">O papel do Chief AI Officer e como medir fluência</a> <span class="muted">· 30 set · em comum: Dogfooding, MCP</span></li><li><a href="../edicoes/2026-11-18.html#v-fTHByDwTxGM">Como o Google faz o pós-treino do Gemini 4 para tarefas de código</a> <span class="muted">· 18 nov · em comum: Dogfooding, Sandbox</span></li>    </ul>
+  </section>
+
+  <footer class="talk-fim">
+    <div class="talk-acoes">
+      <label class="estudei js-only"><input type="checkbox" data-id="TI9MiZJnFSg"> <span class="estudei-txt">Marquei como estudado</span><span class="sr">: <span lang="en">Building World-Class GTM into an Agent</span></span></label>
+      <details class="levo js-only" data-levo="TI9MiZJnFSg">
+        <summary>O que eu levo deste talk</summary>
+        <label class="sr" for="nota-TI9MiZJnFSg">O que eu levo deste talk (fica só neste aparelho)</label>
+        <textarea id="nota-TI9MiZJnFSg" data-nota="TI9MiZJnFSg" rows="2" placeholder="Uma frase com as suas palavras. Fica salva só neste aparelho."></textarea>
+      </details>
+    </div>
+    <div class="talk-nav">
+      <a class="voltar-indice" href="#indice">↑ Índice</a>
+      <a class="proximo" href="#fim">Fechar a edição <span aria-hidden="true">↓</span></a>
+    </div>
+  </footer>
+</article>
+        </details>
+      </section>
+
+      <section class="fim-edicao card" id="fim" aria-labelledby="fim-titulo">
+        <h2 id="fim-titulo">Fim da edição</h2>
+        <span class="progresso" data-ids="L7hEflQAQeg Zo4hSRXD1Ww EQHbmhPT4oY sMkeP2FQWbc TI9MiZJnFSg"></span>
+        <div class="revise">
+          <h3>Revise</h3>
+          <p class="muted">Uma pergunta de dias anteriores. Responda de cabeça antes de abrir: é a revisão espaçada que faz o conteúdo ficar.</p>
+          <ol class="perguntas">
+            <li><span class="tipo">há 2 dias</span> Quais são as três fontes de sinal para construir a memória de um agente proativo, segundo Runkle?
+              <details class="resposta"><summary>Ver resposta</summary><p>Contexto prévio (memória-semente), feedback humano em execuções reais (edição, rejeição ou silêncio) e resultados das ações do agente, como um e-mail ter ou não resposta.</p><p class="muted">Do talk <a href="../edicoes/2026-11-30.html#v-cjiIvQqN5eI">Agentes proativos: memória e atenção humana</a>, edição de 30 nov.</p></details>
+            </li>
+            <li><span class="tipo">há 7 dias</span> Como a Amp reduz o risco de subir mudanças o tempo todo, segundo Slack?
+              <details class="resposta"><summary>Ver resposta</summary><p>Divide o trabalho em pushes pequenos, começa por logs, deixa o agente monitorar cerca de uma hora antes da próxima mudança e roda um sistema sombra em paralelo para comparar resultados.</p><p class="muted">Do talk <a href="../edicoes/2026-11-25.html#v-Xyb1Bn_L2U4">Como 21 pessoas operam uma empresa de agentes de US$ 100M</a>, edição de 25 nov.</p></details>
+            </li>
+            <li><span class="tipo">há 30 dias</span> O que a equipe do Bumble descobriu sobre o uso do recurso de feedback de fotos?
+              <details class="resposta"><summary>Ver resposta</summary><p>Na pesquisa, 78% disseram querer o feedback de IA, mas no teste A/B só 10 a 15% usaram. Querer não prevê usar, e a equipe passou a oferecer o recurso dentro de fluxos já existentes.</p><p class="muted">Do talk <a href="../edicoes/2026-11-02.html#v-CvmZtAPmAW4">Depois do A/B positivo, o que checar antes de lançar IA</a>, edição de 2 nov.</p></details>
+            </li>
+          </ol>
+        </div>
+        <p>Termos novos no glossário:
+<a href="../glossario.html#g-minhash-e-lsh">MinHash e LSH</a>, <a href="../glossario.html#g-structured-output">Structured output</a>, <a href="../glossario.html#g-primitivas-do-sistema">Primitivas do sistema</a>, <a href="../glossario.html#g-eval-suite">Eval suite</a>.
+        </p>
+        <nav class="paginacao" aria-label="Outras edições">
+<a rel="prev" href="2026-11-30.html"><span class="paginacao-dir">← Edição anterior</span><strong>Quando o agente deve responder, perguntar ou ficar quieto</strong><span class="muted">segunda, 30 nov 2026</span></a>          <a class="voltar" href="../index.html#edicoes"><span class="paginacao-dir">Todas as edições</span><strong>Voltar ao início</strong></a>
+        </nav>
+      </section>
+    </div>
+  </div>
+
+  <div class="progresso-leitura js-only" aria-hidden="true"><i></i></div>
+  <nav class="barra-leitura js-only" aria-label="Navegação da leitura" hidden>
+    <a href="#indice" class="bl-indice">Índice</a>
+    <span class="bl-pos" aria-live="off"></span>
+    <a href="#fim" class="bl-proximo">Próximo ↓</a>
+  </nav>
+</div>
+</main>
+<footer class="rodape wrap">
+  <p>Resumos em português dos talks do canal <a href="https://www.youtube.com/@aiDotEngineer" target="_blank" rel="noopener">AI Engineer<span class="sr"> (abre em nova aba)</span></a>. Atualizado em 3 dez 2026, 08:08. <a href="../status.html">Status da rotina</a> · <a href="../feed.xml">Assinar por RSS</a></p>
+</footer>
+<script src="../app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,239 @@
+{
+  "id": "Zo4hSRXD1Ww",
+  "titulo": "Closing the Agentic Loop — Kent C. Dodds",
+  "titulo_curto": "Closing the Agentic Loop",
+  "palestrante": "Kent C. Dodds",
+  "url": "https://www.youtube.com/watch?v=Zo4hSRXD1Ww",
+  "duracao": 3779,
+  "publicado_ts": 1796241622,
+  "edicao": "2026-12-02",
+  "tese": "Agente ganha autonomia por etapas: mapa da base, verificação em script, dano limitado e atrito que volta como tarefa.",
+  "tldr": [
+    "Kent C. Dodds relata como mantém sozinho um produto de 1,5 milhão de linhas com agentes que, em boa parte, fazem merge sem revisão humana.",
+    "O processo se apoia em um mapa de primitivas, ADRs (registros de decisão de arquitetura), um modelo de PR (pull request) e um script que conduz verificação e merge conforme o risco.",
+    "Depois de publicar, o agente confere a produção e registra o que atrapalhou, e esses registros viram novas correções."
+  ],
+  "tema": "engenharia-de-software",
+  "complexidade": 3,
+  "ideias": [
+    {
+      "titulo": "Mapa de primitivas da base de código",
+      "texto": "Um arquivo YAML lista as peças com que o produto é construído, como superfícies de entrada, autenticação, runtime e armazenamento. Cada peça aponta para código, documentação e ADRs. O formato permite checagens determinísticas, e o agente discute mudanças sabendo o que já existe. Kent considera este o item mais crítico para começar.",
+      "t": 980,
+      "legenda": "O mapa liga cada peça do produto ao código, à documentação e às decisões.",
+      "print": "img/Zo4hSRXD1Ww/0.jpg",
+      "descricao": "Arquivo primitives.yaml no GitHub, com o cabeçalho 'Kody system primitives map (taxonomy)' e comentários sobre vocabulário e riscos."
+    },
+    {
+      "titulo": "Decisões registradas e AGENTS.md curto",
+      "texto": "Cada ADR guarda contexto, decisão, consequências e status (aceita ou substituída). Kent cria os registros conversando com o agente e diz que já não os lê. O AGENTS.md fica mínimo, com o propósito do projeto, a verificação local e um mapa de onde procurar. Um teste quebra o build se ele passar de 21 linhas.",
+      "t": 1413,
+      "legenda": "A estrutura mínima de um registro de decisão.",
+      "print": "img/Zo4hSRXD1Ww/1.jpg",
+      "descricao": "ADR 0100-explicit-state-machines.md renderizado, com a seção Consequences: agentes descobrem transições legais; validação falha em estados malformados."
+    },
+    {
+      "titulo": "Modelo de PR que ensina na hora certa",
+      "texto": "O PR declara a intenção, se a porta é de mão única ou dupla, o que limpar, a verificação manual e as primitivas tocadas, com diagrama. O agente descobre cada exigência no momento de cumpri-la. Segundo Kent, ao preencher os campos ele às vezes percebe código a apagar ou algo a simplificar antes de abrir o PR.",
+      "t": 2412,
+      "legenda": "O modelo de PR funciona como instrução revelada só quando necessária.",
+      "print": "img/Zo4hSRXD1Ww/2.jpg",
+      "descricao": "Modelo de PR bruto com seções Intent, Door (two-way ou one-way), Cleanup (none, needed, done) e What to delete."
+    },
+    {
+      "titulo": "Ship PR como script, com merge por risco",
+      "texto": "Em vez de uma skill longa, o agente pergunta a um script qual é o próximo passo: tirar o PR de rascunho, esperar o CI, corrigir falhas e comentários. Riscos baixo e médio fazem merge com CI verde. Risco alto, como autenticação, cobrança ou migração de dados, espera o humano. Depois o agente confirma a publicação no endpoint de saúde.",
+      "t": 3094,
+      "legenda": "O código decide o próximo passo e o agente executa.",
+      "print": "img/Zo4hSRXD1Ww/3.jpg",
+      "descricao": "Tabela 'What it covers' do pacote ship-pr com os passos ready, ci, ai-review, merge, deploy, friction e report, e o que cada um checa."
+    },
+    {
+      "titulo": "Registro de atrito e erros baratos",
+      "texto": "Ao terminar, o agente relata o que dificultou o trabalho, com reprodução e custo. Outro agente agrupa os relatos e dispara correções. Feature flags (chaves que ligam e desligam recursos) e backups com restauração testada reduzem o custo de errar. Erros de produção e feedback de usuários também acionam agentes.",
+      "t": 3621,
+      "legenda": "O agente registrou um defeito fora da sua tarefa, com passos de reprodução.",
+      "print": "img/Zo4hSRXD1Ww/4.jpg",
+      "descricao": "Issue #4697 fechada: 'Expires [object Object]' em convites de pacote; seções O que aconteceu, como reproduzir e o que se esperava."
+    }
+  ],
+  "conceitos": [
+    {
+      "nome": "Primitivas do sistema",
+      "traducao": "primitives",
+      "nivel": "intermediario",
+      "chave": "primitivas do sistema",
+      "analogia": "As primitivas do sistema são como o inventário de uma cozinha de restaurante, que lista panelas, fornos e ingredientes da casa para o chef montar um prato novo sem comprar o que já tem.",
+      "explicacao": [
+        "Todo produto de software é montado com peças básicas que se repetem, como a tela do site, o login e o lugar onde os dados ficam guardados.",
+        "Primitivas (primitives, peças básicas) são essas peças, agrupadas por tipo, como superfícies de entrada, autenticação, runtime (ambiente que executa o código) e armazenamento.",
+        "Um arquivo estruturado, como YAML ou JSON, lista cada primitiva e aponta para o código, a documentação e os registros de decisão ligados a ela.",
+        "Com esse mapa, o agente acha o que precisa sem vasculhar milhões de linhas, o que economiza tempo e tokens, e scripts conseguem checar o arquivo de forma determinística.",
+        "Ao discutir uma mudança, o agente consulta o mapa e propõe expandir uma primitiva, juntar duas que se sobrepõem ou remover as que só serviam a um recurso apagado."
+      ],
+      "pre_requisitos": [
+        "Agente de IA",
+        "Token"
+      ],
+      "desenho": {
+        "nos": [
+          {
+            "rotulo": "PEDIDO DE MUDANÇA",
+            "nota": "Você descreve o recurso ao agente"
+          },
+          {
+            "rotulo": "MAPA DE PRIMITIVAS",
+            "nota": "Arquivo YAML com as peças do produto"
+          },
+          {
+            "rotulo": "CÓDIGO, DOCS E ADRS",
+            "nota": "Cada peça aponta onde procurar"
+          },
+          {
+            "rotulo": "PLANO DA MUDANÇA",
+            "nota": "Expandir, combinar ou remover peças"
+          }
+        ]
+      },
+      "no_glossario": false
+    },
+    {
+      "nome": "ADR (architectural decision record)",
+      "traducao": "registro de decisão de arquitetura",
+      "nivel": "intermediario",
+      "chave": "adr (architectural decision record)",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": false
+    },
+    {
+      "nome": "CLAUDE.md / AGENTS.md",
+      "traducao": "arquivo de instruções carregado no contexto do agente",
+      "nivel": "basico",
+      "chave": "claude.md / agents.md",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "One-way door / two-way door",
+      "traducao": "porta de mão única / de mão dupla",
+      "nivel": "basico",
+      "chave": "one-way door / two-way door",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": false
+    },
+    {
+      "nome": "Progressive disclosure",
+      "traducao": "revelar ferramentas ao agente só quando necessário",
+      "nivel": "intermediario",
+      "chave": "progressive disclosure",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Blast radius",
+      "traducao": "raio de impacto",
+      "nivel": "basico",
+      "chave": "blast radius",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Feature flag",
+      "traducao": "chave que liga ou desliga um recurso sem novo deploy",
+      "nivel": "basico",
+      "chave": "feature flag",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Skill",
+      "traducao": "habilidade, julgamento institucional escrito para o agente executar",
+      "nivel": "intermediario",
+      "chave": "skill",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    }
+  ],
+  "leitura_critica": "É o relato de um único desenvolvedor sobre o próprio produto, o Kody, que ele vende durante o talk e usa no fluxo de Ship PR. Ele diz ter recebido créditos de tokens de Cursor, Devin e GitHub em troca de feedback, o que reduz o peso do custo. Não há dados de defeitos, incidentes, usuários ou comparação com revisão humana. Linhas de código não medem valor, como ele mesmo admite. Fazer merge sem ler pode não servir a times maiores ou áreas reguladas.",
+  "acoes": [
+    "Liste as primitivas de um repositório seu em um YAML, com o caminho do código e da documentação de cada uma.",
+    "Enxugue seu AGENTS.md ou CLAUDE.md para propósito, verificação local e mapa de leitura, e crie um teste que limite o tamanho.",
+    "Acrescente ao modelo de PR os campos intenção, porta de mão única ou dupla e o que limpar.",
+    "Peça ao agente, ao fim de cada tarefa, que registre o que atrapalhou, com passos de reprodução."
+  ],
+  "numeros": [
+    {
+      "valor": "1,5 milhão",
+      "contexto": "linhas de código do produto que Kent mantém sozinho",
+      "t": 263
+    },
+    {
+      "valor": "US$ 20-25 mil",
+      "contexto": "estimativa dele para os créditos de tokens usados no produto",
+      "t": 759
+    },
+    {
+      "valor": "100",
+      "contexto": "ADRs acumulados no projeto",
+      "t": 1726
+    },
+    {
+      "valor": "21",
+      "contexto": "limite de linhas do AGENTS.md antes de o build falhar",
+      "t": 1818
+    }
+  ],
+  "rotulo": "Como fechar o ciclo de agentes de código até a produção",
+  "objetivo": "montar um fluxo de PR para agentes com intenção declarada, classificação de risco e regra de merge",
+  "perguntas": [
+    {
+      "tipo": "lembrar",
+      "pergunta": "Quais são os três pilares para o agente ganhar confiança e o que o script de Ship PR faz com mudanças de alto risco?",
+      "resposta": "Gerar um bom PR, revisar e verificar, e limitar o raio de impacto. Mudança de alto risco espera aprovação explícita do humano antes do merge."
+    },
+    {
+      "tipo": "aplicar",
+      "pergunta": "Um agente propõe unir as colunas nome e sobrenome do seu banco em uma só. Como classificar e tratar essa mudança?",
+      "resposta": "É porta de mão única, porque não dá para separar com segurança depois. Trate como alto risco, revise antes do merge, tenha backup testado e, se possível, faça a transição atrás de uma feature flag mantendo os dados antigos."
+    },
+    {
+      "tipo": "criticar",
+      "pergunta": "Por que o relato não basta para concluir que fazer merge sem revisão humana é seguro?",
+      "resposta": "É um caso único, de um desenvolvedor solo, sem métricas de defeitos ou incidentes nem comparação. Ele vende o produto usado no fluxo e recebeu créditos de tokens de fornecedores."
+    }
+  ],
+  "experimento": {
+    "titulo": "Teste um modelo de PR com porta e limpeza",
+    "minutos": 30,
+    "precisa": "Claude Code ou outro agente de código e um repositório seu ou um fork de projeto público",
+    "passos": [
+      "Crie um modelo de PR com os campos intenção, porta (mão única ou dupla, com motivo), limpeza e verificação manual.",
+      "Peça ao agente uma mudança pequena e que escreva a descrição do PR seguindo o modelo.",
+      "Confira se a classificação da porta está correta e se o agente apagou ou apontou código sobrando.",
+      "Peça ao agente que registre em um arquivo o que atrapalhou a tarefa e como reproduzir."
+    ],
+    "sucesso": "Você tem uma descrição de PR que permite decidir sobre o merge sem abrir o diff inteiro e ao menos um item de atrito reproduzível."
+  },
+  "consolidado_em": "2026-12-03T11:07:54+00:00"
+}

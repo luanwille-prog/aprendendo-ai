@@ -1,0 +1,270 @@
+{
+  "id": "EQHbmhPT4oY",
+  "titulo": "From Filesystems to Databases — Joe Zein, Soal Labs",
+  "titulo_curto": "From Filesystems to Databases",
+  "palestrante": "Joe Zein, Soal Labs",
+  "url": "https://www.youtube.com/watch?v=EQHbmhPT4oY",
+  "duracao": 1594,
+  "publicado_ts": 1796259626,
+  "edicao": "2026-12-02",
+  "tese": "O que diferencia um agente é o registro próprio da firma, e montá-lo é engenharia de dados antes de ser prompt.",
+  "tldr": [
+    "Joe Zein, da consultoria Soal Labs, mostra como transformar 20 anos de pastas de fundos de private equity em um banco Postgres que agentes consultam.",
+    "O pipeline tem oito etapas, tenta primeiro o método mais barato e só entrega ao LLM o que sobrou, sempre guardando o documento de origem.",
+    "O agente lê o banco por ferramentas MCP restritas, e o que ele quer gravar vira proposta para revisão humana."
+  ],
+  "tema": "dados-e-rag",
+  "complexidade": 4,
+  "ideias": [
+    {
+      "titulo": "Do RAG ao sistema de registro",
+      "texto": "Segundo o palestrante, RAG sobre pastas bagunçadas dá respostas inconsistentes e não soma valores de mil arquivos. Conectores MCP leem sistemas fragmentados e gastam muitos tokens juntando dados na hora. A proposta é um sistema de registro, um banco único do domínio, com um harness (estrutura que roda o agente) por cima.",
+      "t": 485,
+      "legenda": "A arquitetura alvo vai de arquivos e CRM até o agente passando por um banco",
+      "print": "img/EQHbmhPT4oY/0.jpg",
+      "descricao": "Slide 'The target architecture': Files, Email, Transcripts e Systems passam pelo Pipeline até o Postgres (system of record), lido pelo harness."
+    },
+    {
+      "titulo": "Barato primeiro, modelo só no que sobra",
+      "texto": "As oito etapas vão de listar arquivos a servir o agente. Catálogo e deduplicação não chamam modelo: leem metadados, comparam hash SHA-256 e usam MinHash para quase duplicatas. Regras classificam a maioria dos arquivos e um modelo barato lê uma página dos que restam. Cada etapa tem tela de revisão humana.",
+      "t": 705,
+      "legenda": "O modelo entra apenas onde o método mais barato falhou",
+      "print": "img/EQHbmhPT4oY/1.jpg",
+      "descricao": "Slide 'The pipeline' com oito etapas, de Crawl a Serve, e a faixa HITL REVIEW embaixo, com revisão humana em uma UI."
+    },
+    {
+      "titulo": "Extração em cascata com origem obrigatória",
+      "texto": "Dados já estruturados vêm por API. No texto, spaCy e GLiNER marcam entidades antes do LLM. Os campos vazios vão ao Claude, forçado a chamar uma ferramenta com um schema Pydantic. Cada campo guarda página de origem, confiança e execução. O banco recusa linha sem documento de origem.",
+      "t": 1040,
+      "legenda": "A extração já sai no formato das tabelas e com proveniência",
+      "print": "img/EQHbmhPT4oY/2.jpg",
+      "descricao": "Slide 'The extraction cascade': Map, Tag, Zero-shot e Schema em cascata, com código Python de spaCy, GLiNER e tool_choice para saída estruturada."
+    },
+    {
+      "titulo": "Resolver entidades é o grosso do trabalho",
+      "texto": "É preciso juntar menções como GS e Goldman Sachs sem fundir empresas homônimas. O fluxo normaliza nomes, compara só pares plausíveis e pontua com Splink. Acima de 0,95 funde com checagem por amostra, de 0,5 a 0,95 vai para uma pessoa e abaixo disso fica separado. Toda fusão é registrada e reversível.",
+      "t": 1105,
+      "legenda": "Os casos que um casamento simples de nomes erra",
+      "print": "img/EQHbmhPT4oY/3.jpg",
+      "descricao": "Slide 'Entity resolution': seis etapas de Coreference a Review e casos difíceis como GS vs Goldman Sachs e Fund III vs Fund III-A vs Fund III Co-Invest."
+    },
+    {
+      "titulo": "Postgres guarda, grafo só calcula",
+      "texto": "O registro fica no Postgres, com transações e controle de acesso por linha. Quando um algoritmo precisa de grafo, as tabelas são projetadas em NetworkX ou igraph e o resultado volta como linhas. Perguntas como quem conhecemos numa empresa em dois saltos saem com CTE recursiva. Um banco de grafo seria um segundo sistema para sincronizar.",
+      "t": 1350,
+      "legenda": "O grafo é etapa de cálculo e o banco relacional é a fonte de verdade",
+      "print": "img/EQHbmhPT4oY/4.jpg",
+      "descricao": "Slide 'Store relational, compute graphs': Postgres guarda, grafo é calculado em memória e volta como linhas, com CTE recursiva de dois saltos em SQL."
+    }
+  ],
+  "conceitos": [
+    {
+      "nome": "RAG",
+      "traducao": "geração com recuperação de memória",
+      "nivel": "basico",
+      "chave": "rag",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "MCP",
+      "traducao": "protocolo para conectar ferramentas a agentes",
+      "nivel": "basico",
+      "chave": "mcp",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Sistema de registro",
+      "traducao": "system of record, banco único que vale como fonte de um domínio",
+      "nivel": "basico",
+      "chave": "sistema de registro",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": false
+    },
+    {
+      "nome": "MinHash e LSH",
+      "traducao": "assinaturas curtas para achar documentos quase iguais",
+      "nivel": "avancado",
+      "chave": "minhash e lsh",
+      "analogia": "MinHash e LSH são como a bibliotecária que separa livros parecidos na mesma prateleira para só comparar de perto os vizinhos de prateleira.",
+      "explicacao": [
+        "MinHash e LSH servem para achar documentos quase iguais, como duas versões do mesmo relatório, sem ler tudo contra tudo.",
+        "Primeiro, cada documento é quebrado em trechos sobrepostos de cinco palavras, chamados shingles (telhas).",
+        "O MinHash comprime esse conjunto de trechos numa assinatura curta, e assinaturas parecidas indicam documentos com muita sobreposição.",
+        "O LSH (locality sensitive hashing, hash sensível à proximidade) joga assinaturas parecidas no mesmo balde, e só os pares do mesmo balde são comparados.",
+        "No vídeo, a biblioteca datasketch faz isso, e datas e nomes ordenam cada grupo numa cadeia de versões que vai para revisão humana."
+      ],
+      "pre_requisitos": [
+        "Similaridade de Jaccard"
+      ],
+      "desenho": {
+        "nos": [
+          {
+            "rotulo": "TRECHOS DE 5 PALAVRAS",
+            "nota": "Documento vira conjunto sobreposto"
+          },
+          {
+            "rotulo": "ASSINATURA MINHASH",
+            "nota": "Resumo curto do conjunto"
+          },
+          {
+            "rotulo": "BALDES LSH",
+            "nota": "Assinaturas parecidas juntas"
+          },
+          {
+            "rotulo": "PARES CANDIDATOS",
+            "nota": "Só esses são comparados"
+          },
+          {
+            "rotulo": "CADEIA DE VERSÕES",
+            "nota": "Ordenada e enviada à revisão"
+          }
+        ]
+      },
+      "no_glossario": false
+    },
+    {
+      "nome": "Structured output",
+      "traducao": "saída estruturada em JSON Schema",
+      "nivel": "intermediario",
+      "chave": "structured output",
+      "analogia": "Structured output é como entregar ao atendente um formulário com campos fixos em vez de pedir que ele escreva uma carta livre.",
+      "explicacao": [
+        "Structured output (saída estruturada) é pedir ao modelo uma resposta em formato fixo, com campos definidos, em vez de texto solto.",
+        "Você descreve os campos e seus tipos, por exemplo nome como texto e data de início como data.",
+        "No vídeo, essa descrição é uma classe Pydantic, uma classe Python com campos tipados, convertida em JSON Schema (descrição formal de um JSON).",
+        "O schema vira uma ferramenta, e o Claude é obrigado a chamá-la, então a resposta volta como JSON que cabe no schema.",
+        "Cada campo também leva a página de origem, a confiança e a execução que o gerou, e o JSON vira direto uma linha de tabela."
+      ],
+      "pre_requisitos": [
+        "LLM",
+        "Prompt",
+        "API"
+      ],
+      "desenho": {
+        "nos": [
+          {
+            "rotulo": "SCHEMA PYDANTIC",
+            "nota": "Classe com campos e tipos"
+          },
+          {
+            "rotulo": "JSON SCHEMA",
+            "nota": "Schema entregue como ferramenta"
+          },
+          {
+            "rotulo": "CHAMADA FORÇADA",
+            "nota": "Modelo precisa usar a ferramenta"
+          },
+          {
+            "rotulo": "JSON VÁLIDO",
+            "nota": "Vira linha na tabela com origem"
+          }
+        ]
+      },
+      "no_glossario": false
+    },
+    {
+      "nome": "Provenance",
+      "traducao": "proveniência (origem da informação)",
+      "nivel": "intermediario",
+      "chave": "provenance",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Entity resolution",
+      "traducao": "resolução de entidades",
+      "nivel": "intermediario",
+      "chave": "entity resolution",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Similaridade de Jaccard",
+      "traducao": "mede a sobreposição entre dois conjuntos de alvos, de 0 a 1",
+      "nivel": "intermediario",
+      "chave": "similaridade de jaccard",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    }
+  ],
+  "leitura_critica": "O palestrante é cofundador de uma consultoria que vende esse tipo de projeto, então há interesse em apresentar o pipeline como necessário. Não há avaliação de precisão da extração ou das fusões, nem custo, prazo ou caso de cliente medido. Os limiares de 0,95 e 0,5 aparecem sem justificativa. A taxa de duplicatas vem sem amostra descrita. O teste de que o modelo reproduz a tese de um sócio é um único caso anedótico.",
+  "acoes": [
+    "Calcule o hash SHA-256 dos arquivos de uma pasta sua e meça a fração de cópias idênticas.",
+    "Escreva um schema Pydantic para um documento que você lê sempre e exija em cada campo a fonte, a página e a confiança.",
+    "Revise uma ferramenta de agente sua para que escritas virem propostas a confirmar, e não gravações diretas."
+  ],
+  "numeros": [
+    {
+      "valor": "25 a 35%",
+      "contexto": "arquivos pegos como cópias idênticas por hash, segundo o palestrante",
+      "t": 783
+    },
+    {
+      "valor": "8",
+      "contexto": "etapas do pipeline, das mais baratas para as que usam modelo",
+      "t": 687
+    },
+    {
+      "valor": "0,95",
+      "contexto": "probabilidade acima da qual dois registros são fundidos automaticamente",
+      "t": 1281
+    },
+    {
+      "valor": "4.000",
+      "contexto": "caracteres por trecho de documento longo, com 10% de sobreposição",
+      "t": 972
+    }
+  ],
+  "rotulo": "De pastas de arquivos a um banco que agentes consultam",
+  "objetivo": "desenhar um pipeline em cascata que extrai, deduplica e unifica entidades de documentos em um banco relacional",
+  "perguntas": [
+    {
+      "tipo": "lembrar",
+      "pergunta": "O que acontece com um par de registros conforme a probabilidade de serem a mesma entidade?",
+      "resposta": "Acima de 0,95 é fundido automaticamente, com checagem por amostra. Entre 0,5 e 0,95 vai para uma pessoa. Abaixo de 0,5 fica separado."
+    },
+    {
+      "tipo": "aplicar",
+      "pergunta": "Você tem milhares de contratos em pastas e quer que um agente responda quantos vencem neste ano. Que caminho seguir?",
+      "resposta": "Deduplicar e classificar os arquivos, extrair datas e partes para tabelas tipadas com documento de origem, unificar as partes e dar ao agente uma ferramenta que roda uma consulta SQL. Busca por trechos não conta nem soma de forma confiável."
+    },
+    {
+      "tipo": "criticar",
+      "pergunta": "Que evidência falta para confiar no pipeline apresentado?",
+      "resposta": "Faltam precisão e cobertura da extração e das fusões, custo, prazo e comparação com RAG ou conectores. Quem apresenta vende o serviço, e os limiares não têm justificativa mostrada."
+    }
+  ],
+  "experimento": {
+    "titulo": "Deduplicar uma pasta sem chamar modelo",
+    "minutos": 35,
+    "precisa": "Python, uma pasta sua com documentos de texto e Claude Code ou ChatGPT para ajudar no código",
+    "passos": [
+      "Escreva um script que calcule o SHA-256 de cada arquivo com hashlib e agrupe os idênticos, sem apagar nada.",
+      "Instale datasketch e gere um MinHash de sequências de cinco palavras para cada arquivo de texto restante.",
+      "Use o índice LSH da biblioteca para listar os pares parecidos.",
+      "Abra dez pares e anote quais são versões do mesmo documento e quais são falsos positivos."
+    ],
+    "sucesso": "Você sabe a fração de cópias exatas da pasta e quantos dos dez pares parecidos eram de fato versões do mesmo documento."
+  },
+  "consolidado_em": "2026-12-03T11:07:54+00:00"
+}
