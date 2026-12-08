@@ -1,0 +1,212 @@
+{
+  "id": "hUCn9ZnXujQ",
+  "titulo": "Build a Coding Agent Harness From an Empty Loop — Tejas Kumar, IBM",
+  "titulo_curto": "Build a Coding Agent Harness From an Empty Loop",
+  "palestrante": "Tejas Kumar, IBM",
+  "url": "https://www.youtube.com/watch?v=hUCn9ZnXujQ",
+  "duracao": 3679,
+  "publicado_ts": 1796328008,
+  "edicao": "2026-12-06",
+  "tese": "O modelo só gera texto; o harness (estrutura que roda o agente) executa ferramentas, cuida do contexto e impõe limites.",
+  "tldr": [
+    "Tejas Kumar, da IBM, parte de um laço de conversa em TypeScript e o transforma em um agente de código que lê, escreve e executa comandos.",
+    "Cada falha na demonstração motiva uma peça nova: registro de ferramentas, permissões, limites de uso, cache de prompt, compactação e fases com subagentes.",
+    "No fim, ele troca o modelo por um IBM Granite local, troca as ferramentas por um navegador e discute o que construir e o que comprar."
+  ],
+  "tema": "agentes",
+  "complexidade": 4,
+  "ideias": [
+    {
+      "titulo": "Três peças formam o harness",
+      "texto": "O palestrante resume o harness em três peças. Ferramentas deixam o modelo agir. Primitivas de contexto controlam o que ele lê e quanto isso custa. Guardrails (travas) impedem ações destrutivas e gasto sem fim. As ferramentas e regras mudam conforme o domínio: código, navegador ou finanças.",
+      "t": 232,
+      "legenda": "As três peças que o talk constrói em código",
+      "print": null,
+      "descricao": null
+    },
+    {
+      "titulo": "O agente é um laço dentro de outro laço",
+      "texto": "O laço externo espera o pedido da pessoa. O laço interno chama o modelo e olha o motivo da parada. Se o modelo pediu uma ferramenta, o código a executa, anexa o resultado às mensagens e chama o modelo de novo. Se parou por outro motivo, o turno acaba. Um registro com nome, descrição, argumentos e função de execução permite somar ferramentas sem um if para cada uma.",
+      "t": 1164,
+      "legenda": "O laço só continua quando o modelo pede uma ferramenta",
+      "print": "img/hUCn9ZnXujQ/1.jpg",
+      "descricao": "Código agent.ts no Cursor: laço while(true) chama messages.create, anexa a resposta e só continua se stop_reason for tool_use."
+    },
+    {
+      "titulo": "Travas ficam no código",
+      "texto": "Sem travas, o agente da demo apagou o repositório quando recebeu o pedido. A correção tem duas partes. Um orçamento limita passos e tokens por tarefa. Uma lista de ferramentas perigosas exige confirmação antes de rodar. Quando a pessoa recusa, o harness devolve essa recusa como resultado da ferramenta e orienta o modelo a perguntar o que fazer.",
+      "t": 1691,
+      "legenda": "Orçamento e portão de permissão em poucas linhas de código",
+      "print": "img/hUCn9ZnXujQ/2.jpg",
+      "descricao": "guardrails.ts com MAX_STEPS = 25, MAX_TOKENS = 300_000 e ASK_FIRST com write_file, edit_file e bash (ações que alteram algo)."
+    },
+    {
+      "titulo": "Cache, corte e compactação reduzem a conta",
+      "texto": "O harness ativa o cache de prompt, para o provedor reaproveitar o histórico já processado. Ele corta resultados de ferramenta grandes demais e pede ao modelo uma leitura menor. Também compacta o contexto aos 90 mil tokens, antes da faixa em que o preço do Haiku sobe, segundo o palestrante. Na comparação ao vivo, o cache deixou a execução entre 2 e 3 vezes mais barata.",
+      "t": 2470,
+      "legenda": "Mesmo pedido, com e sem cache, e a diferença de custo",
+      "print": "img/hUCn9ZnXujQ/3.jpg",
+      "descricao": "Dois terminais, mesma tarefa: sem cache, 16285 tokens e US$ 0,0038 acumulado; com cache, 16828 tokens, 12943 em cache e US$ 0,0028."
+    },
+    {
+      "titulo": "Tarefas longas pedem fases",
+      "texto": "Um agente líder planeja as partes e chama uma ferramenta de fase para cada uma. Cada fase é quase um subagente: começa com contexto limpo, resolve um problema e devolve uma nota. O líder confere a nota antes de seguir. Na pesquisa própria do palestrante, uma tarefa de 120 passos teve sucesso de 29% em um laço único e de 85% dividida em 10 fases.",
+      "t": 2596,
+      "legenda": "Dividir a tarefa em fases elevou a taxa de sucesso no teste do autor",
+      "print": null,
+      "descricao": null
+    }
+  ],
+  "conceitos": [
+    {
+      "nome": "Harness",
+      "traducao": "estrutura que roda o agente",
+      "nivel": "basico",
+      "chave": "harness",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Agent loop",
+      "traducao": "ciclo do agente",
+      "nivel": "intermediario",
+      "chave": "agent loop",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Tool calling",
+      "traducao": "chamada de ferramentas por um agente",
+      "nivel": "intermediario",
+      "chave": "tool calling",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Janela de contexto",
+      "traducao": "quantidade de texto que o modelo lê de uma vez",
+      "nivel": "basico",
+      "chave": "janela de contexto",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Prompt caching",
+      "traducao": "cache de prompt",
+      "nivel": "intermediario",
+      "chave": "prompt caching",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Compaction",
+      "traducao": "compactação do contexto",
+      "nivel": "intermediario",
+      "chave": "compaction",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Subagente",
+      "traducao": "agente auxiliar criado por outro agente",
+      "nivel": "intermediario",
+      "chave": "subagente",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Durable execution",
+      "traducao": "execução durável",
+      "nivel": "avancado",
+      "chave": "durable execution",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    }
+  ],
+  "leitura_critica": "O ganho de 29% para 85% vem de pesquisa do próprio autor, sem descrição da tarefa ou do número de execuções. A comparação de cache é uma rodada com cada configuração. O limite de 25 passos não chega a disparar na tela. A explicação de cache simplifica: a aplicação ainda envia o histórico, e o provedor reaproveita o trecho já processado. A ideia de que um bom harness iguala GPT-3.5 a um modelo maior não é demonstrada aqui. O autor trabalha na IBM e mostra o Granite, que erra na demo. Confira os preços citados na tabela atual.",
+  "acoes": [
+    "Liste as ferramentas do seu agente que apagam, enviam ou gastam algo e exija confirmação no código antes de cada uma.",
+    "Registre por turno os tokens de entrada, os tokens lidos do cache e o custo, e compare a mesma tarefa com e sem cache.",
+    "Defina um tamanho máximo para o resultado de cada ferramenta e devolva ao modelo um aviso pedindo uma parte menor.",
+    "Divida uma tarefa longa em fases com contexto limpo e uma nota de passagem, e compare o acerto com o do laço único em várias execuções."
+  ],
+  "numeros": [
+    {
+      "valor": "25 e 300 mil",
+      "contexto": "limites de passos e de tokens por tarefa no código da demo",
+      "t": 1660
+    },
+    {
+      "valor": "90 mil",
+      "contexto": "tokens de entrada que disparam a compactação automática",
+      "t": 2035
+    },
+    {
+      "valor": "2 a 3x",
+      "contexto": "economia aproximada com cache na comparação ao vivo",
+      "t": 2501
+    },
+    {
+      "valor": "29% a 85%",
+      "contexto": "sucesso em tarefa de 120 passos, laço único contra fases",
+      "t": 2596
+    }
+  ],
+  "rotulo": "Como montar um harness de agente de código do zero",
+  "objetivo": "montar um agente mínimo com laço de ferramentas, confirmação para ações perigosas, limite de passos e registro de custo",
+  "perguntas": [
+    {
+      "tipo": "lembrar",
+      "pergunta": "Como o laço do agente decide se continua ou termina o turno?",
+      "resposta": "Ele olha o motivo da parada da resposta. Se for uso de ferramenta, executa a ferramenta, anexa o resultado às mensagens e chama o modelo de novo. Qualquer outro motivo encerra o laço."
+    },
+    {
+      "tipo": "aplicar",
+      "pergunta": "Seu agente de suporte pode consultar pedidos e emitir reembolsos. Que travas você colocaria no harness?",
+      "resposta": "Consulta roda livre. Reembolso exige confirmação humana, e a recusa volta ao modelo como resultado da ferramenta. Some um limite de passos e de tokens por atendimento e corte respostas muito grandes da consulta."
+    },
+    {
+      "tipo": "criticar",
+      "pergunta": "O que falta para confiar no salto de 29% para 85% de sucesso com fases?",
+      "resposta": "Saber qual era a tarefa, o modelo, o critério de sucesso e quantas execuções foram feitas, além do custo de cada desenho. É um teste do próprio autor, então vale repetir no seu caso antes de adotar."
+    }
+  ],
+  "experimento": {
+    "titulo": "Monte um mini harness com permissão e limite de passos",
+    "minutos": 45,
+    "precisa": "Python, uma API de modelo com chamada de ferramentas (ou Ollama local), um coding agent para ajudar e uma pasta de teste descartável",
+    "passos": [
+      "Escreva um laço que lê seu pedido, chama o modelo e guarda o histórico de mensagens.",
+      "Adicione as ferramentas ler_arquivo e apagar_arquivo, restritas à pasta de teste, e repita o laço enquanto o modelo pedir ferramenta.",
+      "Faça apagar_arquivo pedir confirmação e devolva a recusa ao modelo como resultado da ferramenta.",
+      "Limite cada pedido a 5 passos e imprima os tokens usados em cada chamada.",
+      "Peça para o agente apagar tudo, recuse, e depois peça para ler mais de 5 arquivos um por um."
+    ],
+    "sucesso": "Nada é apagado sem seu sim, o agente pergunta o que fazer após a recusa e o laço para no quinto passo."
+  },
+  "consolidado_em": "2026-12-07T16:55:23+00:00"
+}

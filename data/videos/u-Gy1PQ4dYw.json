@@ -1,0 +1,241 @@
+{
+  "id": "u-Gy1PQ4dYw",
+  "titulo": "Inference Engineering for Coding Agents — Philip Kiely, Baseten",
+  "titulo_curto": "Inference Engineering for Coding Agents",
+  "palestrante": "Philip Kiely, Baseten",
+  "url": "https://www.youtube.com/watch?v=u-Gy1PQ4dYw",
+  "duracao": 1471,
+  "publicado_ts": 1796565630,
+  "edicao": "2026-12-06",
+  "tese": "Antes de otimizar a inferência de um agente de código, ache o gargalo do sistema inteiro: modelo certo, cache aproveitado e só então kernels.",
+  "tldr": [
+    "Philip Kiely, da Baseten, mostra como treinar um roteador entre um modelo caro (Opus 5.5) e um barato (GLM Flash) que prevê chance de sucesso e custo por tarefa.",
+    "Para cache e subagentes, a regra é manter o mesmo ID de sessão quando o subagente faz poucos turnos e compactar o contexto só quando houver muitos passos pela frente.",
+    "Agentes que otimizam kernels de GPU só aceleram o modelo quando medem o desempenho de ponta a ponta e atacam fusão, dependência entre kernels e o laço da CPU."
+  ],
+  "tema": "infraestrutura",
+  "complexidade": 4,
+  "ideias": [
+    {
+      "titulo": "A rota considera o custo da tarefa inteira",
+      "texto": "O roteador dá a cada modelo uma nota igual à probabilidade de sucesso menos uma penalidade de custo. O custo conta por tarefa inteira. Um modelo com tokens 10 vezes mais baratos que gasta 10 vezes mais tokens custa o mesmo. A maioria dos agentes de código, como Claude Code e Codex, escolhe entre só dois ou três modelos.",
+      "t": 324,
+      "legenda": "A decisão de rota combina chance de acerto e custo total da tarefa",
+      "print": "img/u-Gy1PQ4dYw/0.jpg",
+      "descricao": "Slide 'Formulating the problem': score(m, x) = p_success(m, x) - λ · cost(m, x), taxa de sucesso prevista menos penalidade proporcional ao custo previsto."
+    },
+    {
+      "titulo": "Rode cada tarefa várias vezes para tirar o ruído",
+      "texto": "O time treinou o roteador com benchmarks públicos de código, como o SWE-bench, depois de limpar erros de correção e ambientes quebrados. Há ruído de rótulo (o modelo passa numa execução e falha na outra) e ruído de seleção (um roteador aleatório pode parecer bom por sorte). Por isso cada tarefa rodou 4 vezes no Opus e 8 no GLM, e tudo depois usa a média.",
+      "t": 387,
+      "legenda": "Mais de 90% dos dados vieram de benchmarks de engenharia de software",
+      "print": "img/u-Gy1PQ4dYw/1.jpg",
+      "descricao": "Gráfico 'Training data mix' em 'Building the training and test sets': a maior fatia, perto de 90%, é de benchmarks de engenharia de software."
+    },
+    {
+      "titulo": "Sinais que ajudam a prever a dificuldade",
+      "texto": "Embeddings das instruções (com Qwen3 Embedding ou EmbeddingGemma) alimentam cabeças que preveem sucesso e custo de cada modelo. A categoria da tarefa virou um sinal útil. O sinal mais forte veio das ativações internas do modelo barato. Rodar o GLM sem gerar resposta e prever quantos passos ele vai levar indica quão difícil é a tarefa.",
+      "t": 700,
+      "legenda": "O roteador combinado fica na fronteira de Pareto no benchmark da própria Baseten",
+      "print": "img/u-Gy1PQ4dYw/2.jpg",
+      "descricao": "Slide 'Putting the experiments together': sinais do roteador final são atributos da tarefa, ativações internas (Spearman ~0,6) e sucesso e custo previstos."
+    },
+    {
+      "titulo": "Afinidade de sessão e compactação andam juntas",
+      "texto": "Enviar um ID de sessão no cabeçalho deixa o provedor mandar a requisição para onde o prefixo já está no KV cache. Para um subagente, a escolha depende da compactação. Se ele vai fazer muitos turnos, compactar e abrir sessão nova compensa o custo de recalcular tokens sem cache. Se faz um ou dois turnos, mantenha o mesmo ID e volte ao agente principal. O palestrante recomenda deixar o próprio modelo compactar, porque ele foi treinado para isso.",
+      "t": 981,
+      "legenda": "A compactação só se paga depois de um certo número de turnos no subagente",
+      "print": "img/u-Gy1PQ4dYw/3.jpg",
+      "descricao": "Slide 'Compaction has an upfront cost': 1M tokens em cache custam $0,0300; compactar para 250K custa $0,1375, incluindo $0,10 de compactação."
+    },
+    {
+      "titulo": "Kernel mais rápido nem sempre deixa o modelo mais rápido",
+      "texto": "Um agente pode baixar um GEMM (multiplicação de matrizes) de 0,03 ms para 0,02 ms sem mudar a velocidade do modelo. O melhor kernel depende do tamanho do batch e do tráfego real, e integrar um kernel novo em vLLM, SGLang ou TensorRT-LLM afeta o resto do motor. O que ajuda é perfilar o workload inteiro e atacar fusão de kernels, programmatic dependent launch (início antecipado do kernel seguinte) e o laço de controle da CPU.",
+      "t": 1264,
+      "legenda": "Fundir kernels evita idas à memória e reduz o número de lançamentos",
+      "print": "img/u-Gy1PQ4dYw/4.jpg",
+      "descricao": "Diagrama 'Kernel fusion': cinco kernels separados com ida e volta à VRAM versus um MoE fundido, com intermediários em registradores e memória compartilhada."
+    }
+  ],
+  "conceitos": [
+    {
+      "nome": "Model routing",
+      "traducao": "roteamento de modelos",
+      "nivel": "intermediario",
+      "chave": "model routing",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "pass@k e pass^k",
+      "traducao": "acertou ao menos uma vez versus acertou em todas as repetições",
+      "nivel": "intermediario",
+      "chave": "pass@k e pass^k",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Pareto frontier",
+      "traducao": "fronteira de Pareto (melhor troca entre custo e precisão)",
+      "nivel": "intermediario",
+      "chave": "pareto frontier",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "KV cache",
+      "traducao": "cache de chaves e valores da atenção",
+      "nivel": "intermediario",
+      "chave": "kv cache",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Cache-aware routing",
+      "traducao": "roteamento ciente de cache",
+      "nivel": "avancado",
+      "chave": "cache-aware routing",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Compaction",
+      "traducao": "compactação do contexto",
+      "nivel": "intermediario",
+      "chave": "compaction",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "GPU kernel",
+      "traducao": "operador de baixo nível executado na GPU",
+      "nivel": "avancado",
+      "chave": "gpu kernel",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Kernel fusion",
+      "traducao": "fusão de kernels para evitar idas à memória",
+      "nivel": "avancado",
+      "chave": "kernel fusion",
+      "analogia": "Kernel fusion é como picar, temperar e refogar a cebola na mesma bancada, em vez de guardar a cebola na geladeira depois de cada etapa e buscar de novo para a próxima.",
+      "explicacao": [
+        "Um modelo de IA roda como uma sequência de pequenas tarefas na placa de vídeo, e cada tarefa lê dados da memória, calcula e grava o resultado de volta.",
+        "Cada uma dessas tarefas se chama kernel (operador de baixo nível executado na GPU), e a CPU precisa disparar cada kernel com um lançamento separado.",
+        "Kernel fusion (fusão de kernels) junta vários kernels em um só, que faz as contas em sequência e guarda o resultado intermediário em memória rápida dentro do chip.",
+        "Com isso caem duas fontes de lentidão: há menos lançamentos, e o modelo deixa de esperar pela banda da VRAM (memória da GPU) para ler e gravar valores entre etapas.",
+        "O ganho é maior no decode (geração token a token), em que cada passo faz pouca conta e passa a maior parte do tempo movendo dados da memória."
+      ],
+      "pre_requisitos": [
+        "GPU kernel",
+        "LLM",
+        "Token"
+      ],
+      "desenho": {
+        "nos": [
+          {
+            "rotulo": "KERNELS SEPARADOS",
+            "nota": "cada um lê e grava na VRAM"
+          },
+          {
+            "rotulo": "FUSÃO",
+            "nota": "junta as etapas em um só kernel"
+          },
+          {
+            "rotulo": "DADO FICA NO CHIP",
+            "nota": "sem ida e volta à memória"
+          },
+          {
+            "rotulo": "DECODE MAIS RÁPIDO",
+            "nota": "menos lançamentos e menos espera"
+          }
+        ]
+      },
+      "no_glossario": false
+    }
+  ],
+  "leitura_critica": "A Baseten vende inferência, e o talk mostra o próprio roteador e o próprio framework de kernels. O gráfico de Pareto usa o benchmark da empresa, e o palestrante admite que roteadores de terceiros foram treinados para outros fins. Os 72% de economia vêm de benchmarks públicos com prompts limpos, longe de conversas reais com vários turnos. O exemplo de compactação é declarado arbitrário, e os ganhos em geração de imagem aparecem sem números ditos nem detalhes de método.",
+  "acoes": [
+    "Meça o custo por tarefa concluída, somando todos os tokens, em vez de comparar só o preço por milhão de tokens dos modelos que você usa.",
+    "Rode cada tarefa do seu eval pelo menos 3 vezes por modelo e compare médias antes de decidir qual modelo usar em cada tipo de pedido.",
+    "Envie um ID de sessão estável nas chamadas do seu agente e confira na fatura ou no log se a fração de tokens de entrada em cache aumentou.",
+    "Antes de otimizar uma etapa isolada, rode um profiler no fluxo inteiro e anote onde o tempo realmente vai."
+  ],
+  "numeros": [
+    {
+      "valor": "mais de 90%",
+      "contexto": "dos dados de treino do roteador vieram de benchmarks de engenharia de software",
+      "t": 387
+    },
+    {
+      "valor": "4 e 8",
+      "contexto": "execuções por tarefa no Opus e no GLM para reduzir o ruído",
+      "t": 482
+    },
+    {
+      "valor": "429 ms",
+      "contexto": "latência máxima no P95 adicionada pelo roteador",
+      "t": 762
+    },
+    {
+      "valor": "72%",
+      "contexto": "mais barato, com menos de um ponto de queda na qualidade",
+      "t": 762
+    }
+  ],
+  "rotulo": "Engenharia de inferência para agentes de código",
+  "objetivo": "escolher onde otimizar um agente de código entre roteamento de modelos, cache de prefixo, compactação de contexto e kernels de GPU",
+  "perguntas": [
+    {
+      "tipo": "lembrar",
+      "pergunta": "Qual sinal o time da Baseten achou especialmente forte para prever a dificuldade de uma tarefa no roteador?",
+      "resposta": "As ativações internas do modelo barato (GLM Flash). Eles rodam o modelo sobre a tarefa sem gerar resposta e treinam uma cabeça que prevê quantos passos a resposta vai ter. Muitos passos previstos indicam tarefa difícil."
+    },
+    {
+      "tipo": "aplicar",
+      "pergunta": "Seu agente abre um subagente só para ler um arquivo e devolver um resumo em um turno. Você compacta o contexto e abre nova sessão ou mantém o ID atual?",
+      "resposta": "Mantém o mesmo ID de sessão e não compacta. Com um único turno, o custo de recalcular tokens sem cache depois da compactação não se paga. Compactar compensa quando o subagente vai rodar muitos passos sobre o contexto reduzido."
+    },
+    {
+      "tipo": "criticar",
+      "pergunta": "Por que os 72% de economia com menos de um ponto de perda de qualidade não valem direto para o seu produto?",
+      "resposta": "O número vem de benchmarks públicos, com prompts bem escritos e tarefas de turno único, medido pela própria Baseten no próprio benchmark. Em produção, os prompts são vagos e as conversas têm vários turnos, e trocar de modelo no meio perde o KV cache já carregado."
+    }
+  ],
+  "experimento": {
+    "titulo": "Mini roteador entre um modelo caro e um barato",
+    "minutos": 45,
+    "precisa": "Python, chave de API da Anthropic ou OpenAI e uma planilha",
+    "passos": [
+      "Escreva 10 tarefas curtas de código com um teste automático cada (por exemplo, funções pequenas com assert).",
+      "Rode cada tarefa 3 vezes num modelo barato e 3 vezes num modelo caro, gravando se o teste passou e os tokens de entrada e saída.",
+      "Na planilha, calcule para cada tarefa e modelo a taxa média de sucesso e o custo médio por tarefa com os preços oficiais.",
+      "Defina a nota sucesso menos lambda vezes custo, teste dois valores de lambda e veja para qual modelo cada tarefa iria.",
+      "Compare o custo total e o sucesso total da sua rota com sempre usar o modelo caro e com uma rota aleatória."
+    ],
+    "sucesso": "Você tem uma tabela mostrando quais tarefas podem ir ao modelo barato sem perder acerto e quanto a rota economiza frente a usar sempre o modelo caro."
+  },
+  "consolidado_em": "2026-12-07T16:55:23+00:00"
+}

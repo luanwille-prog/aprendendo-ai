@@ -1,0 +1,210 @@
+{
+  "id": "jluFLznjXSo",
+  "titulo": "The New Job of the Data Team Is Providing Context to AI — George Fraser, Fivetran",
+  "titulo_curto": "The New Job of the Data Team Is Providing Context to AI",
+  "palestrante": "George Fraser, Fivetran",
+  "url": "https://www.youtube.com/watch?v=jluFLznjXSo",
+  "duracao": 1641,
+  "publicado_ts": 1796428829,
+  "edicao": "2026-12-06",
+  "tese": "Ligue o agente aos dados já modelados no warehouse e deixe um mapa deles dentro do próprio banco.",
+  "tldr": [
+    "George Fraser, da Fivetran, defende que o time de dados passe a entregar contexto para agentes, usando o mesmo data warehouse (repositório central de dados) que já alimenta os dashboards.",
+    "Ele desaconselha juntar contexto ligando o agente por MCP a cada sistema de origem, porque os dados são bagunçados, as linguagens de consulta são fracas e não há join entre sistemas.",
+    "Para guiar o agente, ele propõe um schema chamado agents com descrições das tabelas, colunas e joins, e mostra um analista de Fórmula 1 que mistura consulta SQL com busca vetorial."
+  ],
+  "tema": "dados-e-rag",
+  "complexidade": 3,
+  "ideias": [
+    {
+      "titulo": "O agente é um novo consumidor da pilha de dados",
+      "texto": "O fluxo continua o mesmo. Você replica os sistemas de negócio para um warehouse, modela os dados com as regras da empresa e conecta quem consome. Antes eram as ferramentas de BI (inteligência de negócios). Agora entram os agentes. Segundo Fraser, Ramp, Stripe, DoorDash, OpenAI e Anthropic fizeram agentes de dados internos sobre essa base.",
+      "t": 275,
+      "legenda": "O agente entra no mesmo warehouse que já atende o BI.",
+      "print": "img/jluFLznjXSo/0.jpg",
+      "descricao": "Slide 'AI is a new consumer of the data stack': sistemas de negócio, data warehouse ou lakehouse, depois business intelligence e AI agents."
+    },
+    {
+      "titulo": "MCP direto nos sistemas falha para análise",
+      "texto": "Ligar o agente ao Salesforce, Jira e Slack por MCP parece natural. Na prática, o agente encontra dados sujos, linguagens de consulta limitadas (como o JQL do Jira) ou só uma caixa de busca, e não consegue cruzar fontes. Fraser reserva as ferramentas MCP para executar ações e buscar um registro que acabou de mudar.",
+      "t": 395,
+      "legenda": "Várias conexões MCP separadas não permitem join entre fontes.",
+      "print": "img/jluFLznjXSo/1.jpg",
+      "descricao": "Slide 'The anti-pattern: an MCP server for every app': AI assistant ligado a Salesforce MCP, Jira MCP, Slack MCP e outras; dados sujos, query ruim, sem join."
+    },
+    {
+      "titulo": "O mapa do banco mora dentro do banco",
+      "texto": "Soltar o agente no banco para explorar dá respostas ruins. A proposta é um schema chamado agents, com uma tabela root que guarda textos em Markdown explicando as outras tabelas do schema. No demo, elas descrevem tabelas, colunas e joins. O system prompt só manda ler agents.root, então o agente acompanha as mudanças sem edição do prompt.",
+      "t": 700,
+      "legenda": "A tabela root é o ponto de entrada do agente no banco.",
+      "print": "img/jluFLznjXSo/2.jpg",
+      "descricao": "Slide 'AGENTS schema': nó root ligado a dbt_tables, que se divide em dbt_columns e dbt_joins."
+    },
+    {
+      "titulo": "Texto e vetores ficam na mesma base",
+      "texto": "Transcrições e regulamentos vão para colunas de texto no próprio warehouse. Um modelo dbt gera os embeddings (vetores de significado) de forma incremental e cria o índice vetorial. Assim uma única consulta combina busca por assunto, como problemas de pneu, com filtros exatos, como corridas de 2025. Fraser dispensa um banco vetorial separado.",
+      "t": 1200,
+      "legenda": "Uma só consulta junta busca por significado e filtro estruturado.",
+      "print": "img/jluFLznjXSo/3.jpg",
+      "descricao": "Código SQL 'SQL and hybrid search': vector_search sobre transcritos com ai.embed, filtro conference_type = 'post-race' e m.year = 2025."
+    },
+    {
+      "titulo": "Evals simples rodam no CI",
+      "texto": "Eval (avaliação) aqui é um conjunto de perguntas com resposta conhecida, escrito em Python e executado no CI (integração contínua). No demo, cada pergunta tem 10 alternativas e uma correta. A função é avisar quando uma mudança quebra o agente que já funcionava.",
+      "t": 1170,
+      "legenda": "Perguntas com gabarito protegem o agente contra regressões.",
+      "print": "img/jluFLznjXSo/4.jpg",
+      "descricao": "Código Python 'An eval: check a grounded racing answer': pergunta sobre Hulkenberg com 10 alternativas de '10' a '19' e answer '16'."
+    }
+  ],
+  "conceitos": [
+    {
+      "nome": "Data warehouse",
+      "traducao": "repositório central de dados organizados para análise",
+      "nivel": "basico",
+      "chave": "data warehouse",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": false
+    },
+    {
+      "nome": "MCP",
+      "traducao": "protocolo para conectar ferramentas a agentes",
+      "nivel": "basico",
+      "chave": "mcp",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "dbt",
+      "traducao": "ferramenta que transforma dados com modelos escritos em SQL",
+      "nivel": "intermediario",
+      "chave": "dbt",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": false
+    },
+    {
+      "nome": "AGENTS schema",
+      "traducao": "schema do banco com metadados que guiam o agente",
+      "nivel": "intermediario",
+      "chave": "agents schema",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": false
+    },
+    {
+      "nome": "Embedding",
+      "traducao": "vetor que representa o sentido do texto",
+      "nivel": "basico",
+      "chave": "embedding",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Busca vetorial",
+      "traducao": "busca por proximidade de significado entre vetores",
+      "nivel": "intermediario",
+      "chave": "busca vetorial",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Consulta híbrida",
+      "traducao": "SQL que junta filtro estruturado e busca em texto por significado",
+      "nivel": "intermediario",
+      "chave": "consulta híbrida",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": false
+    },
+    {
+      "nome": "Eval",
+      "traducao": "avaliação",
+      "nivel": "basico",
+      "chave": "eval",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    }
+  ],
+  "leitura_critica": "Fraser lidera a Fivetran, que se uniu à dbt Labs, e o desenho recomendado usa os produtos das duas. Os casos de Ramp, Stripe e outros são citados sem métricas, e parte são clientes. Ele diz que o padrão funciona muito bem, mas não mostra taxa de acerto nem o resultado dos evals. A demo usa um dataset público montado para a palestra, e a pergunta sobre o piloto que mais evoluiu dependeu de escolher a métrica na hora. Permissões de acesso aos dados ficam fora da conversa. O próprio autor diz que a quantidade ideal de metadados segue em aberto.",
+  "acoes": [
+    "Escreva descrições de tabelas, colunas e joins das tabelas que você mais consulta e guarde-as em um schema próprio no banco, versionadas em código.",
+    "Liste 10 perguntas de negócio com resposta conhecida e rode-as contra o seu agente a cada mudança de dados ou de prompt.",
+    "Revise onde seu agente usa MCP para análise e compare as respostas com as de uma consulta única sobre os dados já replicados."
+  ],
+  "numeros": [
+    {
+      "valor": "10 anos",
+      "contexto": "tempo de evolução do modelo dbt interno da Fivetran no BigQuery",
+      "t": 620
+    },
+    {
+      "valor": "3",
+      "contexto": "tabelas no schema agents da demo (tabelas, joins e colunas)",
+      "t": 1255
+    },
+    {
+      "valor": "5 horas",
+      "contexto": "tempo total que Fraser diz ter gasto para construir a demo",
+      "t": 1286
+    },
+    {
+      "valor": "30",
+      "contexto": "tabelas normalizadas que o agente da demo descobre pelo schema agents",
+      "t": 1411
+    }
+  ],
+  "rotulo": "Como dar contexto de negócio a agentes pelo data warehouse",
+  "objetivo": "montar um schema de metadados que ensina um agente a consultar o seu banco e testar as respostas com perguntas de gabarito",
+  "perguntas": [
+    {
+      "tipo": "lembrar",
+      "pergunta": "O que é o padrão AGENTS schema e como o agente começa a usá-lo?",
+      "resposta": "É um schema do banco chamado agents, com uma tabela root de textos em Markdown que explicam as demais tabelas do schema, como descrições de tabelas, colunas e joins. O system prompt manda o agente ler agents.root primeiro."
+    },
+    {
+      "tipo": "aplicar",
+      "pergunta": "Seu chefe de vendas quer saber quais objeções aparecem em ligações de clientes grandes perdidos este ano. Como montar a consulta?",
+      "resposta": "Replique CRM e transcrições para o mesmo banco e gere embeddings das transcrições. Faça uma consulta híbrida, com filtros estruturados de porte, status perdido e ano, e busca vetorial por objeções. O agente lê os textos retornados e resume."
+    },
+    {
+      "tipo": "criticar",
+      "pergunta": "Por que a palestra não prova que o padrão dá respostas corretas?",
+      "resposta": "Não há taxa de acerto, comparação com outras abordagens nem resultado de eval. Os casos de empresas são citados sem números, a demo é pequena e o palestrante vende parte da pilha recomendada."
+    }
+  ],
+  "experimento": {
+    "titulo": "Compare um agente com e sem mapa do banco",
+    "minutos": 40,
+    "precisa": "Python, DuckDB, Claude Code ou ChatGPT e um conjunto público de CSVs com pelo menos três tabelas relacionadas",
+    "passos": [
+      "Carregue os CSVs no DuckDB e escreva 8 perguntas que exijam joins, anotando a resposta correta de cada uma com SQL conferido por você.",
+      "Peça ao agente para responder às 8 perguntas só com acesso ao banco e registre os acertos.",
+      "Crie o schema agents com uma tabela root em Markdown e tabelas que descrevam tabelas, colunas e joins.",
+      "Abra uma conversa nova, instrua o agente a ler agents.root antes de tudo e repita as 8 perguntas."
+    ],
+    "sucesso": "Você tem o placar das duas rodadas e sabe quais erros o mapa corrigiu e quais continuam."
+  },
+  "consolidado_em": "2026-12-07T16:55:23+00:00"
+}
