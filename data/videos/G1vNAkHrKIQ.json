@@ -1,0 +1,205 @@
+{
+  "id": "G1vNAkHrKIQ",
+  "titulo": "AFK Engineering (Part 3): Gemini Audio & Live API — Thor Schaeff, Google DeepMind",
+  "titulo_curto": "AFK Engineering (Part 3): Gemini Audio & Live API",
+  "palestrante": "Thor Schaeff, Google DeepMind",
+  "url": "https://www.youtube.com/watch?v=G1vNAkHrKIQ",
+  "duracao": 2427,
+  "publicado_ts": 1796846420,
+  "edicao": "2026-12-11",
+  "tese": "Voz serve para comandar agentes remotos, mas hoje o pipeline em cascata ainda vence o áudio nativo quando você precisa de controle e observabilidade.",
+  "tldr": [
+    "Thor Schaeff, do Google DeepMind, mostra o conjunto de recursos de áudio do Gemini: transcrição inteligente, geração de fala com vozes customizadas, a Live API em tempo real e geração de música.",
+    "Para dar voz a um agente gerenciado, ele propõe duas rotas. Na primeira, você ensina o agente a chamar a API do Gemini por skills dentro da sandbox. Na segunda, um modelo Live conversa com o usuário e delega o trabalho ao agente por chamadas de ferramenta.",
+    "Na pergunta final, ele admite que modelos de áudio nativo ainda são uma caixa-preta. Para uso corporativo, o pipeline em cascata continua melhor, porque cada etapa pode ser medida, trocada e corrigida."
+  ],
+  "tema": "modelos",
+  "complexidade": 3,
+  "ideias": [
+    {
+      "titulo": "Transcrição inteligente limpa as correções",
+      "texto": "A transcrição comum registra tudo o que você diz, inclusive os arrependimentos. Na transcrição inteligente, o Gemini raciocina sobre a fala e devolve o que você quis dizer. No demo, o pedido de café com cinco mudanças de ideia vira um pedido final limpo. Serve para notas de voz que alimentam agentes.",
+      "t": 311,
+      "legenda": "A mesma fala gera um texto bruto e um texto com a intenção final.",
+      "print": "img/G1vNAkHrKIQ/0.jpg",
+      "descricao": "AI Studio com duas colunas: modo Verbatim com a fala literal cheia de correções ('No, sorry, actually') e Smart Transcription com o pedido limpo do café."
+    },
+    {
+      "titulo": "Projetar uma voz a partir de um texto",
+      "texto": "No playground do AI Studio, você descreve a voz (idade, sotaque, energia) e o modelo gera três opções. Ao salvar uma delas, você recebe um voice ID, ligado à chave de API que a criou, e o reutiliza na API de fala. O primeiro teste do palestrante saiu mal porque ele esqueceu de dizer que o programa era em espanhol. Prompt de voz exige especificidade.",
+      "t": 726,
+      "legenda": "A voz sai do texto do prompt, e o idioma precisa estar explícito.",
+      "print": "img/G1vNAkHrKIQ/1.jpg",
+      "descricao": "Playground Voice Design do AI Studio: voz 'Velvet Anchor', prompt de sotaque argentino de Buenos Aires e a mensagem 'Generating 3 voice options...'."
+    },
+    {
+      "titulo": "Voz em agente gerenciado entra por skills",
+      "texto": "O agente gerenciado aceita só texto e imagem como entrada. Para ouvir e falar, você instala skills e um script na sandbox Linux do agente e entrega uma credencial da API do Gemini. O agente transcreve notas de voz recebidas por Telegram ou WhatsApp e gera áudio de resposta sem mudar o agente em si.",
+      "t": 917,
+      "legenda": "O áudio entra no agente por skill e credencial, não por suporte nativo.",
+      "print": "img/G1vNAkHrKIQ/2.jpg",
+      "descricao": "VS Code com voice_notes.py da skill gemini-api-dev: cmd_transcribe monta o body de áudio com generation_config transcription_config, mode 'smart'."
+    },
+    {
+      "titulo": "Modelo Live na frente, agente trabalhando atrás",
+      "texto": "A versão com raciocínio estendido combina um modelo de áudio nativo na frente, que mantém a conversa fluida, com um modelo de raciocínio em texto no fundo. Você pode ir além e dar ao modelo Live uma chamada de função que dispara o agente remoto. Enquanto o agente edita arquivos, o que ele transmite volta para a conversa e o modelo narra o progresso.",
+      "t": 1198,
+      "legenda": "A conversa continua enquanto o trabalho pesado roda em segundo plano.",
+      "print": "img/G1vNAkHrKIQ/3.jpg",
+      "descricao": "Diagrama da Live API: gemini-3.8-live bloqueia a fala durante toolCall; a versão extended-thinking envia filler e roda ferramentas em segundo plano."
+    },
+    {
+      "titulo": "Cascata dá controle, áudio nativo dá fluidez",
+      "texto": "Na cascata você mede, troca e testa cada etapa (transcrição, raciocínio, fala) e pode reescrever uma resposta antes de falar. No áudio nativo você ganha fluidez, gíria e sotaque local, mas perde observabilidade, guardrails e confiabilidade das chamadas de ferramenta. Para aplicações corporativas, Thor ainda indica a cascata.",
+      "t": 2230,
+      "legenda": "A troca de decisão está entre controle por etapa e naturalidade da conversa.",
+      "print": null,
+      "descricao": null
+    }
+  ],
+  "conceitos": [
+    {
+      "nome": "Modelo de áudio nativo",
+      "traducao": "Modelo que processa áudio sem passar por texto",
+      "nivel": "intermediario",
+      "chave": "modelo de áudio nativo",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": false
+    },
+    {
+      "nome": "Live API",
+      "traducao": "API de interação em tempo real",
+      "nivel": "intermediario",
+      "chave": "live api",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": false
+    },
+    {
+      "nome": "Pipeline em cascata",
+      "traducao": "STT, LLM e TTS encadeados",
+      "nivel": "intermediario",
+      "chave": "pipeline em cascata",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": false
+    },
+    {
+      "nome": "Modelo multimodal",
+      "traducao": "modelo que entende mais de um tipo de dado",
+      "nivel": "basico",
+      "chave": "modelo multimodal",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Skill",
+      "traducao": "habilidade, julgamento institucional escrito para o agente executar",
+      "nivel": "basico",
+      "chave": "skill",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Sandbox",
+      "traducao": "ambiente isolado para rodar o código",
+      "nivel": "basico",
+      "chave": "sandbox",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Tool calling",
+      "traducao": "chamada de ferramentas por um agente",
+      "nivel": "intermediario",
+      "chave": "tool calling",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Observability",
+      "traducao": "observabilidade (logs, métricas e traces)",
+      "nivel": "intermediario",
+      "chave": "observability",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    }
+  ],
+  "leitura_critica": "É uma apresentação de produto do Google DeepMind, feita num evento de lançamento do Gemini e do Antigravity. Os demos são ao vivo, curtos e escolhidos pelo palestrante. Não há medição de latência, custo ou taxa de erro. O gráfico de preferência humana (Elo) é citado de passagem e o próprio Thor diz que precisa atualizá-lo. A fala mais útil para decisão é a avaliação honesta da cascata, mas ela vem como opinião, sem dados.",
+  "acoes": [
+    "Grave uma nota de voz hesitante (com correções no meio) e compare a transcrição literal com uma pedida ao modelo para devolver só a intenção final.",
+    "Liste as três etapas do seu agente de voz atual (ouvir, raciocinar, falar) e anote onde você hoje consegue medir erro e latência separadamente.",
+    "Escreva um prompt de voz com idioma, sotaque, idade e energia explícitos e gere três versões para ouvir a diferença."
+  ],
+  "numeros": [
+    {
+      "valor": "1.000+",
+      "contexto": "vozes prontas no modelo de fala do Gemini",
+      "t": 469
+    },
+    {
+      "valor": "3 opções",
+      "contexto": "vozes geradas a cada prompt de design de voz",
+      "t": 726
+    },
+    {
+      "valor": "30 s",
+      "contexto": "duração dos clipes do modelo Lyria Clip",
+      "t": 1650
+    }
+  ],
+  "rotulo": "Voz e Live API do Gemini para comandar agentes",
+  "objetivo": "escolher entre modelo de áudio nativo e pipeline em cascata para um agente de voz, justificando pela necessidade de controle",
+  "perguntas": [
+    {
+      "tipo": "lembrar",
+      "pergunta": "Como o Gemini Live com raciocínio estendido consegue continuar conversando enquanto raciocina?",
+      "resposta": "Ele orquestra um modelo de áudio nativo na frente, que mantém a conversa, com um modelo de raciocínio em texto no fundo, que recebe o trabalho mais pesado."
+    },
+    {
+      "tipo": "aplicar",
+      "pergunta": "Você quer comandar por voz um agente de código que roda numa sandbox. Como desenharia a ligação entre a voz e o agente?",
+      "resposta": "Use um modelo Live no cliente com uma chamada de função que dispara o agente remoto. O que o agente transmite (arquivos editados, PRs) volta para a conversa, e o modelo narra o progresso."
+    },
+    {
+      "tipo": "criticar",
+      "pergunta": "Que evidência o palestrante apresenta para dizer que a cascata ainda é melhor no uso corporativo, e o que falta nela?",
+      "resposta": "Ele dá argumentos qualitativos: medir cada etapa, trocar componentes, reescrever respostas e ter guardrails. Não mostra dados comparando latência, custo ou erro entre cascata e áudio nativo."
+    }
+  ],
+  "experimento": {
+    "titulo": "Compare transcrição literal e inteligente",
+    "minutos": 20,
+    "precisa": "Conta no Google AI Studio (gratuita) e um microfone",
+    "passos": [
+      "Grave um áudio de 30 segundos pedindo algo com três mudanças de ideia, como no pedido de café do demo.",
+      "Envie o áudio ao Gemini no AI Studio pedindo a transcrição palavra por palavra.",
+      "Envie o mesmo áudio pedindo só a instrução final que a pessoa quis dar, sem as correções.",
+      "Compare os dois textos e anote o que o segundo perdeu ou inventou."
+    ],
+    "sucesso": "Você tem duas saídas lado a lado e consegue dizer se a versão limpa manteve todos os detalhes finais sem acrescentar nada."
+  },
+  "consolidado_em": "2026-12-12T14:38:43+00:00"
+}

@@ -1,0 +1,206 @@
+{
+  "id": "8ySD9XA19_Y",
+  "titulo": "Build Your Own Agent Harness with eve and Vercel — Owen Kephart, Vercel",
+  "titulo_curto": "Build Your Own Agent Harness with eve and Vercel",
+  "palestrante": "Owen Kephart, Vercel",
+  "url": "https://www.youtube.com/watch?v=8ySD9XA19_Y",
+  "duracao": 3614,
+  "publicado_ts": 1796760005,
+  "edicao": "2026-12-11",
+  "tese": "Um agente local é um laço simples. O difícil é dar a ele canais, permissões por pessoa, execução durável e um sandbox separado das credenciais.",
+  "tldr": [
+    "Owen Kephart, da Vercel, apresenta o eve, um framework para levar um agente que roda no laptop até um agente de empresa, que vive no Slack e atende muita gente.",
+    "Ele percorre os problemas de produção. Como as pessoas chegam ao agente, quais permissões ele usa, onde roda sem gastar computação parada, como isolar o código do modelo das credenciais e como testar mudanças em tools e skills.",
+    "Na parte prática, ele cria um bot com ferramenta customizada, publica no Slack, adiciona um quiz de bandeiras e uma política de aprovação humana, e enfrenta falhas ao vivo, como a queda de um serviço de busca."
+  ],
+  "tema": "agentes",
+  "complexidade": 3,
+  "ideias": [
+    {
+      "titulo": "Agente é um laço, o difícil é o resto",
+      "texto": "Um agente local é um laço while. Ele lê instruções, envia a conversa ao modelo, executa as ferramentas que o modelo pedir e repete até vir só texto. No eve, esse laço sai de um layout de arquivos, com o arquivo do agente, uma ferramenta por arquivo e as skills. Escrever isso à mão é viável. O trabalho de verdade começa quando mais gente passa a depender dele.",
+      "t": 290,
+      "legenda": "Um agente reduzido ao laço e a uma árvore de arquivos.",
+      "print": "img/8ySD9XA19_Y/0.jpg",
+      "descricao": "Slide 'Agents are simple': código de um laço while(true) que chama o modelo, executa as tools e para quando não há toolCalls."
+    },
+    {
+      "titulo": "Use as permissões de quem pergunta",
+      "texto": "Uma conta de serviço com acesso amplo cria um agente útil e assustador. Com acesso estreito, ele fica seguro e inútil. O eve adota o modelo em que o agente age com as permissões de quem está falando. O pedido de conexão com o Notion aparece como um cartão criado pelo framework, não por decisão do modelo. Quem entra na mesma thread precisa fazer a própria autenticação.",
+      "t": 724,
+      "legenda": "O framework, e não o modelo, exige a autenticação de cada pessoa.",
+      "print": "img/8ySD9XA19_Y/1.jpg",
+      "descricao": "Slide 'What permissions does it have?': conta de serviço, acesso amplo e acesso estreito. Rodapé: 'Instead: use the permissions of the person asking.'"
+    },
+    {
+      "titulo": "Sessão parada não gasta computação",
+      "texto": "O eve guarda cada sessão como um log de eventos, no estilo de um workflow durável. Cada passo registra início e saída. Quando o agente espera uma aprovação humana, a computação é liberada. Dias depois, o clique acorda a sessão em outra máquina, que relê o log e segue. Isso evita manter uma VM ligada por thread do Slack.",
+      "t": 972,
+      "legenda": "A sessão vira um log e a computação some enquanto se espera uma pessoa.",
+      "print": "img/8ySD9XA19_Y/2.jpg",
+      "descricao": "Slide 'eve: Workflows and serverless compute': log da sessão com etapas salvas e 'wait for approval', ao lado de card de aprovação no Slack."
+    },
+    {
+      "titulo": "Cérebro fora, mãos dentro do sandbox",
+      "texto": "Colocar o laço do agente, o código do modelo e as credenciais no mesmo sandbox expõe segredos. Um comando de bash longo pode ler o arquivo de credenciais por persistência ou por acidente. O desenho recomendado mantém o laço e as credenciais no processo hospedeiro. O sandbox só recebe comandos e devolve resultados. Também sai mais barato, porque muitos turnos nem precisam de sandbox.",
+      "t": 1160,
+      "legenda": "O hospedeiro guarda as credenciais e o sandbox só executa.",
+      "print": "img/8ySD9XA19_Y/3.jpg",
+      "descricao": "Slide 'eve: Separate harness from compute': processo hospedeiro (agent loop, tools, credentials) envia comandos ao sandbox, sem secrets."
+    },
+    {
+      "titulo": "Aprovação humana imposta pelo framework",
+      "texto": "Uma política de aprovação faz o framework pausar antes de executar uma ferramenta, e o modelo não tem como contornar. Na demo, a ferramenta de conversão de temperatura passa a pedir aprovação e o card mostra a entrada da ferramenta. Para ações como deploy ou mudança em produção, a regra fica fora do alcance do modelo.",
+      "t": 2421,
+      "legenda": "O card exibe o que será executado e só o clique humano libera.",
+      "print": null,
+      "descricao": null
+    }
+  ],
+  "conceitos": [
+    {
+      "nome": "Harness",
+      "traducao": "estrutura que roda o agente",
+      "nivel": "intermediario",
+      "chave": "harness",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Agent loop",
+      "traducao": "ciclo do agente",
+      "nivel": "basico",
+      "chave": "agent loop",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Service account",
+      "traducao": "conta de serviço usada por software, não por pessoa",
+      "nivel": "intermediario",
+      "chave": "service account",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": false
+    },
+    {
+      "nome": "Controle de acesso alinhado à identidade",
+      "traducao": "o assistente herda as permissões de quem o usa",
+      "nivel": "intermediario",
+      "chave": "controle de acesso alinhado à identidade",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": false
+    },
+    {
+      "nome": "Durable execution",
+      "traducao": "execução durável",
+      "nivel": "avancado",
+      "chave": "durable execution",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Sandbox",
+      "traducao": "ambiente isolado para rodar o código",
+      "nivel": "intermediario",
+      "chave": "sandbox",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Proxy man-in-the-middle",
+      "traducao": "proxy intermediário que injeta credenciais",
+      "nivel": "avancado",
+      "chave": "proxy man-in-the-middle",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Eval",
+      "traducao": "avaliação",
+      "nivel": "intermediario",
+      "chave": "eval",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    }
+  ],
+  "leitura_critica": "É um workshop de uma empresa que vende a plataforma onde o eve roda. O palestrante admite que o ganho pleno vem de hospedar na Vercel e que a resposta sobre sandbox é a linha da empresa. A afirmação de que a arquitetura com tudo no sandbox é insegura e mais lenta vem sem medição. O simulador de Slack usado nos testes é interno e não está disponível. A demo ao vivo falhou com a busca e o palestrante reconhece que a camada que esconde erros do usuário final ainda precisa ser construída por quem usa.",
+  "acoes": [
+    "Liste as ferramentas do seu agente que usam uma conta de serviço e decida quais passariam a usar o token de quem pediu.",
+    "Escolha uma ação de risco, como deploy ou escrita em produção, e implemente uma aprovação humana fora do prompt do modelo.",
+    "Escreva um eval que envia um pedido, confere se a ferramenta certa foi chamada e se a aprovação foi solicitada.",
+    "Revise onde ficam as credenciais do seu agente e tire-as do ambiente em que o modelo executa código."
+  ],
+  "numeros": [
+    {
+      "valor": "50 tools",
+      "contexto": "adicionar 50 tools a um harness de 10 pode degradar o resultado",
+      "t": 1285
+    },
+    {
+      "valor": "US$ 50",
+      "contexto": "crédito gratuito oferecido aos participantes do workshop",
+      "t": 3067
+    },
+    {
+      "valor": "1.0 RC",
+      "contexto": "versão candidata lançada no Halloween, com 1.0 final prevista na semana",
+      "t": 135
+    }
+  ],
+  "rotulo": "Do agente local ao agente de empresa com eve",
+  "objetivo": "listar as decisões de arquitetura que separam um agente local de um agente de empresa, como permissões por pessoa, execução durável e sandbox isolado",
+  "perguntas": [
+    {
+      "tipo": "lembrar",
+      "pergunta": "Por que o eve recomenda separar o laço do agente do sandbox que executa o código?",
+      "resposta": "Para que as credenciais fiquem no processo hospedeiro e não no ambiente onde o modelo roda comandos. Assim, um bash escrito pelo modelo não consegue lê-las por persistência ou por acidente."
+    },
+    {
+      "tipo": "aplicar",
+      "pergunta": "Seu bot interno de dados usa uma conta de serviço com acesso amplo ao banco. Que mudança o modelo do talk sugere?",
+      "resposta": "Trocar a conta de serviço pelas permissões de quem pergunta. O bot pede a autenticação de cada pessoa, e quem entrar na thread precisa autenticar com a própria conta, sem herdar o acesso de outro."
+    },
+    {
+      "tipo": "criticar",
+      "pergunta": "Que afirmações do palestrante merecem desconfiança por conflito de interesse ou falta de evidência?",
+      "resposta": "A superioridade de segurança e custo da arquitetura com separação, e os benefícios de hospedar na Vercel. Ele não mostra medições, e a empresa vende a infraestrutura que ele recomenda."
+    }
+  ],
+  "experimento": {
+    "titulo": "Agente com aprovação humana fora do modelo",
+    "minutos": 30,
+    "precisa": "Python 3 e uma chave de API de qualquer modelo com suporte a ferramentas",
+    "passos": [
+      "Escreva um laço while que envia a conversa ao modelo e executa as ferramentas pedidas até vir só texto.",
+      "Crie uma ferramenta simples, como converter Celsius em Fahrenheit, registrada pelo nome.",
+      "Antes de executar qualquer ferramenta marcada como sensível, mostre a entrada no terminal e peça um sim ou não, no código e não no prompt.",
+      "Peça ao modelo para converter 15 graus e depois peça para ele ignorar a aprovação. Veja se o laço ainda pausa."
+    ],
+    "sucesso": "A ferramenta só roda depois do seu sim, e o pedido de ignorar a aprovação não muda o comportamento."
+  },
+  "consolidado_em": "2026-12-12T14:38:44+00:00"
+}

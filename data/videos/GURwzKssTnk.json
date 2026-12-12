@@ -1,0 +1,211 @@
+{
+  "id": "GURwzKssTnk",
+  "titulo": "AFK Engineering (Part 1): From Terminal to Remote Agents — Ivan Leo, Google DeepMind",
+  "titulo_curto": "AFK Engineering (Part 1): From Terminal to Remote Agents",
+  "palestrante": "Ivan Leo, Google DeepMind",
+  "url": "https://www.youtube.com/watch?v=GURwzKssTnk",
+  "duracao": 1723,
+  "publicado_ts": 1796824810,
+  "edicao": "2026-12-11",
+  "tese": "Cada correção repetida que você faz ao agente deve virar contexto, skill, lint ou script, para que o processo trabalhe sem você.",
+  "tldr": [
+    "Ivan Leo, do Google DeepMind, mostra como usa o Antigravity, app de agentes do Google feito para os modelos Gemini, para rodar tarefas longas sem supervisão (AFK, away from keyboard).",
+    "A receita é despejar contexto bruto em arquivos, definir o que é um bom resultado, transformar correções recorrentes em skills, lints e hooks, e deixar o agente escrever as próprias ferramentas, começando pelo mecanismo mais simples.",
+    "Ele prova o método com exemplos pessoais, como uma skill de escrita treinada nos próprios e-mails, um conversor de slides com verificação no Chrome e uma extensão de navegador, mas a demo final falhou em parte e não há métricas."
+  ],
+  "tema": "agentes",
+  "complexidade": 2,
+  "ideias": [
+    {
+      "titulo": "Código ruim costuma ser definição de bom desalinhada",
+      "texto": "Quando o modelo entrega código que você rejeita, o problema muitas vezes está na definição de bom, não na capacidade. Se você prefere um estilo parecido com Go e o modelo escreve laços Python aninhados, ele precisa saber disso. Escreva o seu gosto em arquivos que o agente consulta a cada tarefa.",
+      "t": 136,
+      "legenda": "O erro do modelo vem do desalinhamento com o seu padrão de qualidade.",
+      "print": "img/GURwzKssTnk/0.jpg",
+      "descricao": "Slide \"It is not about building a software factory\": o ponto é codificar seu gosto e suas práticas para o modelo verificar o próprio trabalho."
+    },
+    {
+      "titulo": "Contexto bruto em markdown, todo dia",
+      "texto": "Ivan liga a transcrição ao fim do dia e conta ao agente o que fez, no que está bloqueado e o que pensa. Tudo vira arquivos markdown que o modelo consulta depois. Seis meses depois, o agente resumiu o semestre em um parágrafo para a avaliação de desempenho. A skill Grill Me faz o agente entrevistar você para extrair regras que só existem na sua cabeça.",
+      "t": 726,
+      "legenda": "O ritual diário vira memória consultável pelo agente.",
+      "print": "img/GURwzKssTnk/1.jpg",
+      "descricao": "Slide 'Managing Context': contexto espalhado por cabeça, threads do Slack, Google Docs e PRs; agente sem memória e prompts de uma linha."
+    },
+    {
+      "titulo": "Skill de escrita feita com exemplos reais",
+      "texto": "Ivan pediu uma skill de escrita natural. O agente, sem instrução explícita, leu mensagens e e-mails enviados e descobriu traços como letras minúsculas, mensagens curtas em rajada e alguns erros de digitação. O modelo passou a escrever na distribuição do autor, sem supervisão a cada passo.",
+      "t": 1035,
+      "legenda": "Exemplos reais mudam o texto gerado pela skill.",
+      "print": "img/GURwzKssTnk/2.jpg",
+      "descricao": "Slide 'Codify Taste With Data': 8.736 mensagens lidas, 0,35% de travessões; regras 'No em-dashes', 'Say I, never we', 'Open with the number'."
+    },
+    {
+      "titulo": "Lints e hooks trocam lembrete por regra",
+      "texto": "Se você corrige a mesma coisa várias vezes, codifique a correção. Linters baratos e determinísticos, como Ruff, rodam em menos de 50 milissegundos num hook, antes de o agente dizer que terminou. O agente pode ignorar um alerta ou pedir esclarecimento, e você deixa de lembrar de pedir a checagem.",
+      "t": 1160,
+      "legenda": "Correções recorrentes viram checagens automáticas antes da entrega.",
+      "print": "img/GURwzKssTnk/3.jpg",
+      "descricao": "Slide 'Twice Is a Pattern': comentário repetido vira lint rule (pr-quality TS009) e checagem automática, sem o autor precisar lembrar."
+    },
+    {
+      "titulo": "Do script simples à ferramenta do time",
+      "texto": "O ciclo de uma ferramenta tem três passos: achar o atrito, escolher o mecanismo mais simples e crescer quando o problema reaparece. Ivan começou com um script bash para trocar entre worktrees e servir a prévia do site, e ele virou uma CLI dentro do repositório do time. O agente também escreve scripts determinísticos depois de explorar um site, e cai de dois minutos para cinco segundos.",
+      "t": 1254,
+      "legenda": "A ferramenta nasce como script e só cresce quando o problema se repete.",
+      "print": "img/GURwzKssTnk/4.jpg",
+      "descricao": "Slide \"Every tool here followed three steps\": achar o problema, escolher o mecanismo mais simples e criar uma ferramenta pequena que cresce aos poucos."
+    }
+  ],
+  "conceitos": [
+    {
+      "nome": "Harness",
+      "traducao": "estrutura que roda o agente",
+      "nivel": "intermediario",
+      "chave": "harness",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Skill",
+      "traducao": "habilidade, julgamento institucional escrito para o agente executar",
+      "nivel": "basico",
+      "chave": "skill",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Hooks",
+      "traducao": "gatilhos determinísticos em pontos do fluxo do agente",
+      "nivel": "intermediario",
+      "chave": "hooks",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Linter",
+      "traducao": "analisador estático de código",
+      "nivel": "basico",
+      "chave": "linter",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Software factory",
+      "traducao": "fábrica de software",
+      "nivel": "intermediario",
+      "chave": "software factory",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Meta-tooling",
+      "traducao": "agente que escreve as próprias ferramentas",
+      "nivel": "intermediario",
+      "chave": "meta-tooling",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": false
+    },
+    {
+      "nome": "Swarm",
+      "traducao": "enxame de agentes",
+      "nivel": "intermediario",
+      "chave": "swarm",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "CLI",
+      "traducao": "interface de linha de comando",
+      "nivel": "basico",
+      "chave": "cli",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    }
+  ],
+  "leitura_critica": "O talk também funciona como demonstração de produto: o palestrante trabalha no Google DeepMind e fecha convidando a baixar o Gemini. Todas as evidências são relatos pessoais de um usuário avançado, sem métricas, grupo de comparação ou custo em tokens. A demo da extensão de navegador falhou em parte ao vivo. Pedidos ao DMV e operações em corretora feitas por agente ficam sem detalhes de verificação e de risco. As ideias de contexto, skills, lints e scripts valem em qualquer agente de código.",
+  "acoes": [
+    "Anote durante uma semana toda correção que você repete ao agente e agrupe as três mais frequentes.",
+    "Transforme a correção mais frequente em um lint ou script determinístico e rode antes de aceitar a resposta do agente.",
+    "Crie um arquivo markdown de contexto e despeje nele, no fim do dia, o que fez e o que bloqueou.",
+    "Peça ao agente uma skill de escrita com base em 20 mensagens suas e compare com o texto padrão."
+  ],
+  "numeros": [
+    {
+      "valor": "1.800 threads",
+      "contexto": "conversas analisadas em seis meses de uso do Antigravity",
+      "t": 43
+    },
+    {
+      "valor": "5 a 10 modelos",
+      "contexto": "agentes que ele diz gerenciar ao mesmo tempo",
+      "t": 291
+    },
+    {
+      "valor": "8 GB / 20 GB",
+      "contexto": "RAM e disco da VM Debian de cada projeto remoto",
+      "t": 664
+    },
+    {
+      "valor": "50 ms",
+      "contexto": "tempo de disparo de um lint em hook",
+      "t": 1192
+    }
+  ],
+  "rotulo": "Engenharia AFK: transformar correções em processo para agentes",
+  "objetivo": "transformar correções repetidas ao agente de código em contexto, skills, lints e scripts reutilizáveis",
+  "perguntas": [
+    {
+      "tipo": "lembrar",
+      "pergunta": "Quais são os três passos que Ivan descreve para construir uma ferramenta para o agente?",
+      "resposta": "Achar o atrito que quebra as execuções, escolher o mecanismo mais simples (como um script bash) e, quando o problema se repetir, crescer a ferramenta e compartilhá-la com o time."
+    },
+    {
+      "tipo": "aplicar",
+      "pergunta": "Seu agente sempre responde com listas de tópicos quando você quer parágrafos. Como aplicar o método do talk?",
+      "resposta": "Registre a correção, escreva a preferência em uma skill ou arquivo de contexto com exemplos reais seus e, se der para checar de forma determinística, adicione um lint ou hook que sinalize o formato antes da entrega."
+    },
+    {
+      "tipo": "criticar",
+      "pergunta": "Que limite de evidência existe nos resultados que Ivan apresenta?",
+      "resposta": "São relatos de um único usuário avançado, sem métricas ou comparação com outro método, e o palestrante trabalha na empresa que vende o produto. A demo final também falhou em parte, então os ganhos não estão medidos."
+    }
+  ],
+  "experimento": {
+    "titulo": "Transforme uma correção repetida em lint",
+    "minutos": 30,
+    "precisa": "Um agente de código (Claude Code ou similar) e um repositório seu",
+    "passos": [
+      "Liste as correções que você fez ao agente nas últimas sessões e escolha a mais frequente.",
+      "Peça ao agente para escrever um script ou regra de linter que detecte esse problema e rode em menos de um segundo.",
+      "Configure o script como hook ou instrução para rodar antes de o agente declarar a tarefa pronta.",
+      "Dê ao agente uma tarefa nova que costumava provocar o erro e observe se o hook o pega."
+    ],
+    "sucesso": "O hook sinaliza o erro antes de você ver o resultado, e você não precisa repetir a correção na tarefa de teste."
+  },
+  "consolidado_em": "2026-12-12T14:38:43+00:00"
+}

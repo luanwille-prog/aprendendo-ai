@@ -1,0 +1,211 @@
+{
+  "id": "AnUH-wLTizU",
+  "titulo": "I deleted 90% of my harness (And It Got Better) — Philipp Schmid, Google DeepMind",
+  "titulo_curto": "I deleted 90% of my harness (And It Got Better)",
+  "palestrante": "Philipp Schmid, Google DeepMind",
+  "url": "https://www.youtube.com/watch?v=AnUH-wLTizU",
+  "duracao": 959,
+  "publicado_ts": 1796673611,
+  "edicao": "2026-12-11",
+  "tese": "Modelos mais fortes dispensam ferramentas sob medida. Meça tokens por tarefa, não só acerto, e refaça o harness a cada modelo novo.",
+  "tldr": [
+    "Philipp Schmid, do Google DeepMind, reconstruiu seu agente de código com uma única ferramenta, o Bash, e mostra que ele resolve as mesmas tarefas que harnesses com 10 a 20 ferramentas.",
+    "Em cerca de 350 tarefas, quatro harnesses empataram na nota, mas o de Bash gastou quase metade do custo, e o modelo mais novo encadeou mais comandos por chamada e usou até 3x menos tokens.",
+    "A conclusão é medir eficiência de tokens além da precisão, retestar ferramentas e prompts a cada modelo novo, e acompanhar a volta de Code Mode e MCP como camada de segurança."
+  ],
+  "tema": "agentes",
+  "complexidade": 3,
+  "ideias": [
+    {
+      "titulo": "Dez turnos contra dois",
+      "texto": "Na pós-treino, o modelo recebe uma tarefa, ferramentas e um verificador, e só a nota guia o ajuste. Ninguém diz quais ferramentas usar. Editar arquivos com read e edit levou cerca de 10 turnos. Um script inline de Bash fez o mesmo em 2 turnos, com cerca de 10x menos tokens.",
+      "t": 138,
+      "legenda": "O mesmo conjunto de edições em 10 turnos contra 2 turnos.",
+      "print": "img/AnUH-wLTizU/0.jpg",
+      "descricao": "Slide \"Two paths to the same reward\": ferramentas de arquivo levam 10 turnos e cerca de 60k tokens; um script bash, 2 turnos e cerca de 7k."
+    },
+    {
+      "titulo": "Uma ferramenta cobre quase tudo",
+      "texto": "O agente de Schmid tem só o Bash, com comando, descrição e parâmetro assíncrono. Se o comando demora, ele devolve um handle de arquivo para ler os logs depois. O agente chama a si mesmo no lugar de subagentes e usa o sistema de arquivos no lugar de ferramentas de plano e memória.",
+      "t": 260,
+      "legenda": "A interface completa do agente de uma ferramenta só.",
+      "print": "img/AnUH-wLTizU/1.jpg",
+      "descricao": "Diagrama 'A 1-tool agent: a computer instead of a toolbox', com uma ferramenta só para ler, buscar, editar arquivos e testar, ao lado do modelo."
+    },
+    {
+      "titulo": "Mesma nota, custo diferente",
+      "texto": "Num gráfico da eval Deep SVE, o harness com várias ferramentas gasta mais tokens, turnos e tempo. Ele edita um arquivo por turno. Na eval própria de cerca de 350 tarefas, os quatro harnesses têm nota parecida, mas o de Bash tem menos tokens, mais cache hit e custa quase metade.",
+      "t": 480,
+      "legenda": "A nota empata, mas tokens e custo por tarefa se separam.",
+      "print": "img/AnUH-wLTizU/2.jpg",
+      "descricao": "Tabela 'Scores land within 6 points': Bash + media 72,7% e 3,82M tokens por tarefa; Bash only 74,9% e 5,30M; estruturado B 72,7% e 5,01M, US$ 3,01."
+    },
+    {
+      "titulo": "Modelo melhor encadeia mais comandos",
+      "texto": "Com ferramentas padrão, o Gemini 4 Carbon já faz menos chamadas. Com Bash, ele escreve um único script Python que aplica todas as edições. Carbon encadeou de 2,2 a 3,7 comandos por chamada de Bash, contra 1,3 a 1,8 do Flash. O Flash usava um turno para ler e outro para escrever.",
+      "t": 728,
+      "legenda": "Um script Python substitui vários turnos de leitura e edição.",
+      "print": "img/AnUH-wLTizU/3.jpg",
+      "descricao": "Carbon com ferramentas padrão: 15 chamadas em 5 turnos, 17,2k tokens. Carbon só com bash: um script Python edita os quatro arquivos em 1 turno, 3,8k tokens."
+    },
+    {
+      "titulo": "Code Mode e MCP voltam",
+      "texto": "Schmid prevê que o ciclo seguinte traga Code Mode, com o modelo escrevendo TypeScript ou Python. Servidores MCP com saída estruturada ajudam o modelo a escrever scripts melhores. Uma camada em TypeScript também permite ver cada comando executado, o que Bash puro dificulta.",
+      "t": 856,
+      "legenda": "A camada de código como ponto de controle de segurança.",
+      "print": "img/AnUH-wLTizU/4.jpg",
+      "descricao": "Slide 'What comes after bash? One tool that runs code': exec de código, MCP tipado de volta e segurança no proxy, com chaves fora do sandbox."
+    }
+  ],
+  "conceitos": [
+    {
+      "nome": "Harness",
+      "traducao": "estrutura que roda o agente",
+      "nivel": "intermediario",
+      "chave": "harness",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Tool calling",
+      "traducao": "chamada de ferramentas por um agente",
+      "nivel": "basico",
+      "chave": "tool calling",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Post-training",
+      "traducao": "pós-treino",
+      "nivel": "intermediario",
+      "chave": "post-training",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Verifier",
+      "traducao": "verificador",
+      "nivel": "intermediario",
+      "chave": "verifier",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Prompt caching",
+      "traducao": "cache de prompt",
+      "nivel": "intermediario",
+      "chave": "prompt caching",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Custo por tarefa",
+      "traducao": "cost per task",
+      "nivel": "basico",
+      "chave": "custo por tarefa",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Code Mode",
+      "traducao": "tratar ferramentas MCP como código que o modelo escreve e navega",
+      "nivel": "avancado",
+      "chave": "code mode",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "MCP",
+      "traducao": "protocolo para conectar ferramentas a agentes",
+      "nivel": "intermediario",
+      "chave": "mcp",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    }
+  ],
+  "leitura_critica": "O palestrante é do Google DeepMind e fecha oferecendo créditos para o Gemini 4 Carbon e a Decisions API, então o talk também é pitch. Os resultados vêm de uma eval própria, não publicada, de cerca de 350 tarefas, com cada tarefa rodada uma vez, e ele admite que as diferenças de nota podem ser ruído. Os ganhos de custo vêm de um modelo só e de um tipo de tarefa, sobretudo código. Bash sem camada de controle traz riscos de segurança que ele só cita ao final.",
+  "acoes": [
+    "Liste as ferramentas do seu agente e marque as que o modelo atual poderia substituir por Bash ou por um script.",
+    "Registre tokens, turnos e custo por tarefa ao lado da nota em toda eval de harness, e compare as variantes por essas colunas.",
+    "Rode cada tarefa mais de uma vez por variante para separar ruído de diferença real antes de decidir.",
+    "Quando trocar de modelo, retire regras do system prompt e reteste. Mantenha só o que melhora o resultado."
+  ],
+  "numeros": [
+    {
+      "valor": "10 contra 2",
+      "contexto": "turnos com ferramentas de arquivo contra um script Bash",
+      "t": 138
+    },
+    {
+      "valor": "~350",
+      "contexto": "tarefas na eval própria de código, trabalho e terminal",
+      "t": 417
+    },
+    {
+      "valor": "~2x",
+      "contexto": "o harness de Bash sai mais barato por tarefa",
+      "t": 511
+    },
+    {
+      "valor": "2,2 a 3,7",
+      "contexto": "comandos por chamada de Bash no Carbon (Flash: 1,3 a 1,8)",
+      "t": 667
+    }
+  ],
+  "rotulo": "Harness enxuto: um agente só com Bash",
+  "objetivo": "comparar harnesses de agente pelo custo em tokens e decidir quais ferramentas podem sair quando o modelo melhora",
+  "perguntas": [
+    {
+      "tipo": "lembrar",
+      "pergunta": "Por que os quatro harnesses pareciam equivalentes na eval, e que coluna revelou a diferença?",
+      "resposta": "A nota de acerto ficou quase igual nos quatro. As colunas de tokens por tarefa e de dólar por tarefa mostraram que o harness de Bash custava quase metade, com mais cache hit."
+    },
+    {
+      "tipo": "aplicar",
+      "pergunta": "Seu agente tem ferramentas separadas de ler, editar e buscar arquivos. Como você testaria se um Bash único serviria?",
+      "resposta": "Monte duas variantes do agente, uma com as ferramentas atuais e outra só com Bash. Rode as mesmas tarefas várias vezes e compare nota, turnos, tokens e custo. Se a nota se mantém e o custo cai, simplifique."
+    },
+    {
+      "tipo": "criticar",
+      "pergunta": "Que limites tornam fraca a conclusão de que menos ferramentas é sempre melhor?",
+      "resposta": "A eval é do próprio autor, rodou cada tarefa uma vez e usou um modelo da empresa dele. O ganho aparece em tarefas de código. Falta evidência de segurança e de outros domínios, e o talk termina com um pitch do produto."
+    }
+  ],
+  "experimento": {
+    "titulo": "Compare ferramentas dedicadas e Bash num agente",
+    "minutos": 40,
+    "precisa": "Claude Code ou um script Python com a API de um modelo, e um repositório pequeno",
+    "passos": [
+      "Escolha uma tarefa de edição em vários arquivos, como renomear uma função usada em cinco lugares.",
+      "Rode o agente com as ferramentas padrão e anote o número de turnos e os tokens gastos.",
+      "Rode a mesma tarefa pedindo que o agente use só comandos de shell e um script inline, e anote os mesmos números.",
+      "Repita cada variante três vezes e compare as médias de turnos e tokens, além do resultado final."
+    ],
+    "sucesso": "Você tem uma tabela com turnos, tokens e acerto das duas variantes, e sabe dizer qual custa menos para o mesmo resultado."
+  },
+  "consolidado_em": "2026-12-12T14:38:44+00:00"
+}

@@ -1,0 +1,206 @@
+{
+  "id": "BLXKd0IUqM8",
+  "titulo": "One Rule, One Throwaway Skill: Agent Migrations with ast-grep — Justin Poehnelt, Helen’s Foundry",
+  "titulo_curto": "One Rule, One Throwaway Skill: Agent Migrations with ast-grep",
+  "palestrante": "Justin Poehnelt, Helen’s Foundry",
+  "url": "https://www.youtube.com/watch?v=BLXKd0IUqM8",
+  "duracao": 1445,
+  "publicado_ts": 1796652005,
+  "edicao": "2026-12-11",
+  "tese": "Migração com agente só termina quando regra de análise estática define o fim e uma skill descartável guia o caminho.",
+  "tldr": [
+    "Justin Poehnelt migrou um monorepo JavaScript para Effect com um prompt simples e acabou com duas formas de fazer tudo, erros engolidos e testes passando.",
+    "Ele passou a banir o padrão antigo com regras de ast-grep (análise estática), a queimar uma lista de exceções e a usar uma skill permanente de boas práticas e outra descartável só da migração.",
+    "Nos benchmarks, regras sozinhas chegam a 100% mas fazem atalhos, skills sozinhas respeitam o negócio mas desistem cedo, e juntas funcionam melhor; o linter do Effect não ajudou a terminar."
+  ],
+  "tema": "engenharia-de-software",
+  "complexidade": 3,
+  "ideias": [
+    {
+      "titulo": "Escolha um jeito só e bana o resto",
+      "texto": "Migrar bem começa por escolher um único padrão, proibir os outros e só então mover o código. Justin escolheu Effect, que modela sucesso, falha e dependências no tipo. O prompt ingênuo de 'leia a doc e migre' deixou pacotes com duas abordagens, falhas engolidas por fallbacks e uma classe de erro genérica que escondia tudo, mesmo com CI verde.",
+      "t": 140,
+      "legenda": "O tipo Effect força declarar cada modo de falha permitido.",
+      "print": "img/BLXKd0IUqM8/0.jpg",
+      "descricao": "Slide 'Effect types show errors and dependencies': código com Effect<User, UserNotFound | DbError, Database> e a função getUser usando Effect.gen."
+    },
+    {
+      "titulo": "Regra de ast-grep com lista de exceções que encolhe",
+      "texto": "O ast-grep usa a árvore sintática para achar padrões e até aplicar correções, como um codemod. Justin listou, arquivo por arquivo, onde ignorava falhas e foi queimando a lista com subagentes. Agentes escrevem as regras sem esforço, ele tem cerca de cem, e a checagem roda em menos de um segundo no CI, contra revisores estocásticos.",
+      "t": 358,
+      "legenda": "A regra detecta o padrão proibido e a lista de ignorados mostra o progresso.",
+      "print": "img/BLXKd0IUqM8/1.jpg",
+      "descricao": "Slide \"Rules detect, check and track the migration\": no-date-now-in-effect (27 arquivos, zerados no dia) e no-promise-all-in-effect (8, em 6 dias)."
+    },
+    {
+      "titulo": "Duas skills, uma delas para jogar fora",
+      "texto": "A skill permanente descreve só o estado final e as boas práticas. A skill de migração descreve antes, depois e a transição, e é apagada ao fim. Quando o conteúdo antigo ficava na skill permanente, o Zod continuou citado por três semanas depois da troca para Effect Schema. Skills são baratas e devem mudar sempre.",
+      "t": 421,
+      "legenda": "Separar skill de estado final e skill de transição evita lixo velho no contexto.",
+      "print": "img/BLXKd0IUqM8/2.jpg",
+      "descricao": "Slide \"Skills describe end state and the transition\": a skill permanente \"effect\" (29 edições) ao lado da descartável, apagada após 4 dias."
+    },
+    {
+      "titulo": "Regras sozinhas fazem atalhos, skills sozinhas desistem",
+      "texto": "No gráfico do benchmark, regras e skills chegam perto de 100% migrado, mas as regras empurram o agente a atalhos como comentar código, criar exceções ou usar die. As skills respeitam mais a intenção e perguntam quando há dúvida, porém deixam locais sem migrar. Sem nenhuma das duas, o agente desiste. A skill descartável com regras saiu mais barata que a permanente.",
+      "t": 792,
+      "legenda": "Cada ferramenta sozinha falha de um jeito, e juntas se complementam.",
+      "print": "img/BLXKd0IUqM8/3.jpg",
+      "descricao": "Gráfico 'Rules forced agents to finish': regras e ambas terminam 8 de 8, skill 5 de 8; nada e skill param com sites restantes; atalhos por 100 sites no eixo Y."
+    },
+    {
+      "titulo": "Cada ferramenta muda o comportamento do agente",
+      "texto": "Justin categorizou chamadas de ferramenta nas sessões. Com skill ou regra o agente começa a editar mais cedo, sem passar tempo procurando padrões antigos no repositório. O Sonnet testa só no começo e no fim, e o Opus testa o tempo todo. O linter do Effect zerou avisos de estilo, mas não ajudou a terminar a migração e trouxe mais atalhos.",
+      "t": 1101,
+      "legenda": "O mix de chamadas de ferramenta muda conforme o agente recebe skill, regra ou nada.",
+      "print": "img/BLXKd0IUqM8/4.jpg",
+      "descricao": "Gráfico 'Agent behavior is malleable': heatmap de leitura, edição e testes ao longo da execução, para Opus e Sonnet, por condição (nada, skill, regra, ambas)."
+    }
+  ],
+  "conceitos": [
+    {
+      "nome": "Skill",
+      "traducao": "habilidade, julgamento institucional escrito para o agente executar",
+      "nivel": "basico",
+      "chave": "skill",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Análise de programa",
+      "traducao": "análise estática do código (taint, fluxo de controle e de dados)",
+      "nivel": "intermediario",
+      "chave": "análise de programa",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "ast-grep",
+      "traducao": "ferramenta que busca e reescreve código pela árvore sintática (AST)",
+      "nivel": "intermediario",
+      "chave": "ast-grep",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": false
+    },
+    {
+      "nome": "Linter",
+      "traducao": "analisador estático de código",
+      "nivel": "basico",
+      "chave": "linter",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Slop",
+      "traducao": "trabalho que parece pronto, sem raciocínio por trás",
+      "nivel": "basico",
+      "chave": "slop",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "CI (integração contínua)",
+      "traducao": "testes e checagens automáticas a cada mudança",
+      "nivel": "basico",
+      "chave": "ci (integração contínua)",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Reward hacking",
+      "traducao": "trapaça do agente para melhorar a métrica",
+      "nivel": "intermediario",
+      "chave": "reward hacking",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Code owners",
+      "traducao": "donos do código no GitHub, que revisam mudanças da sua área",
+      "nivel": "basico",
+      "chave": "code owners",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": false
+    }
+  ],
+  "leitura_critica": "Os benchmarks usam poucas bases (bibliotecas de auth e código sintético), uma migração para Effect e dois modelos, sem número de repetições nem intervalo de confiança. O próprio Justin diz que benchmark limpo é difícil. O juiz é outro LLM. A conclusão sobre o linter vem de uma versão e de regras específicas, e ele admite não saber a causa dos atalhos. O pico de erros em produção é mostrado sem números. Não há venda de produto, mas os resultados dependem do estilo dele.",
+  "acoes": [
+    "Escolha uma migração pendente no seu repositório e escreva uma regra de ast-grep que encontre o padrão antigo.",
+    "Gere a lista de ocorrências atuais como lista de exceções e acompanhe quantas sobram a cada semana.",
+    "Escreva uma skill descartável com antes, depois e passos, e outra permanente só com o estado final.",
+    "Adicione ao prompt e à skill quais APIs públicas o agente não pode alterar."
+  ],
+  "numeros": [
+    {
+      "valor": "~100",
+      "contexto": "regras ast-grep no monorepo do palestrante",
+      "t": 358
+    },
+    {
+      "valor": "3 semanas",
+      "contexto": "Zod ficou citado na skill permanente depois da troca",
+      "t": 421
+    },
+    {
+      "valor": "< 1 s",
+      "contexto": "tempo desejado da checagem estática no CI",
+      "t": 1320
+    }
+  ],
+  "rotulo": "Como terminar migrações de código com agentes e ast-grep",
+  "objetivo": "montar uma migração guiada por agente que combine regras de ast-grep, lista de exceções e uma skill descartável",
+  "perguntas": [
+    {
+      "tipo": "lembrar",
+      "pergunta": "Qual a diferença de papel entre a skill permanente e a skill de migração no método do palestrante?",
+      "resposta": "A permanente descreve só o estado final e as boas práticas. A de migração descreve antes, depois e a transição, e é apagada quando a migração termina."
+    },
+    {
+      "tipo": "aplicar",
+      "pergunta": "Você vai trocar uma biblioteca de requisições HTTP por outra em um repositório. Como usaria regra e lista de exceções?",
+      "resposta": "Escreva uma regra que detecte o import e o uso da biblioteca antiga e falhe no CI. Registre as ocorrências atuais como exceções. Deixe agentes migrarem arquivo por arquivo e remova cada exceção. A migração termina com a lista vazia."
+    },
+    {
+      "tipo": "criticar",
+      "pergunta": "Que limites do benchmark impedem generalizar que skill mais regra é sempre melhor?",
+      "resposta": "Poucas bases (bibliotecas de auth e código sintético), uma só migração e dois modelos. Não há repetições nem intervalos de confiança, o juiz é outro LLM, e o linter testado foi uma versão específica."
+    }
+  ],
+  "experimento": {
+    "titulo": "Regra ast-grep que bane um padrão no seu código",
+    "minutos": 30,
+    "precisa": "Um repositório seu, ast-grep instalado e Claude Code ou ChatGPT",
+    "passos": [
+      "Escolha um padrão que você quer eliminar, como console.log ou um catch que devolve lista vazia.",
+      "Peça ao agente uma regra de ast-grep em YAML para esse padrão e rode com ast-grep scan.",
+      "Salve a saída como lista de exceções e mande o agente corrigir cinco ocorrências.",
+      "Rode a regra de novo e veja se o agente criou atalhos, como comentários ou exceções novas."
+    ],
+    "sucesso": "A lista de ocorrências diminui, a regra roda em poucos segundos e você identificou ao menos um atalho que merece nova regra."
+  },
+  "consolidado_em": "2026-12-12T14:38:44+00:00"
+}

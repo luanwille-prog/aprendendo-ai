@@ -1,0 +1,241 @@
+{
+  "id": "8y9S9nh60zQ",
+  "titulo": "AFK Engineering (Part 2): Gemini Managed Agents — Philipp Schmid, Google DeepMind",
+  "titulo_curto": "AFK Engineering (Part 2): Gemini Managed Agents",
+  "palestrante": "Philipp Schmid, Google DeepMind",
+  "url": "https://www.youtube.com/watch?v=8y9S9nh60zQ",
+  "duracao": 2401,
+  "publicado_ts": 1796835605,
+  "edicao": "2026-12-11",
+  "tese": "O agente remoto só é seguro em produção se o token nunca entrar no sandbox: um proxy de saída troca o valor falso pelo real.",
+  "tldr": [
+    "Philipp Schmid apresenta o Gemini Managed Agents, uma API que roda o agente do Antigravity em um sandbox remoto gerenciado, com skills, instruções de sistema e servidores MCP, tudo em uma chamada.",
+    "O workshop monta um revisor de pull requests do GitHub em quatro passos: chamar a API, definir o agente com skill, guardar credenciais e conectar a interface por OAuth.",
+    "A Credentials API guarda o token fora do sandbox e um proxy de saída o injeta só quando a requisição vai para um domínio permitido, o que protege contra prompt injection que tenta vazar segredos."
+  ],
+  "tema": "agentes",
+  "complexidade": 4,
+  "ideias": [
+    {
+      "titulo": "Sandbox gerenciado com dois estados",
+      "texto": "Uma chamada à Interactions API cria um sandbox Ubuntu remoto. O loop do agente roda no servidor: o modelo chama ferramentas no ambiente até terminar. O estado da conversa e o estado da máquina ficam separados. Assim vários agentes e subagentes compartilham o mesmo ambiente por um environment ID.",
+      "t": 315,
+      "legenda": "O ambiente é um recurso próprio, reutilizável entre chamadas e agentes.",
+      "print": "img/8y9S9nh60zQ/0.jpg",
+      "descricao": "Slide 'How a Managed Agent works': app chama a Gemini API, que executa no sandbox Ubuntu com 4 vCPUs e 16 GB, em ciclo de execute e results."
+    },
+    {
+      "titulo": "Agente próprio com ID, skill e AGENTS.md",
+      "texto": "Você cria um agente com ID próprio (aqui, o PR reviewer), define o agente-base, o modelo, a instrução de sistema e as ferramentas. Também monta o ambiente com um arquivo AGENTS.md e skills enviadas por upload. O nome e a descrição das skills entram na instrução de sistema, e o AGENTS.md vai em toda requisição, então convém mantê-lo curto.",
+      "t": 1279,
+      "legenda": "A definição do agente cabe em uma chamada de API.",
+      "print": "img/8y9S9nh60zQ/1.jpg",
+      "descricao": "Código await ai.agents.create com id pr-reviewer, base_agent antigravity-preview-09-2026, modelo gemini-4-carbon e AGENTS.md montado em /.agents/."
+    },
+    {
+      "titulo": "Proxy de saída troca o token falso pelo real",
+      "texto": "O agente recebe uma variável de ambiente com valor falso. Cada credencial tem uma lista de domínios permitidos. Quando a requisição vai para o GitHub, o proxy troca o valor falso pelo real. Se um prompt malicioso mandar o agente postar a credencial em outro site, o proxy não troca nada.",
+      "t": 1784,
+      "legenda": "A troca só acontece para domínios da lista de permissões da credencial.",
+      "print": "img/8y9S9nh60zQ/2.jpg",
+      "descricao": "Slide 'Why tokens never belong in the sandbox': .env legível via os.environ à esquerda; Credentials API write-only com proxy injetando Bearer à direita."
+    },
+    {
+      "titulo": "Rotação e imutabilidade das credenciais",
+      "texto": "Como o agente só vê uma referência, você roda a rotação do token sem mexer no ambiente do agente. Uma credencial criada nunca pode ter o valor lido nem ser atualizada. Para trocar, você cria outra e apaga a antiga.",
+      "t": 1877,
+      "legenda": "O valor do segredo é write-only: ninguém lê de volta, nem o dono.",
+      "print": null,
+      "descricao": null
+    },
+    {
+      "titulo": "Fluxo OAuth do botão Sign in with GitHub",
+      "texto": "O app troca o código do OAuth por um token no GitHub, grava o token na Credentials API e referencia essa credencial no servidor MCP remoto do GitHub. O modelo faz a chamada de ferramenta sem nunca ver o token. A troca entre vários provedores continua por conta de quem constrói o app.",
+      "t": 2068,
+      "legenda": "O fluxo de login vira credencial gerenciada em poucas chamadas.",
+      "print": "img/8y9S9nh60zQ/4.jpg",
+      "descricao": "Tela 'Review GitHub PRs in a sandbox' com botão 'Sign in with GitHub', selo 'GitHub OAuth ready' e cofre write-only da Credentials API."
+    }
+  ],
+  "conceitos": [
+    {
+      "nome": "Sandbox",
+      "traducao": "ambiente isolado para rodar o código",
+      "nivel": "basico",
+      "chave": "sandbox",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Interactions API",
+      "traducao": "API do Gemini pensada para agentes com vários passos",
+      "nivel": "intermediario",
+      "chave": "interactions api",
+      "analogia": "A Interactions API é como um balcão de encomendas: você entrega o pedido uma vez e a cozinha faz todas as etapas até devolver o prato pronto.",
+      "explicacao": [
+        "Uma API comum recebe uma pergunta e devolve uma resposta. A Interactions API do Gemini recebe uma tarefa e deixa o agente trabalhar em vários passos até terminar.",
+        "Em uma chamada, você informa o agente (no talk, o preview do Antigravity), o modelo na configuração, o ambiente remoto, se quer streaming (respostas em fluxo) e o input com a tarefa.",
+        "O loop do agente roda no servidor. Se o modelo decide usar uma ferramenta, a chamada vai e volta entre modelo e ambiente até o trabalho acabar. Só então o resultado volta para você.",
+        "A API separa dois estados. O estado da conversa vale por interação. O estado da máquina fica no ambiente, que tem um environment ID e pode ser reaproveitado em chamadas e agentes diferentes.",
+        "O agente já traz busca no Google, execução de código e ferramentas de arquivo. Quando o contexto estoura, ele compacta o histórico sozinho e segue trabalhando."
+      ],
+      "pre_requisitos": [
+        "API",
+        "Agente de IA",
+        "LLM",
+        "Sandbox"
+      ],
+      "desenho": {
+        "nos": [
+          {
+            "rotulo": "SUA CHAMADA",
+            "nota": "agente, modelo, ambiente e input"
+          },
+          {
+            "rotulo": "LOOP NO SERVIDOR",
+            "nota": "modelo e ferramentas se alternam"
+          },
+          {
+            "rotulo": "SANDBOX REMOTO",
+            "nota": "arquivos e código do agente"
+          },
+          {
+            "rotulo": "RESULTADO",
+            "nota": "resposta e environment ID"
+          }
+        ]
+      },
+      "no_glossario": false
+    },
+    {
+      "nome": "Skill",
+      "traducao": "habilidade, julgamento institucional escrito para o agente executar",
+      "nivel": "basico",
+      "chave": "skill",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "MCP",
+      "traducao": "protocolo para conectar ferramentas a agentes",
+      "nivel": "basico",
+      "chave": "mcp",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "OAuth",
+      "traducao": "login delegado, sem repassar senha ao app",
+      "nivel": "intermediario",
+      "chave": "oauth",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Egress proxy",
+      "traducao": "proxy de saída de rede",
+      "nivel": "avancado",
+      "chave": "egress proxy",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Segredo por placeholder",
+      "traducao": "credencial trocada só no envio da requisição",
+      "nivel": "avancado",
+      "chave": "segredo por placeholder",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Prompt injection",
+      "traducao": "injeção de instruções no prompt",
+      "nivel": "intermediario",
+      "chave": "prompt injection",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    }
+  ],
+  "leitura_critica": "O talk é demonstração de produto do Google, em preview. O palestrante afirma a proteção contra prompt injection, mas não mostra um teste de ataque nem cita limites, por exemplo um domínio permitido que seja comprometido. Falta evidência de custo: o sandbox é grátis só durante o preview. A demo travou várias vezes e o modelo novo estava lento. Não há traces nativos, e a configuração do sandbox é fixa. Um agente que lê dados e chama o GitHub continua capaz de vazar conteúdo, mesmo sem ver o token.",
+  "acoes": [
+    "Liste os segredos que seu agente atual recebe como variável de ambiente e marque quais poderiam virar placeholder trocado por proxy.",
+    "Para cada credencial do agente, escreva a lista de domínios que ela pode alcançar e remova o que não for necessário.",
+    "Escreva um AGENTS.md curto para um revisor de PR e confira que ele cabe em poucas linhas, já que vai em toda requisição.",
+    "Clone o repositório do workshop e rode a primeira chamada à Interactions API para ver os passos do agente em streaming."
+  ],
+  "numeros": [
+    {
+      "valor": "4 vCPUs",
+      "contexto": "sandbox Ubuntu padrão do Managed Agents",
+      "t": 315
+    },
+    {
+      "valor": "16 GB",
+      "contexto": "memória do sandbox padrão",
+      "t": 315
+    },
+    {
+      "valor": "6 a 12 meses",
+      "contexto": "período em que, segundo ele, mudou o jeito de programar",
+      "t": 1122
+    },
+    {
+      "valor": "7 dias",
+      "contexto": "exemplo de prazo de rotação do token do GitHub",
+      "t": 1877
+    }
+  ],
+  "rotulo": "Agentes remotos com credenciais fora do sandbox",
+  "objetivo": "desenhar um agente remoto que chama o GitHub via MCP sem expor o token ao modelo",
+  "perguntas": [
+    {
+      "tipo": "lembrar",
+      "pergunta": "Como o egress proxy evita que o agente conheça o token do GitHub e que um prompt malicioso o vaze?",
+      "resposta": "O agente recebe só um valor falso. O proxy, que controla o tráfego de saída, troca o valor pelo token real quando a requisição vai a um domínio da lista permitida da credencial. Para outros domínios, ele não troca."
+    },
+    {
+      "tipo": "aplicar",
+      "pergunta": "Você tem um agente que chama a API de pagamentos da sua empresa com uma chave no .env do sandbox. O que muda se você adotar esse modelo de credenciais?",
+      "resposta": "A chave sai do sandbox e vira uma credencial gerenciada, ligada só ao domínio da API de pagamentos. O agente guarda um placeholder, o proxy injeta a chave real, e você rotaciona a chave trocando a credencial sem editar o agente."
+    },
+    {
+      "tipo": "criticar",
+      "pergunta": "Que riscos continuam abertos mesmo com o token fora do sandbox?",
+      "resposta": "O agente ainda usa o token indiretamente. Uma instrução maliciosa pode mandar ler dados privados do GitHub e enviá-los ao domínio permitido ou a outro canal. O talk também não mostra um teste de ataque, e o produto está em preview."
+    }
+  ],
+  "experimento": {
+    "titulo": "Simular a troca de token por proxy em Python",
+    "minutos": 30,
+    "precisa": "Python 3 e um editor de texto, sem chaves reais",
+    "passos": [
+      "Crie um dicionário com uma credencial: id, valor real inventado e a lista de domínios permitidos (por exemplo api.github.com).",
+      "Escreva a função enviar(agente_headers, url) que lê o domínio da URL e troca o placeholder pelo valor real só se o domínio estiver na lista.",
+      "Chame a função com api.github.com e imprima o header final. Chame de novo com um domínio fora da lista e imprima o resultado.",
+      "Simule um prompt malicioso que pede a variável de ambiente do agente e confira que ele só enxerga o placeholder."
+    ],
+    "sucesso": "O header leva o valor real apenas para o domínio permitido, e o agente simulado só conhece o placeholder em todos os casos."
+  },
+  "consolidado_em": "2026-12-12T14:38:43+00:00"
+}

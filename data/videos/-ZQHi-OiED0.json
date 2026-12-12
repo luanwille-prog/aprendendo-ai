@@ -1,0 +1,236 @@
+{
+  "id": "-ZQHi-OiED0",
+  "titulo": "Forget AGI. You're Surrounded by Low-Hanging Fruit — Lucas Meijer",
+  "titulo_curto": "Forget AGI. You're Surrounded by Low-Hanging Fruit",
+  "palestrante": "Lucas Meijer",
+  "url": "https://www.youtube.com/watch?v=-ZQHi-OiED0",
+  "duracao": 3152,
+  "publicado_ts": 1797019209,
+  "edicao": "2026-12-11",
+  "tese": "O gargalo do agente de código é a energia de quem revisa. Resolva só os problemas que você já tem e faça o agente preparar a sua avaliação.",
+  "tldr": [
+    "Lucas Meijer diz que o agente produz mais trabalho do que o operador tem energia para revisar, e que a resposta é reduzir a carga de leitura e de decisão, não montar sistemas complexos.",
+    "Ele mostra técnicas simples: um prompt fixo de limpeza ao fim de cada tarefa, estatística do diff separada entre código e teste, revisão com prova de que o problema existe, plano em forma de decisões e agente que deixa o resultado pronto para ser avaliado.",
+    "Quando o resultado sai ruim, ele conserta o sistema ao redor do agente (instruções, catálogo de design, verificação em simulador iOS) e usa uma ferramenta própria, Agents in the Cloud, para abrir trabalhos em paralelo sem perder o foco."
+  ],
+  "tema": "agentes",
+  "complexidade": 3,
+  "ideias": [
+    {
+      "titulo": "Prompt fixo de limpeza e estatística do diff",
+      "texto": "Ao fim de toda tarefa, Meijer dispara o mesmo prompt de acompanhamento: revisar o próprio trabalho, simplificar, reaproveitar código, remover código morto e achar atalhos tomados. Depois olha o diff em duas faixas, código de produção e testes. Se o tamanho foge da intuição, ele chega mais perto e lê.",
+      "t": 107,
+      "legenda": "O mesmo prompt de limpeza roda depois de cada implementação.",
+      "print": null,
+      "descricao": null
+    },
+    {
+      "titulo": "Revisão com contexto limpo e prova de que o problema existe",
+      "texto": "Para evitar achados fictícios, ele revisa com um agente novo, sem a trajetória da implementação. Cada achado precisa vir com prova de que um usuário real chega lá, como um teste de integração ou um script de Playwright. Isso corta correções para casos de borda inventados, mas gasta tempo e tokens. O próprio palestrante diz que ainda não achou um fluxo de revisão que o satisfaça.",
+      "t": 385,
+      "legenda": "Todo achado de revisão vem com um teste ou script que o reproduz.",
+      "print": "img/-ZQHi-OiED0/1.jpg",
+      "descricao": "Slide com três tópicos: 'Adversarial?', 'Use an empty context' e 'Require proof a user can hit it'."
+    },
+    {
+      "titulo": "LPlan: decisões primeiro, detalhes sob demanda",
+      "texto": "Em vez de perguntas com quatro respostas, a skill LPlan lista decisões já recomendadas, das maiores para as menores, com justificativa e alternativas escondidas em blocos recolhíveis. O usuário responde com um código curto como 3B: aceita 1 e 2, rejeita 3 em favor da alternativa B e o agente assume que 4 a 6 não foram lidos.",
+      "t": 758,
+      "legenda": "Plano em forma de decisões numeradas, respondido com um código como 3B.",
+      "print": "img/-ZQHi-OiED0/2.jpg",
+      "descricao": "Agents in the Cloud com a tabela de respostas do LPlan: 'accept', '3b' (aceita 1 e 2, rejeita 3, assume que 4 a 6 não foram lidos) e 'implement'."
+    },
+    {
+      "titulo": "O agente prepara o ambiente para você avaliar",
+      "texto": "O prompt manda o agente pensar na forma mais cômoda de o humano conferir. Resultado: o navegador abre já na lição certa do projeto, e o terminal sobe o app e navega até a tela de configurações usando teclas enviadas pelo tmux. O operador só olha e decide.",
+      "t": 1103,
+      "legenda": "O agente deixa o app no estado exato que precisa ser avaliado.",
+      "print": "img/-ZQHi-OiED0/3.jpg",
+      "descricao": "Terminal com o app pi aberto e a lista de configurações (Auto-compact, Auto-resize images, Show hardware cursor) ao lado do workspace de settings."
+    },
+    {
+      "titulo": "Simulador de iOS remoto para o agente se verificar",
+      "texto": "Os agentes de Meijer rodam em Linux, que não testa iOS. Ele liga todos por SSH a um Mac Mini que roda o simulador e transmite a imagem para o navegador. Com isso o agente testa o teclado virtual, que antes empurrava os botões para o lugar errado, e o problema deixou de se repetir.",
+      "t": 1638,
+      "legenda": "Simulador de iPhone em um Mac Mini remoto, acessível pelo agente.",
+      "print": null,
+      "descricao": null
+    }
+  ],
+  "conceitos": [
+    {
+      "nome": "Coding agent",
+      "traducao": "agente de código",
+      "nivel": "basico",
+      "chave": "coding agent",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Adversarial review",
+      "traducao": "revisão adversarial por outro modelo",
+      "nivel": "intermediario",
+      "chave": "adversarial review",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Skill",
+      "traducao": "habilidade, julgamento institucional escrito para o agente executar",
+      "nivel": "intermediario",
+      "chave": "skill",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "CLAUDE.md / AGENTS.md",
+      "traducao": "arquivo de instruções carregado no contexto do agente",
+      "nivel": "basico",
+      "chave": "claude.md / agents.md",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Design system",
+      "traducao": "biblioteca de componentes reutilizáveis que padroniza a interface",
+      "nivel": "intermediario",
+      "chave": "design system",
+      "analogia": "Um design system é como uma caixa de peças de Lego padronizadas, em que toda construção usa os mesmos blocos e por isso todas combinam entre si.",
+      "explicacao": [
+        "Todo app tem botões, janelas de aviso, controles deslizantes e outros elementos de tela. Sem regra, cada um sai com um jeito próprio.",
+        "Design system (sistema de design) é um conjunto único desses elementos, já prontos, com tamanho, espaçamento, dica de texto e animação definidos uma vez.",
+        "Quem monta uma tela só pega peças desse conjunto. Assim a interface fica igual em todo lugar e já nasce adaptada para celular e computador.",
+        "No talk, os agentes de código criavam elementos diferentes a cada tarefa: um com tooltip (dica ao passar o mouse), outro sem, com padding (margem interna) variando. Meijer montou um catálogo de design e obrigou o agente a usar só o que estava nele.",
+        "A regra restringe a liberdade do agente de propósito. O erro some na origem, e o humano deixa de corrigir o mesmo detalhe visual a cada revisão."
+      ],
+      "pre_requisitos": [
+        "Agente de IA",
+        "Prompt"
+      ],
+      "desenho": {
+        "nos": [
+          {
+            "rotulo": "CATÁLOGO",
+            "nota": "botões, pop-ups e sliders padronizados"
+          },
+          {
+            "rotulo": "AGENTE MONTA A TELA",
+            "nota": "só pode usar peças do catálogo"
+          },
+          {
+            "rotulo": "INTERFACE CONSISTENTE",
+            "nota": "igual no celular e no desktop"
+          }
+        ]
+      },
+      "no_glossario": false
+    },
+    {
+      "nome": "Runtime verification",
+      "traducao": "verificação em tempo de execução: o agente roda o app e o inspeciona",
+      "nivel": "intermediario",
+      "chave": "runtime verification",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": false
+    },
+    {
+      "nome": "Cloud agent",
+      "traducao": "agente na nuvem, que roda em ambiente remoto e dispara sozinho",
+      "nivel": "intermediario",
+      "chave": "cloud agent",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "tmux",
+      "traducao": "multiplexador de terminal",
+      "nivel": "intermediario",
+      "chave": "tmux",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": false
+    }
+  ],
+  "leitura_critica": "Tudo vem da experiência de uma pessoa trabalhando quase sozinha, com push direto na main. Não há medição de tempo poupado nem comparação com um fluxo sem as técnicas, e o próprio Meijer admite que sua suspeita sobre ler ou não o plano é só uma intuição, sem eval. O talk também apresenta o Agents in the Cloud, ferramenta dele, então a parte de produto tem conflito de interesse. Times com revisão humana obrigatória ou bibliotecas públicas podem precisar de mais rigor.",
+  "acoes": [
+    "Salve um prompt fixo de limpeza e dispare-o como último passo de cada tarefa com agente, por uma semana.",
+    "Passe a olhar o diff em duas faixas, código de produção e testes, e anote quando o tamanho foge da sua intuição.",
+    "Nas revisões feitas por agente, exija que cada achado venha com um teste ou script que reproduza o problema.",
+    "Quando precisar explicar a mesma coisa ao agente pela terceira vez, grave a regra em AGENTS.md ou em uma skill."
+  ],
+  "numeros": [
+    {
+      "valor": "+800",
+      "contexto": "linhas de teste aceitáveis, mas não de código de produção simples",
+      "t": 202
+    },
+    {
+      "valor": "2 a 3 vezes",
+      "contexto": "repetição que justifica criar uma skill ou regra",
+      "t": 1165
+    },
+    {
+      "valor": "1 Mac Mini",
+      "contexto": "serve o simulador de iOS a todos os agentes Linux",
+      "t": 1607
+    },
+    {
+      "valor": "111 lattes",
+      "contexto": "bug achado por agente testador: total de 388,50",
+      "t": 2708
+    }
+  ],
+  "rotulo": "Reduzir a carga de revisar o trabalho de agentes de código",
+  "objetivo": "montar um fluxo de agente de código que reduz o esforço de alinhar, revisar e integrar as mudanças",
+  "perguntas": [
+    {
+      "tipo": "lembrar",
+      "pergunta": "O que significa responder \"3B\" a um plano gerado pela skill LPlan?",
+      "resposta": "Aceita as decisões 1 e 2, rejeita a 3 em favor da alternativa B e assume que as decisões 4 em diante não foram lidas. O agente confirma como interpretou e segue para a próxima rodada."
+    },
+    {
+      "tipo": "aplicar",
+      "pergunta": "Seu agente entrega uma mudança de interface. Como você aplicaria a ideia de preparar a avaliação para reduzir o seu esforço?",
+      "resposta": "Peça no prompt que o agente pense na forma mais cômoda de você conferir. Ele deve subir o app e deixá-lo já na tela afetada, por exemplo com o navegador na rota certa ou teclas enviadas pelo tmux, para você só olhar e decidir."
+    },
+    {
+      "tipo": "criticar",
+      "pergunta": "Que limites existem nas evidências de Meijer a favor dessas técnicas?",
+      "resposta": "Os resultados são relatos de uma pessoa que trabalha quase sozinha, sem medição de tempo poupado nem comparação com fluxo sem as técnicas. Ele admite que não rodou evals sobre a sua intuição e promove uma ferramenta própria, o que cria conflito de interesse."
+    }
+  ],
+  "experimento": {
+    "titulo": "Prompt de limpeza e prova por achado em uma tarefa real",
+    "minutos": 30,
+    "precisa": "Claude Code ou outro agente de código e um repositório seu com uma tarefa pequena pendente",
+    "passos": [
+      "Peça ao agente a tarefa e anote o git diff --stat que ele deixa.",
+      "Envie o prompt de limpeza: revise todo o seu trabalho, simplifique, reaproveite código, remova código morto, ache restos de tentativas anteriores e atalhos tomados.",
+      "Compare o diff antes e depois, separando código de produção e testes.",
+      "Abra uma sessão nova sem contexto, peça uma revisão e exija que cada achado venha com um teste ou script que o reproduza.",
+      "Descarte os achados que o agente não consegue provar."
+    ],
+    "sucesso": "O diff final fica menor ou igual ao inicial, e você descarta pelo menos um achado de revisão que o agente não conseguiu provar."
+  },
+  "consolidado_em": "2026-12-12T14:38:43+00:00"
+}

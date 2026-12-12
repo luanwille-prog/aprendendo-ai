@@ -1,0 +1,240 @@
+{
+  "id": "1KedACPCONk",
+  "titulo": "The Rise of the Agent Workforce: Rethinking Agent Infrastructure — Ankit Mathur, Databricks",
+  "titulo_curto": "The Rise of the Agent Workforce: Rethinking Agent Infrastructure",
+  "palestrante": "Ankit Mathur, Databricks",
+  "url": "https://www.youtube.com/watch?v=1KedACPCONk",
+  "duracao": 1024,
+  "publicado_ts": 1796738421,
+  "edicao": "2026-12-11",
+  "tese": "Agentes só exploram muitas hipóteses com segurança se dados, memória e arquivos puderem ser ramificados como código no Git.",
+  "tldr": [
+    "Ankit Mathur, da Databricks, defende que times de agentes funcionam como os motores de xadrez, explorando muitas alternativas em paralelo, e que isso exige um mundo realista e isolado para cada tentativa.",
+    "A solução da Databricks é tornar tudo ramificável (branchable). O banco Neon usa copy-on-write, a memória passa por propostas e consolidação noturna, e o sistema de arquivos da sandbox é sincronizado com cache local.",
+    "Os casos mostrados são o conserto de pipelines de dados quebrados e a investigação de incidentes de segurança, com 10 ou mais hipóteses testadas ao mesmo tempo, sem tocar na produção."
+  ],
+  "tema": "infraestrutura",
+  "complexidade": 4,
+  "ideias": [
+    {
+      "titulo": "Explorar o espaço de decisões vence o agente solitário",
+      "texto": "O xadrez mostra o padrão. Computadores superaram humanos porque simulam jogadas e comparam alternativas sem risco. Um agente que só dobra a produtividade de um engenheiro fica longe disso. O ganho vem de times de agentes que testam muitos caminhos, o que exige um ambiente simulável e verificável.",
+      "t": 156,
+      "legenda": "A tese central do talk em um slide, a exploração em paralelo.",
+      "print": "img/1KedACPCONk/0.jpg",
+      "descricao": "Slide 'Most people solving a problem think single threaded' (Databricks), com três linhas saindo de um ponto e o rótulo 'Basic agents'."
+    },
+    {
+      "titulo": "Simular a realidade em vez de escrever milhares de testes",
+      "texto": "Numa fábrica de software com dezenas de PRs por minuto, o PR já nasce desatualizado e os testes unitários envelhecem rápido. Mathur propõe dar ao agente uma reprodução fiel da produção e mover boa parte da verificação para depois do merge. Ele mesmo chama a ideia de radical, e não mostra dados que a sustentem.",
+      "t": 217,
+      "legenda": "O argumento para trocar testes escritos à mão por simulação.",
+      "print": "img/1KedACPCONk/1.jpg",
+      "descricao": "Slide 'Software factories demand a new model of validation' com duas linhas do tempo: Main e My PR, que divergem em um ponto."
+    },
+    {
+      "titulo": "Ramificar a plataforma de dados inteira para consertar pipelines",
+      "texto": "Pipelines quebrados param o negócio, e agentes na produção são arriscados porque escritas podem não ser idempotentes e leituras podem ser caras. A Databricks ramifica tabelas, computação e governança. O agente muda o código do pipeline a montante, roda de novo e testa cerca de 10 ideias em paralelo, antes de reportar a um agente principal ou a um humano.",
+      "t": 341,
+      "legenda": "Mostra o que entra na ramificação e por que a produção fica intacta.",
+      "print": "img/1KedACPCONk/2.jpg",
+      "descricao": "Slide 'Branch the data platform' com pipelines de produção ramificados em Tables e Compute, sob o rótulo Branched data platform."
+    },
+    {
+      "titulo": "Memória compartilhada com propostas e consolidação noturna",
+      "texto": "Memórias de agentes ficam velhas e entram em conflito. A Databricks usa um processo noturno em computação offline, no qual outro agente destaca conflitos e consolida as notas. Um agente pode propor uma memória numa branch do banco, e ela só vai para a memória comum se o time confirmar que vale para todos.",
+      "t": 527,
+      "legenda": "Explica como evitar memória velha e conflitante em times de agentes.",
+      "print": "img/1KedACPCONk/3.jpg",
+      "descricao": "Slide 'Memory is an unstructured database for agents': agentes gravam conversas e memórias no Lakebase, e o bloco Dreaming (Distill, Consolidate) as conecta."
+    },
+    {
+      "titulo": "Sandbox ramificável com arquivos e cache sincronizado",
+      "texto": "Branches de agente sem os arquivos originais, como notas e scripts, ficaram bem menos eficazes. A solução é um sistema de arquivos ramificável, com sincronização entre cache local e remoto. Assim a branch nasce rápido, sem deixar o agente regular lento. Com isso se ramifica o estado de trabalho completo.",
+      "t": 746,
+      "legenda": "Mostra como a sandbox herda arquivos sem custo alto de latência.",
+      "print": "img/1KedACPCONk/4.jpg",
+      "descricao": "Slide 'Branchable sandbox storage': Compute A com Code e cache local, Filesystem A, Smart Sync e Remote storage."
+    }
+  ],
+  "conceitos": [
+    {
+      "nome": "Branching de infraestrutura",
+      "traducao": "ramificar dados, memória e arquivos como no Git",
+      "nivel": "intermediario",
+      "chave": "branching de infraestrutura",
+      "analogia": "Branching de infraestrutura é como tirar uma cópia de uma maquete inteira da cidade para testar uma obra, sem mexer na cidade de verdade.",
+      "explicacao": [
+        "Quando você quer testar uma ideia arriscada, o ideal é fazer isso numa cópia, e não no original.",
+        "No Git, uma branch (ramificação) é uma cópia do código onde você muda coisas sem afetar a versão principal. Depois você junta a mudança de volta, se ela der certo.",
+        "Branching de infraestrutura (ramificação de infraestrutura) aplica essa ideia além do código. Tabelas do banco, computação, governança, memória e arquivos também ganham branches.",
+        "Cada agente de IA recebe uma cópia isolada desse mundo e testa uma hipótese. Na Databricks, cerca de 10 hipóteses rodam em paralelo para consertar um pipeline quebrado.",
+        "A produção só muda se uma humana ou um agente principal aprovar a conclusão. Isso tira o risco de escritas não idempotentes e de leituras caras na produção."
+      ],
+      "pre_requisitos": [
+        "Agente de IA",
+        "Pull request",
+        "Idempotência",
+        "Sandbox"
+      ],
+      "desenho": {
+        "nos": [
+          {
+            "rotulo": "PRODUÇÃO",
+            "nota": "dados, memória e arquivos reais"
+          },
+          {
+            "rotulo": "BRANCHES",
+            "nota": "uma cópia isolada por hipótese"
+          },
+          {
+            "rotulo": "AGENTES EM PARALELO",
+            "nota": "cada um testa uma ideia"
+          },
+          {
+            "rotulo": "CONCLUSÃO VERIFICADA",
+            "nota": "só ela volta ao agente ou humano"
+          }
+        ]
+      },
+      "no_glossario": false
+    },
+    {
+      "nome": "Copy-on-write",
+      "traducao": "cópia só na primeira escrita",
+      "nivel": "avancado",
+      "chave": "copy-on-write",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Sandbox",
+      "traducao": "ambiente isolado para rodar o código",
+      "nivel": "basico",
+      "chave": "sandbox",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Dreaming",
+      "traducao": "consolidação de memória entre sessões",
+      "nivel": "intermediario",
+      "chave": "dreaming",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Agent teams",
+      "traducao": "times de agentes",
+      "nivel": "intermediario",
+      "chave": "agent teams",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Persistent memory",
+      "traducao": "memória persistente",
+      "nivel": "intermediario",
+      "chave": "persistent memory",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Idempotência",
+      "traducao": "repetir a operação sem mudar o resultado final",
+      "nivel": "intermediario",
+      "chave": "idempotência",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Software factory",
+      "traducao": "fábrica de software",
+      "nivel": "intermediario",
+      "chave": "software factory",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    }
+  ],
+  "leitura_critica": "É um talk de produto, feito por quem vende Neon e a plataforma Databricks. Não há métrica de acerto, custo ou tempo de conserto, só relatos como a branch sem arquivos ter ficado menos eficaz. A ideia de verificar após o merge e dispensar testes unitários é opinião, sem evidência. Branchar tudo tem custo de armazenamento e computação que o talk não discute.",
+  "acoes": [
+    "Liste o que um agente seu precisa herdar numa cópia isolada, como dados, notas, arquivos e histórico, e marque o que hoje só existe na produção.",
+    "Crie uma branch de banco de teste (Neon, no plano gratuito) e rode ali uma escrita arriscada, para ver o isolamento acontecer.",
+    "Escreva a regra de quando uma memória do agente é só local e quando vira memória do time, com um passo de revisão."
+  ],
+  "numeros": [
+    {
+      "valor": "dezenas de PRs",
+      "contexto": "por minuto numa fábrica de agentes, o que desatualiza cada PR",
+      "t": 217
+    },
+    {
+      "valor": "dezenas de mil",
+      "contexto": "de pipelines de dados na plataforma Databricks",
+      "t": 280
+    },
+    {
+      "valor": "10 ideias",
+      "contexto": "investigadas em paralelo por agentes num pipeline quebrado",
+      "t": 372
+    },
+    {
+      "valor": "10 a 20 teorias",
+      "contexto": "exploradas ao mesmo tempo num incidente de segurança",
+      "t": 869
+    }
+  ],
+  "rotulo": "Infraestrutura ramificável para times de agentes",
+  "objetivo": "desenhar uma infraestrutura em que cada agente explore uma hipótese em cópia isolada de dados, memória e arquivos",
+  "perguntas": [
+    {
+      "tipo": "lembrar",
+      "pergunta": "Por que a branch de um agente precisa herdar os arquivos da sandbox e não só a conversa?",
+      "resposta": "Os agentes guardam notas, planos e scripts em arquivos. Branches iniciadas sem eles ficaram bem menos eficazes, segundo o palestrante. A cópia isolada precisa levar todo o estado de trabalho."
+    },
+    {
+      "tipo": "aplicar",
+      "pergunta": "Você quer que um agente teste correções num banco de produção. Como aplicaria a ideia do talk sem arriscar a produção?",
+      "resposta": "Crie uma branch copy-on-write do banco, rode as hipóteses ali, em paralelo, e leve ao agente principal ou a um humano só a conclusão verificada. A produção só recebe a correção escolhida, depois de revisada."
+    },
+    {
+      "tipo": "criticar",
+      "pergunta": "Que evidência falta para aceitar que dá para mover a verificação para depois do merge e dispensar testes unitários?",
+      "resposta": "O talk não traz taxa de acerto, custo, nem comparação com testes tradicionais. A fonte também vende a infraestrutura de branches. Seria preciso medir falhas que escapam, custo de computação e tempo de conserto."
+    }
+  ],
+  "experimento": {
+    "titulo": "Branch de banco para testar escrita arriscada",
+    "minutos": 30,
+    "precisa": "Conta gratuita no Neon, cliente psql ou o editor SQL do Neon e uma tabela de teste.",
+    "passos": [
+      "Crie um projeto no Neon e uma tabela de exemplo com algumas linhas.",
+      "Crie uma branch a partir da branch principal pelo console do Neon.",
+      "Rode um UPDATE ou DELETE amplo só na branch.",
+      "Compare a contagem de linhas da tabela na branch e na principal."
+    ],
+    "sucesso": "A tabela principal segue intacta depois da escrita destrutiva feita na branch, e você explica com suas palavras onde entra o copy-on-write."
+  },
+  "consolidado_em": "2026-12-12T14:38:44+00:00"
+}
