@@ -1,0 +1,239 @@
+{
+  "id": "G5HSZdJKzCQ",
+  "titulo": "Do it All with Devin — Charlie Meyer & Giovanni D'Antonio, Cognition",
+  "titulo_curto": "Do it All with Devin",
+  "palestrante": "Charlie Meyer & Giovanni D'Antonio, Cognition",
+  "url": "https://www.youtube.com/watch?v=G5HSZdJKzCQ",
+  "duracao": 2745,
+  "publicado_ts": 1797256826,
+  "edicao": "2026-12-14",
+  "tese": "Um agente com memória e acesso ao Slack tira você do papel de repassador de mensagens, e um modelo pequeno treinado com dados próprios o torna rápido e barato.",
+  "tldr": [
+    "Charlie Meyer mantém um agente Devin persistente num canal de Slack. Ele faz triagem diária, revisa PRs com subagentes, corrige vulnerabilidades e responde por ele.",
+    "A memória vem de um arquivo compartilhado, que toda sessão disparada por mensagem lê e escreve, e de um token que dá ao agente as mesmas permissões do dono.",
+    "Giovanni D'Antonio mostra como a Cognition treinou o SWE-2 Flash, um modelo menor e mais rápido, com pré-treino extra em dados proprietários. No Q&A ele diz que verificadores são o ponto mais difícil e que a revisão humana segue necessária."
+  ],
+  "tema": "agentes",
+  "complexidade": 3,
+  "ideias": [
+    {
+      "titulo": "Um canal de Slack com agente persistente",
+      "texto": "Charlie criou um canal público só dele com o Devin. Toda manhã, às 10h, uma automação lista pendências e bloqueios. Ele também manda ordens em inglês bagunçado e o agente põe na fila. Como o histórico do canal vai de junho até hoje, o agente acha contexto de qualquer thread antiga.",
+      "t": 169,
+      "legenda": "O canal vira fila de tarefas e memória do agente.",
+      "print": null,
+      "descricao": null
+    },
+    {
+      "titulo": "Mapear entrada, resultado e instrução",
+      "texto": "Charlie desenha o que chega pelo Slack e o resultado que ele quer. Depois ensina o agente a ligar os dois. Num bug, o fluxo ideal vai do alerta ao PR em produção e fecha o ciclo marcando o item como resolvido no Sentry. Ele deixa de ser o intermediário que avisa cada etapa a cada pessoa.",
+      "t": 262,
+      "legenda": "Define o mapa entrada, resultado e instrução que o agente segue.",
+      "print": "img/G5HSZdJKzCQ/1.jpg",
+      "descricao": "Diagrama 'slack message' → 'ideal outcome': bug report vira fix deployed; pergunta vira resposta; investigação/triagem vira root cause e PR mergeado."
+    },
+    {
+      "titulo": "Revisão exigente com subagentes independentes",
+      "texto": "Charlie ensinou ao Devin o que importa na API pública que mantém, como baixo raio de impacto e fuzz de endpoints novos. Quando ele pede uma revisão rigorosa, o Devin lança dois subagentes com modelos diferentes. Eles revisam de forma independente, juntam os achados sem duplicar e entregam só o que importa.",
+      "t": 692,
+      "legenda": "Dois revisores independentes, um resumo único.",
+      "print": "img/G5HSZdJKzCQ/2.jpg",
+      "descricao": "Thread do Slack pedindo revisão rigorosa com três subagentes (qualidade, DRY/KISS, blast radius). Resposta do Devin: revisão dupla, Opus 5.5 max e Astra max."
+    },
+    {
+      "titulo": "Do alerta de vulnerabilidade ao PR mergeado",
+      "texto": "No demo, Charlie joga no canal o alerta de uma vulnerabilidade de Node e pede ajuda. O agente verifica se os apps são afetados e, por instrução prévia, vai até o merge de um bump de versão, mesmo sem exposição real. Ao fim, marca a thread com um check para sinalizar que o trabalho terminou.",
+      "t": 845,
+      "legenda": "Mostra o agente indo sozinho do alerta ao merge sob regra pré-autorizada.",
+      "print": "img/G5HSZdJKzCQ/3.jpg",
+      "descricao": "Canal charlie-devin no Slack: Charlie repassa o alerta de RCE no Node.js (Brotli) do Vercel e pede ajuda ao agente."
+    },
+    {
+      "titulo": "Mid-training antes do pós-treino",
+      "texto": "Giovanni explica que pré-treino dá conhecimento ao modelo e pós-treino define o que pesa mais. Se o conhecimento não existe, pós-treino não resolve. Por isso a Cognition fez uma etapa de mid-training com dados proprietários, como relatórios de bug e uso de Slack, e só depois o pós-treino. O modelo base tem 276 bilhões de parâmetros e é esparso.",
+      "t": 1535,
+      "legenda": "Mostra a ordem das fases de treino do SWE-2 Flash.",
+      "print": "img/G5HSZdJKzCQ/4.jpg",
+      "descricao": "Blog da Cognition: SWE-2 Flash a 200 tok/s contra 60 do SWE-2. Abaixo, Training: mid-training sobre Inkling-Small, 276B parâmetros."
+    }
+  ],
+  "conceitos": [
+    {
+      "nome": "Agente persistente",
+      "traducao": "agente que mantém objetivo e contexto e trabalha em segundo plano",
+      "nivel": "basico",
+      "chave": "agente persistente",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": false
+    },
+    {
+      "nome": "Subagente",
+      "traducao": "agente auxiliar criado por outro agente",
+      "nivel": "intermediario",
+      "chave": "subagente",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Dreaming",
+      "traducao": "consolidação de memória entre sessões",
+      "nivel": "intermediario",
+      "chave": "dreaming",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Mixture of experts",
+      "traducao": "mistura de especialistas com roteador",
+      "nivel": "avancado",
+      "chave": "mixture of experts",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Pre-training e post-training",
+      "traducao": "pré-treino (aprender a língua) e pós-treino (aprender a tarefa)",
+      "nivel": "intermediario",
+      "chave": "pre-training e post-training",
+      "analogia": "Pré-treino e pós-treino são como a faculdade e o estágio de um cozinheiro, que primeiro aprende tudo sobre ingredientes e depois aprende no restaurante quais pratos a casa mais pede.",
+      "explicacao": [
+        "Um modelo de IA aprende em duas fases. Na primeira ele lê uma montanha de texto. Na segunda ele aprende a se comportar do jeito que queremos.",
+        "Pre-training (pré-treino) dá conhecimento. O modelo tenta adivinhar a próxima palavra em bilhões de textos e assim absorve língua, fatos e código, sem saber o que importa mais.",
+        "Post-training (pós-treino) dá prioridade. Com exemplos escolhidos e com recompensas, a equipe ensina o modelo a dar mais peso a certas tarefas, como corrigir bugs ou responder no Slack.",
+        "O pós-treino só reforça o que o modelo já sabe. Se um tipo de dado nunca apareceu no pré-treino, nenhuma quantidade de pós-treino cria esse conhecimento.",
+        "Por isso a Cognition fez uma etapa de mid-training (treino intermediário) com dados próprios, como relatórios de bug e conversas de Slack, e só depois rodou o pós-treino do SWE-2 Flash."
+      ],
+      "pre_requisitos": [
+        "LLM",
+        "Token"
+      ],
+      "desenho": {
+        "nos": [
+          {
+            "rotulo": "PRE-TRAINING",
+            "nota": "muito texto vira conhecimento geral"
+          },
+          {
+            "rotulo": "MID-TRAINING",
+            "nota": "dados próprios ampliam o conhecimento"
+          },
+          {
+            "rotulo": "POST-TRAINING",
+            "nota": "define o que pesa mais"
+          },
+          {
+            "rotulo": "MODELO PRONTO",
+            "nota": "sabe e prioriza a tarefa certa"
+          }
+        ]
+      },
+      "no_glossario": false
+    },
+    {
+      "nome": "Continued pre-training (CPT)",
+      "traducao": "pré-treino continuado sobre um modelo já treinado",
+      "nivel": "avancado",
+      "chave": "continued pre-training (cpt)",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Verifier",
+      "traducao": "verificador",
+      "nivel": "avancado",
+      "chave": "verifier",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Reward hacking",
+      "traducao": "trapaça do agente para melhorar a métrica",
+      "nivel": "avancado",
+      "chave": "reward hacking",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    }
+  ],
+  "leitura_critica": "Os dois blocos são demonstrações da própria empresa, com um QR code de crédito de US$ 200 no meio. Não há medida de quanto tempo o fluxo do Charlie economiza nem de taxa de erro do agente. A autonomia até o merge foi concedida a um caso de baixo risco. A comparação do SWE-2 Flash com o modelo maior aparece só em gráficos mostrados de relance, sem metodologia. A frase de que dados valem mais que matemática vem sem teste. Ele próprio admite que o modelo foi entregue em duas semanas porque confiaram na linhagem de dados do modelo base.",
+  "acoes": [
+    "Crie um canal privado de teste e peça a um agente um resumo diário de pendências, usando a automação agendada da sua ferramenta.",
+    "Escreva uma regra de revisão rigorosa de PR com os riscos do seu projeto e peça a dois agentes independentes que revisem o mesmo PR.",
+    "Liste três tipos de alerta que o agente poderia resolver até o merge sozinho e três que exigem aprovação humana.",
+    "Anote os dados proprietários que sua equipe tem e que modelos abertos não viram, como tickets e relatórios de bug."
+  ],
+  "numeros": [
+    {
+      "valor": "276 bi",
+      "contexto": "parâmetros do modelo base Inkling Small",
+      "t": 1408
+    },
+    {
+      "valor": "3x",
+      "contexto": "velocidade mínima do SWE-2 Flash sobre o SWE-2",
+      "t": 1470
+    },
+    {
+      "valor": "5 meses",
+      "contexto": "tempo para limpar o SWE-2 por pós-treino",
+      "t": 2447
+    },
+    {
+      "valor": "2 semanas",
+      "contexto": "prazo para entregar o SWE-2 Flash",
+      "t": 2447
+    }
+  ],
+  "rotulo": "Devin no Slack e o treino de um modelo rápido",
+  "objetivo": "montar um fluxo de agente no Slack com memória compartilhada e explicar como mid-training com dados próprios cria um modelo menor",
+  "perguntas": [
+    {
+      "tipo": "lembrar",
+      "pergunta": "Como o agente do Charlie consegue lembrar de threads antigas e agir com as permissões dele?",
+      "resposta": "Uma automação de triagem dispara uma sessão do Devin a cada mensagem do canal. Todas as sessões leem e escrevem num armazenamento de arquivos compartilhado. Um token pessoal ou usuário de serviço dá ao agente as mesmas permissões do Charlie."
+    },
+    {
+      "tipo": "aplicar",
+      "pergunta": "Como você montaria o seu fluxo de triagem de bugs para tirar você do papel de repassador de mensagens?",
+      "resposta": "Defina a entrada, como um alerta de monitor ou relato de usuário, e o resultado desejado, como PR mergeado e item fechado. Instrua o agente a ligar os dois e avisar quem abriu o caso. Autorize merge só em casos de baixo risco, como bump de dependência."
+    },
+    {
+      "tipo": "criticar",
+      "pergunta": "Que evidência falta para concluir que o SWE-2 Flash é tão bom quanto o modelo maior e que o fluxo no Slack compensa?",
+      "resposta": "Faltam a metodologia dos benchmarks, comparações independentes e dados de erro do agente. Nenhum dos dois blocos traz medida de tempo economizado. Ambos são demos da própria empresa, que também oferece crédito de assinatura no meio do talk."
+    }
+  ],
+  "experimento": {
+    "titulo": "Revisão de PR com dois revisores independentes",
+    "minutos": 30,
+    "precisa": "Claude ou ChatGPT, Claude Code se tiver, e um PR ou diff pequeno de um projeto seu",
+    "passos": [
+      "Escreva em um arquivo as regras que mais importam na sua revisão, como duplicação, raio de impacto e testes ausentes.",
+      "Abra duas conversas separadas, com modelos diferentes se possível, cole as regras e o diff e peça uma revisão rigorosa em cada uma.",
+      "Peça a uma terceira conversa que junte os dois relatórios, elimine duplicatas e ordene por gravidade.",
+      "Compare com a sua própria revisão e anote o que cada revisor achou que os outros não acharam."
+    ],
+    "sucesso": "A lista final tem ao menos um achado válido que você não teria visto sozinho e nenhum item duplicado."
+  },
+  "consolidado_em": "2026-12-15T10:16:20+00:00"
+}

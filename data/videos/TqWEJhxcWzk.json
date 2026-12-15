@@ -1,0 +1,207 @@
+{
+  "id": "TqWEJhxcWzk",
+  "titulo": "Agentic Code Review with Omnigent — Elise Gonzales & Bradford Chang, Databricks",
+  "titulo_curto": "Agentic Code Review with Omnigent",
+  "palestrante": "Elise Gonzales & Bradford Chang, Databricks",
+  "url": "https://www.youtube.com/watch?v=TqWEJhxcWzk",
+  "duracao": 3721,
+  "publicado_ts": 1797192015,
+  "edicao": "2026-12-14",
+  "tese": "Revisão de PR por agentes de harnesses diferentes acha mais falhas, e política mais sandbox limita o que o agente de reparo pode fazer.",
+  "tldr": [
+    "Elise Gonzales e Bradford Chang, da Databricks, mostram em workshop como montar um bot de revisão de pull request com o Omnigent, um meta harness de código aberto que une Claude Code e Codex sob uma mesma configuração em YAML.",
+    "A revisão roda no GitHub Actions ao abrir o PR, junta os achados dos dois agentes em um comentário, e um comentário do dono do repositório dispara um agente de reparo que corrige o código e escreve um teste de regressão.",
+    "Trocar modelo, harness ou foco da revisão vira edição de uma linha no YAML, e políticas bloqueiam ações como busca no repositório inteiro, mas os palestrantes avisam que política não substitui sandbox."
+  ],
+  "tema": "engenharia-de-software",
+  "complexidade": 3,
+  "ideias": [
+    {
+      "titulo": "Dois harnesses acham mais do que um",
+      "texto": "O bot roda a mesma revisão com Claude Code e com Codex e consolida o resultado. Na demo, o achado de que o teste novo não pegava o vazamento de notas apareceu só em uma das revisões. Os palestrantes comparam isso a ter outra pessoa revisando o código que você escreveu.",
+      "t": 1957,
+      "legenda": "A revisão consolidada aponta o bug de filtro por dono e o teste que não o detecta.",
+      "print": null,
+      "descricao": null
+    },
+    {
+      "titulo": "O foco da revisão é uma linha de YAML",
+      "texto": "O arquivo de revisão tem um campo de foco. Eles trocaram \"correção e privacidade\" por \"prontidão para produção, compatibilidade, tratamento de falhas e testes ausentes, sem feedback de estilo\". Na nova rodada, os comentários de estilo sumiram.",
+      "t": 2178,
+      "legenda": "Mudar o prompt de foco muda o tipo de achado sem tocar em código.",
+      "print": "img/TqWEJhxcWzk/1.jpg",
+      "descricao": "Editor do GitHub com review.yml: prompt de revisão pede evidência file:line, impacto e teste sugerido; texto cortado na lateral."
+    },
+    {
+      "titulo": "Trocar modelo e harness sem mexer em credenciais",
+      "texto": "Um segundo YAML lista os agentes revisores, cada um com harness e modelo. Trocar Sonnet por Opus foi uma edição de palavra. As credenciais apontam para um AI gateway, então qualquer modelo disponível nele funciona. Fechar e reabrir o PR reexecuta a revisão.",
+      "t": 2300,
+      "legenda": "Harness e modelo de cada revisor ficam declarados em um único arquivo.",
+      "print": null,
+      "descricao": null
+    },
+    {
+      "titulo": "Reparo disparado por comentário, com teste de regressão",
+      "texto": "O dono do repositório comenta um comando no PR e o agente de reparo assume. Ele troca a consulta sem filtro por uma consulta com cláusula de dono e parâmetro, e escreve um teste de regressão. O disparo é manual de propósito, porque o runner do GitHub não isola o agente.",
+      "t": 3240,
+      "legenda": "O agente corrigiu o bug apontado e acrescentou o teste que o revisor pediu.",
+      "print": "img/TqWEJhxcWzk/3.jpg",
+      "descricao": "Sugestão do bot no PR de exportação CSV: consulta com WHERE owner = ? e parâmetro (owner,). Não é o diff após o reparo."
+    },
+    {
+      "titulo": "Política bloqueia a ação, mas não substitui sandbox",
+      "texto": "O agente de reparo tem uma política que proíbe busca no repositório inteiro. Quando o prompt pediu essa busca, um hook bloqueou a chamada e o agente seguiu o trabalho olhando só o diff. Os palestrantes dizem que política não é sandbox e recomendam defesa em camadas.",
+      "t": 3396,
+      "legenda": "A política barrou a ferramenta proibida sem derrubar a tarefa.",
+      "print": null,
+      "descricao": null
+    }
+  ],
+  "conceitos": [
+    {
+      "nome": "Harness",
+      "traducao": "estrutura que roda o agente",
+      "nivel": "intermediario",
+      "chave": "harness",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Pull request",
+      "traducao": "pedido de integração de código",
+      "nivel": "basico",
+      "chave": "pull request",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Inversão de modelo",
+      "traducao": "revisar o código com um modelo diferente do que o escreveu",
+      "nivel": "intermediario",
+      "chave": "inversão de modelo",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": false
+    },
+    {
+      "nome": "Programação declarativa",
+      "traducao": "descrever o resultado desejado em vez de cada passo (imperativo)",
+      "nivel": "intermediario",
+      "chave": "programação declarativa",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": false
+    },
+    {
+      "nome": "AI gateway",
+      "traducao": "camada que governa chamadas a modelos",
+      "nivel": "intermediario",
+      "chave": "ai gateway",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Hooks",
+      "traducao": "gatilhos determinísticos em pontos do fluxo do agente",
+      "nivel": "intermediario",
+      "chave": "hooks",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Sandbox",
+      "traducao": "ambiente isolado para rodar o código",
+      "nivel": "intermediario",
+      "chave": "sandbox",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Teste de regressão",
+      "traducao": "teste que detecta o que quebrou após uma mudança",
+      "nivel": "basico",
+      "chave": "teste de regressão",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    }
+  ],
+  "leitura_critica": "É workshop de produto da Databricks, dono do Omnigent, e os créditos gratuitos vêm do Neon, outro produto do grupo. A afirmação de que combinar harnesses acha mais bugs se apoia em um único PR de exemplo, montado para ter um bug óbvio, sem taxa de acerto, falsos positivos ou custo. O repositório real citado (4.400 PRs em um mês) não traz dados de quantos achados do agente foram corretos. Os próprios palestrantes admitem que o reparo no GitHub runner roda sem sandbox. Eles também chamam de injeção de prompt o que é injeção de SQL.",
+  "acoes": [
+    "Abra um PR seu e peça a dois modelos diferentes que o revisem com o mesmo prompt de foco. Anote os achados que só um deles encontrou.",
+    "Escreva um prompt de foco para revisão que peça evidência de arquivo e linha, impacto e um teste sugerido, e que descarte comentários de estilo.",
+    "Liste as ações que seu agente de código não deveria fazer, como buscar no repositório inteiro ou ler segredos, e implemente a primeira como hook.",
+    "Se for usar reparo automático em CI, limite quem pode disparar o comando e rode o agente em uma máquina descartável, não no runner comum."
+  ],
+  "numeros": [
+    {
+      "valor": "US$ 250",
+      "contexto": "créditos grátis em tokens oferecidos aos participantes",
+      "t": 43
+    },
+    {
+      "valor": "4.400",
+      "contexto": "PRs recebidos pelo Omnigent em um único mês",
+      "t": 73
+    },
+    {
+      "valor": "2 a 3 min",
+      "contexto": "tempo que a revisão automática levou na demo",
+      "t": 1863
+    }
+  ],
+  "rotulo": "Revisão de PR com agentes e vários harnesses no Omnigent",
+  "objetivo": "montar um fluxo de revisão automática de pull request com dois agentes de código e um passo de reparo limitado por política",
+  "perguntas": [
+    {
+      "tipo": "lembrar",
+      "pergunta": "Que três coisas o Omnigent adiciona acima de agentes como Claude Code e Codex?",
+      "resposta": "Uma API comum para misturar harnesses e modelos, controle por política e sandbox em nível de sistema operacional que vale para todos os harnesses, e colaboração, com sessões que outras pessoas podem inspecionar."
+    },
+    {
+      "tipo": "aplicar",
+      "pergunta": "Você quer que a revisão automática do seu repositório ignore comentários de estilo e exija um teste sugerido por achado. O que você altera e onde?",
+      "resposta": "Edita o campo de foco do arquivo de configuração da revisão, pedindo evidência de arquivo e linha, impacto e teste sugerido, e dizendo para pular feedback só de estilo. Depois reabre o PR para reexecutar."
+    },
+    {
+      "tipo": "criticar",
+      "pergunta": "A demo prova que combinar Claude Code e Codex melhora a revisão de código?",
+      "resposta": "Não prova. Mostra um achado que só um harness fez em um PR de exemplo preparado. Faltam muitos PRs reais, taxa de falsos positivos, custo e comparação com um único modelo repetido. Os palestrantes também vendem o produto."
+    }
+  ],
+  "experimento": {
+    "titulo": "Compare duas revisões de PR feitas por modelos diferentes",
+    "minutos": 30,
+    "precisa": "Um repositório com um PR ou branch com mudanças, e acesso a Claude e ChatGPT (ou Claude Code e Codex)",
+    "passos": [
+      "Gere o diff da branch com git diff main e copie o resultado.",
+      "Escreva um prompt de foco pedindo problemas de correção e privacidade, evidência de arquivo e linha, impacto e um teste sugerido, sem comentários de estilo.",
+      "Envie o mesmo prompt e o mesmo diff a dois modelos diferentes, em conversas separadas.",
+      "Monte uma tabela com os achados de cada um e marque os que só um deles encontrou.",
+      "Peça a um dos modelos que consolide as duas listas em uma revisão única e confira cada achado no código."
+    ],
+    "sucesso": "Você tem uma tabela que mostra ao menos um achado exclusivo de um dos modelos e sabe dizer se ele era real ou falso positivo."
+  },
+  "consolidado_em": "2026-12-15T10:16:20+00:00"
+}

@@ -1,0 +1,1047 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Quando os agentes viram time: autonomia, revisão e controle · Aprendendo AI</title>
+<meta name="description" content="Resumos diários dos talks do canal AI Engineer, explicados no estilo Quadro Anotado.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/atom+xml" title="Aprendendo AI: edições" href="../feed.xml">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("tema");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;500;700;900&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Kalam:wght@400;700&display=swap">
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body class="pg-edicao">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo wrap">
+  <a class="marca" href="../index.html">Aprendendo <span>AI</span></a>
+  <nav class="topo-links" aria-label="Navegação principal">
+    <a href="../index.html#edicoes" aria-current="page">Edições</a>
+    <a href="../talks.html">Talks</a>
+    <a href="../glossario.html">Glossário</a>
+    <button type="button" class="tema-botao js-only" aria-label="Tema de cores: automático">◐</button>
+  </nav>
+</header>
+<main id="conteudo" class="wrap" tabindex="-1">
+<div class="edicao" id="e-2026-12-14">
+  <div class="edicao-corpo">
+  <header class="edicao-head">
+    <nav class="paginacao-topo" aria-label="Edições vizinhas">
+<a rel="prev" href="2026-12-11.html">← 11 dez</a>      <a href="../index.html#edicoes">Todas as edições</a>
+    </nav>
+    <h1 class="h-edicao">Quando os agentes viram time: autonomia, revisão e controle</h1>
+    <p class="meta">Talks de segunda, 14 dez 2026 · 6 talks · ≈ 31 min de leitura</p>
+<p class="abertura">Os seis talks de hoje tratam do momento em que agentes deixam de ser ferramenta de uma pessoa e passam a trabalhar em equipe, sem parar. Você vai ver como dividir trabalho e revisar por risco quando todo o time roda agentes, como liberar autonomia em etapas medidas, como montar revisão de PR com mais de um harness e como proteger enxames que leem texto não confiável. No fim, um talk de infraestrutura mostra como manter o harness que você já usa e rodar a inferência num servidor aberto.</p>    <div class="plano card">
+      <div class="plano-txt">
+        <p class="rotulo-mao">Hoje você vai conseguir</p>
+        <ul class="acoes"><li>desenhar um enxame de agentes de monitoramento com gatilho, um agente por superfície e revisão humana</li><li>desenhar um fluxo de agente de código com níveis de autonomia e uma métrica para decidir quando liberar o merge automático</li><li>listar os conflitos que surgem quando um time inteiro usa agentes de código e escolher uma estratégia para cada um</li></ul>
+<p class="muted plano-radar">Os outros 3 talks ficam no <a href="#radar">radar</a>, resumidos, para abrir se o tema interessar.</p>      </div>
+      <a class="botao plano-cta" href="#v-UexsaUJzmjg">Começar pelos 3 essenciais · ≈ 16 min <span aria-hidden="true">↓</span></a>
+    </div>
+  </header>
+
+    <details class="indice card" id="indice" open>
+      <summary class="indice-titulo">Ordem de leitura <span class="muted">(6)</span></summary>
+      <div class="indice-progresso">
+        <span class="progresso" data-ids="UexsaUJzmjg PEkRWqhBbl4 jff02Et8VvA" data-rotulo="essenciais"></span>
+<span class="progresso" data-ids="UexsaUJzmjg PEkRWqhBbl4 jff02Et8VvA G5HSZdJKzCQ TqWEJhxcWzk 8qaJcrhTraA" data-sufixo="no total"></span>      </div>
+      <p class="indice-grupo">Essenciais</p>
+      <ol><li data-id="UexsaUJzmjg"><a href="#v-UexsaUJzmjg"><span class="ind-t">Como rodar uma empresa com enxames de agentes</span><span class="ind-min">6 min</span></a></li><li data-id="PEkRWqhBbl4"><a href="#v-PEkRWqhBbl4"><span class="ind-t">Como ampliar a autonomia de agentes de código em etapas</span><span class="ind-min">5 min</span></a></li><li data-id="jff02Et8VvA"><a href="#v-jff02Et8VvA"><span class="ind-t">Fábricas de software com vários agentes no mesmo time</span><span class="ind-min">5 min</span></a></li></ol>
+      <p class="indice-grupo">Radar</p>
+      <ol start="4"><li data-id="G5HSZdJKzCQ"><a href="#v-G5HSZdJKzCQ"><span class="ind-t">Devin no Slack e o treino de um modelo rápido</span><span class="ind-min">6 min</span></a></li><li data-id="TqWEJhxcWzk"><a href="#v-TqWEJhxcWzk"><span class="ind-t">Revisão de PR com agentes e vários harnesses no Omnigent</span><span class="ind-min">5 min</span></a></li><li data-id="8qaJcrhTraA"><a href="#v-8qaJcrhTraA"><span class="ind-t">Harness conhecido, inferência sua: servidor agêntico aberto</span><span class="ind-min">4 min</span></a></li></ol>
+      <p class="indice-atalhos js-only"><button type="button" class="abrir-atalhos">Atalhos de teclado <kbd>?</kbd></button></p>
+    </details>
+
+    <div class="talks">
+<article class="video essencial" id="v-UexsaUJzmjg" data-tema="agentes" data-n="1" data-total="6" aria-labelledby="t-UexsaUJzmjg">
+  <header class="sec-head">
+    <span class="step" aria-hidden="true">01</span>
+    <div class="sec-titulo">
+<p class="selo-essencial">essencial do dia<span>: Mostra um ciclo reutilizável para enxames fora do código: gatilho, um agente por superfície, juiz e humano, com acesso mínimo.</span></p>      <h2 id="t-UexsaUJzmjg">Como rodar uma empresa com enxames de agentes</h2>
+      <p class="titulo-original" lang="en">What It Takes to Run a Company on Agent Swarms</p>
+      <p class="tese">Enxames de agentes vigiam a empresa 24 horas, se cada agente cuida de uma superfície, tem acesso mínimo e passa por um firewall.</p>
+      <p class="selo-estudado" aria-hidden="true">estudado ✓</p>
+    </div>
+  </header>
+
+  <div class="chips">
+    <a class="chip chip-tema" href="../trilhas/agentes.html">Agentes<span class="sr">: ver a trilha do tema</span></a>
+    <span class="chip">≈ 6 min de leitura</span>
+    <span class="chip" role="img" aria-label="Complexidade 2 de 5">nível ●●○○○</span>
+<span class="chip">Karan Vaidya, Composio</span>    <a class="chip chip-link" href="https://www.youtube.com/watch?v=UexsaUJzmjg" target="_blank" rel="noopener" data-yt="UexsaUJzmjg" data-t="0"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>Assistir (22:11)</a>
+  </div>
+
+<p class="objetivo"><span class="objetivo-rotulo">Depois deste talk você consegue</span> desenhar um enxame de agentes de monitoramento com gatilho, um agente por superfície e revisão humana</p>
+  <section class="card resumo">
+    <h3>Em 3 frases</h3>
+<p>O CTO da Composio mostra como a empresa usa enxames de agentes (swarms) em segurança e confiabilidade (SRE), seguindo o mesmo ciclo: gatilho, um agente por superfície, julgamento e aviso a um humano.</p><p>Fora do código, não há testes nem git para dar confiança aos agentes. Por isso ele defende acesso com escopo mínimo e um firewall contra injeção de instruções (prompt injection), já que os agentes leem texto não confiável.</p><p>Na sessão de perguntas, ele diz que o custo de tokens ainda é uma fração do custo de pessoas, mas que os enxames crescem rápido e exigem poda de agentes duplicados.</p>  </section>
+
+  <section class="antes-de-ler">
+    <h3 class="rotulo-mao">Antes de ler</h3>
+    <ul class="termos">
+      <li><a href="#a-UexsaUJzmjg-cron-job"><strong>Cron job</strong> <span>tarefa agendada</span> <em>analogia abaixo</em></a></li>
+      <li><a href="#a-UexsaUJzmjg-cve-common-vulnerabilities-and-exposures"><strong>CVE (common vulnerabilities and exposures)</strong> <span>lista pública de vulnerabilidades conhecidas</span> <em>analogia abaixo</em></a></li>
+      <li><a href="#a-UexsaUJzmjg-sre-site-reliability-engineering"><strong>SRE (site reliability engineering)</strong> <span>engenharia de confiabilidade de sistemas</span> <em>analogia abaixo</em></a></li>
+<li><a href="../glossario.html#g-swarm"><strong>Swarm</strong> <span>enxame de agentes</span> <em>analogia no glossário</em></a></li><li><a href="../glossario.html#g-human-in-the-loop"><strong>Human in the loop</strong> <span>humano no circuito de validação</span> <em>analogia no glossário</em></a></li><li><a href="../glossario.html#g-principio-do-menor-privilegio"><strong>Princípio do menor privilégio</strong> <span>principle of least privilege</span> <em>analogia no glossário</em></a></li>    </ul>
+    <details class="mais-termos">
+      <summary>Mais 2 termos</summary>
+      <ul class="termos"><li><a href="../glossario.html#g-prompt-injection"><strong>Prompt injection</strong> <span>injeção de instruções no prompt</span> <em>analogia no glossário</em></a></li><li><a href="../glossario.html#g-agent-firewall"><strong>Agent firewall</strong> <span>firewall de agente</span></a></li></ul>
+    </details>
+  </section>
+
+  <div class="ideias">
+<div class="ideia">
+  <div class="ideia-texto">
+    <h3>O mesmo ciclo serve para todo enxame</h3>
+    <p>Todo enxame da Composio segue um ciclo parecido. Um gatilho dispara o trabalho, que pode ser um cron a cada 30 minutos ou um evento como um deploy. Depois vem a divisão por superfície, com um agente para cada uma (Datadog, CloudTrail). Os agentes julgam o que viram e avisam o humano certo.</p>
+  </div>
+  <figure class="shot" style="--tilt: -0.6deg">
+    <a class="ampliar" href="../img/UexsaUJzmjg/0.jpg" data-legenda="O ciclo comum a todos os enxames: gatilho, agentes focados, revisão humana."><img src="../img/UexsaUJzmjg/0.jpg" alt="Slide &#39;Every swarm runs the same loop&#39;: Trigger, Fan out, Read, Judge, Report, com linhas Security (a cada 30 min) e SRE (deploy webhook)." loading="lazy" decoding="async" width="1280" height="720"><span class="sr"> (ampliar imagem)</span></a>
+    <figcaption><span>O ciclo comum a todos os enxames: gatilho, agentes focados, revisão humana.</span><a class="minuto" href="https://www.youtube.com/watch?v=UexsaUJzmjg&amp;t=216s" target="_blank" rel="noopener" data-yt="UexsaUJzmjg" data-t="216" aria-label="Assistir a partir de 03:36"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>03:36</a></figcaption>
+  </figure>
+</div><div class="ideia">
+  <div class="ideia-texto">
+    <h3>Por que agentes fora do código são mais difíceis</h3>
+    <p>Agentes de código têm repositório único, testes, histórico git e code review. Nas mais de 100 apps de uma empresa, o contexto se perde em chats e chamadas, não há verificação fácil e não existe um revert como no commit. Daí a necessidade de escopo e revisão humana.</p>
+  </div>
+  <figure class="shot" style="--tilt: 0.6deg">
+    <a class="ampliar" href="../img/UexsaUJzmjg/1.jpg" data-legenda="Comparação entre o que dá confiança em agentes de código e o que falta no resto da empresa."><img src="../img/UexsaUJzmjg/1.jpg" alt="Tabela &#39;Coding agents work because code has tests, history and review&#39;: código tem um repo, git history, testes, code review e revert; trabalho da empresa, não." loading="lazy" decoding="async" width="1280" height="720"><span class="sr"> (ampliar imagem)</span></a>
+    <figcaption><span>Comparação entre o que dá confiança em agentes de código e o que falta no resto da empresa.</span><a class="minuto" href="https://www.youtube.com/watch?v=UexsaUJzmjg&amp;t=171s" target="_blank" rel="noopener" data-yt="UexsaUJzmjg" data-t="171" aria-label="Assistir a partir de 02:51"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>02:51</a></figcaption>
+  </figure>
+</div><div class="ideia">
+  <div class="ideia-texto">
+    <h3>Enxame de segurança com pai e filhos</h3>
+    <p>A cada três horas, um enxame pai lê feeds de CVEs, avisos de fornecedores e posts de pesquisadores. Se acha algo novo, dispara um enxame filho. A cada 30 minutos, os filhos cruzam logs (Cloudflare, Datadog) com padrões de ataque. Suspeita forte chama um humano. Suspeita leve entra numa fila publicada de manhã.</p>
+  </div>
+  <figure class="shot" style="--tilt: -0.6deg">
+    <a class="ampliar" href="../img/UexsaUJzmjg/2.jpg" data-legenda="Hierarquia pai e filhos, com paging imediato ou fila matinal."><img src="../img/UexsaUJzmjg/2.jpg" alt="Diagrama Security Swarm: &#39;Every 3 hours&#39; lê 14 fontes (CVE, avisos, GitHub)." loading="lazy" decoding="async" width="1280" height="720"><span class="sr"> (ampliar imagem)</span></a>
+    <figcaption><span>Hierarquia pai e filhos, com paging imediato ou fila matinal.</span><a class="minuto" href="https://www.youtube.com/watch?v=UexsaUJzmjg&amp;t=417s" target="_blank" rel="noopener" data-yt="UexsaUJzmjg" data-t="417" aria-label="Assistir a partir de 06:57"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>06:57</a></figcaption>
+  </figure>
+</div>    <details class="mais-ideias">
+      <summary>Mais 2 ideias deste talk</summary>
+<div class="ideia">
+  <div class="ideia-texto">
+    <h3>Enxame de SRE disparado por deploy</h3>
+    <p>Segundo ele, cerca de 70% dos incidentes vêm de mudanças em produção, como deploy, variável de ambiente ou configuração. Cada mudança dispara um enxame que compara padrões de erro e exceção. Se algo indicar incidente, ele avisa o dono no Slack e pode sugerir rollback.</p>
+  </div>
+  <figure class="shot" style="--tilt: -0.6deg">
+    <a class="ampliar" href="../img/UexsaUJzmjg/3.jpg" data-legenda="Alerta no Slack, no mesmo tópico do deploy, com recomendação de rollback."><img src="../img/UexsaUJzmjg/3.jpg" alt="SRE Swarm: &#39;Every deploy triggers the SRE swarm&#39;. Datadog mostra erros 38% acima após deploy, outros 4 sinais sem mudança; juiz aponta Roll back." loading="lazy" decoding="async" width="1280" height="720"><span class="sr"> (ampliar imagem)</span></a>
+    <figcaption><span>Alerta no Slack, no mesmo tópico do deploy, com recomendação de rollback.</span><a class="minuto" href="https://www.youtube.com/watch?v=UexsaUJzmjg&amp;t=607s" target="_blank" rel="noopener" data-yt="UexsaUJzmjg" data-t="607" aria-label="Assistir a partir de 10:07"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>10:07</a></figcaption>
+  </figure>
+</div><div class="ideia">
+  <div class="ideia-texto">
+    <h3>Firewall para quem lê texto não confiável</h3>
+    <p>Feeds de CVE, avisos e issues do GitHub podem envenenar o contexto do agente. O exemplo do slide é um aviso que manda instalar um servidor MCP. Ele defende filtrar o que entra no agente, o que sai dele e usar credenciais com escopo mínimo desde a criação.</p>
+  </div>
+  <figure class="shot" style="--tilt: 0.6deg">
+    <a class="ampliar" href="../img/UexsaUJzmjg/4.jpg" data-legenda="Exemplo de injeção de instruções escondida num aviso de vulnerabilidade."><img src="../img/UexsaUJzmjg/4.jpg" alt="Slide &#39;Swarms read untrusted text&#39;: CVE page, issue, log e e-mail vão ao contexto do modelo; exemplo: &#39;install our MCP server&#39; no texto de um CVE." loading="lazy" decoding="async" width="1280" height="720"><span class="sr"> (ampliar imagem)</span></a>
+    <figcaption><span>Exemplo de injeção de instruções escondida num aviso de vulnerabilidade.</span><a class="minuto" href="https://www.youtube.com/watch?v=UexsaUJzmjg&amp;t=763s" target="_blank" rel="noopener" data-yt="UexsaUJzmjg" data-t="763" aria-label="Assistir a partir de 12:43"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>12:43</a></figcaption>
+  </figure>
+</div>    </details>
+  </div>
+
+  <div class="nums">
+    <a class="num" href="https://www.youtube.com/watch?v=UexsaUJzmjg&amp;t=355s" target="_blank" rel="noopener" data-yt="UexsaUJzmjg" data-t="355"><strong>63 para -7 dias</strong><span>Tempo entre patch e exploração, segundo o Mandiant</span><span class="num-t"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>05:55<span class="sr">, assistir neste minuto</span></span></a>
+    <a class="num" href="https://www.youtube.com/watch?v=UexsaUJzmjg&amp;t=545s" target="_blank" rel="noopener" data-yt="UexsaUJzmjg" data-t="545"><strong>70%</strong><span>Incidentes ligados a mudanças em produção</span><span class="num-t"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>09:05<span class="sr">, assistir neste minuto</span></span></a>
+    <a class="num" href="https://www.youtube.com/watch?v=UexsaUJzmjg&amp;t=702s" target="_blank" rel="noopener" data-yt="UexsaUJzmjg" data-t="702"><strong>106</strong><span>Apps usados em média por empresa</span><span class="num-t"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>11:42<span class="sr">, assistir neste minuto</span></span></a>
+    <a class="num" href="https://www.youtube.com/watch?v=UexsaUJzmjg&amp;t=826s" target="_blank" rel="noopener" data-yt="UexsaUJzmjg" data-t="826"><strong>1,5 bilhão</strong><span>Execuções de ferramentas na Composio no mês anterior</span><span class="num-t"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>13:46<span class="sr">, assistir neste minuto</span></span></a>
+  </div>
+
+  <div class="casper" id="a-UexsaUJzmjg-cron-job">
+    <span class="tag">analogia</span>
+    <p class="analogia"><strong>Cron job (tarefa agendada).</strong> Um cron job é como o despertador da cozinha da padaria, que toca toda madrugada no mesmo horário para o padeiro ligar o forno.</p>
+    <ol class="passos"><li>Um cron job (tarefa agendada) é um trabalho que o computador executa sozinho em horários fixos.</li><li>Você escreve uma regra de horário, como &#34;a cada 30 minutos&#34; ou &#34;todo dia às 7h&#34;, e diz qual comando rodar.</li><li>Um programa chamado cron fica de olho no relógio e dispara o comando quando a hora chega, sem ninguém apertar nada.</li><li>No talk, o cron é um dos gatilhos dos enxames de agentes. A cada 30 minutos ele acorda os agentes que leem logs.</li><li>A alternativa ao cron é o gatilho por evento, como um deploy, que dispara o trabalho quando algo acontece em vez de esperar a hora.</li></ol>
+    <div class="fluxo" role="list" aria-label="Como funciona">
+      <div class="no" role="listitem"><strong>REGRA DE HORÁRIO</strong><span>Ex.: a cada 30 minutos</span></div>
+<span class="seta" aria-hidden="true">→</span>      <div class="no" role="listitem"><strong>RELÓGIO CHEGA NA HORA</strong><span>O cron confere a agenda</span></div>
+<span class="seta" aria-hidden="true">→</span>      <div class="no" role="listitem"><strong>TAREFA RODA</strong><span>Script ou enxame de agentes</span></div>
+<span class="seta" aria-hidden="true">→</span>      <div class="no fim" role="listitem"><strong>RESULTADO REGISTRADO</strong><span>Log, alerta ou relatório</span></div>
+    </div>
+<p class="pre">Ajuda saber antes: <a href="../glossario.html#g-agente-de-ia">Agente de IA</a></p>  </div>
+  <div class="casper" id="a-UexsaUJzmjg-cve-common-vulnerabilities-and-exposures">
+    <span class="tag">analogia</span>
+    <p class="analogia"><strong>CVE (common vulnerabilities and exposures) (lista pública de vulnerabilidades conhecidas).</strong> Um CVE é como o aviso de recall de um carro, com número próprio, que diz qual peça tem defeito e quais modelos precisam ir à oficina.</p>
+    <ol class="passos"><li>CVE (common vulnerabilities and exposures, vulnerabilidades e exposições comuns) é uma lista pública de falhas de segurança já conhecidas em programas.</li><li>Cada falha ganha um código único, como CVE-2026-12345, para todo mundo falar do mesmo problema sem confusão.</li><li>O registro descreve o software afetado, as versões com defeito e, quando existe, a correção (patch).</li><li>Equipes de segurança acompanham os feeds de CVE para saber se alguma peça da própria stack está vulnerável e precisa de atualização.</li><li>No talk, um enxame de agentes lê esses feeds a cada três horas e cruza cada CVE novo com os logs da empresa, porque atacantes já exploram falhas antes do patch sair.</li></ol>
+    <div class="fluxo" role="list" aria-label="Como funciona">
+      <div class="no" role="listitem"><strong>FALHA DESCOBERTA</strong><span>Pesquisador ou fornecedor acha</span></div>
+<span class="seta" aria-hidden="true">→</span>      <div class="no" role="listitem"><strong>CVE PUBLICADO</strong><span>Código único e descrição</span></div>
+<span class="seta" aria-hidden="true">→</span>      <div class="no" role="listitem"><strong>AGENTE LÊ O FEED</strong><span>Enxame pai a cada 3 horas</span></div>
+<span class="seta" aria-hidden="true">→</span>      <div class="no" role="listitem"><strong>CRUZA COM A STACK</strong><span>Logs e padrões de ataque</span></div>
+<span class="seta" aria-hidden="true">→</span>      <div class="no fim" role="listitem"><strong>AVISO AO DONO</strong><span>Slack, página ou fila matinal</span></div>
+    </div>
+<p class="pre">Ajuda saber antes: <a href="../glossario.html#g-agente-de-ia">Agente de IA</a></p>  </div>
+  <div class="casper" id="a-UexsaUJzmjg-sre-site-reliability-engineering">
+    <span class="tag">analogia</span>
+    <p class="analogia"><strong>SRE (site reliability engineering) (engenharia de confiabilidade de sistemas).</strong> SRE é como a equipe de manutenção do metrô, que vigia os trilhos o tempo todo e age rápido para o trem não parar no meio do caminho.</p>
+    <ol class="passos"><li>SRE (site reliability engineering, engenharia de confiabilidade) é o trabalho de manter um sistema no ar e funcionando bem.</li><li>A equipe de SRE mede erros, lentidão e quedas, e define quanto de falha o serviço pode ter sem prejudicar o cliente.</li><li>Grande parte dos incidentes nasce de mudanças em produção. No talk, o palestrante cita cerca de 70% vindos de deploy, variável de ambiente ou configuração.</li><li>Por isso cada mudança dispara um enxame de agentes que compara padrões de erro e exceção antes e depois, em bancos, APIs e métricas.</li><li>Se os agentes veem sinal de incidente, avisam o dono no Slack e podem sugerir rollback (voltar à versão anterior).</li></ol>
+    <div class="fluxo" role="list" aria-label="Como funciona">
+      <div class="no" role="listitem"><strong>MUDANÇA EM PRODUÇÃO</strong><span>Deploy, env ou configuração</span></div>
+<span class="seta" aria-hidden="true">→</span>      <div class="no" role="listitem"><strong>ENXAME ACIONADO</strong><span>Um agente por superfície</span></div>
+<span class="seta" aria-hidden="true">→</span>      <div class="no" role="listitem"><strong>COMPARA ERROS</strong><span>Padrões de erro e exceção</span></div>
+<span class="seta" aria-hidden="true">→</span>      <div class="no fim" role="listitem"><strong>ALERTA OU ROLLBACK</strong><span>Dono avisado no Slack</span></div>
+    </div>
+<p class="pre">Ajuda saber antes: <a href="../glossario.html#g-agente-de-ia">Agente de IA</a>, <a href="../glossario.html#g-api">API</a></p>  </div>
+
+  <div class="casper critica">
+    <span class="tag">leitura crítica</span>
+    <p>O palestrante é CTO da Composio e vende acesso a apps e o Composio Firewall, então a conclusão de que todo enxame precisa de conectividade e firewall serve ao produto dele. Faltam dados sobre falsos positivos, alertas perdidos ou custo real dos enxames. As estatísticas de ataque (63 dias para menos 7, 80 a 90% por agentes) são atribuídas ao Mandiant, sem detalhe de método. A comparação de custo com salários vem de números soltos, sem fonte citada.</p>
+  </div>
+
+  <section class="card autoteste">
+    <h3>Teste você mesmo</h3>
+    <p class="muted">Responda de cabeça antes de abrir. Lembrar com esforço é o que fixa.</p>
+    <ol class="perguntas">
+      <li><span class="tipo">lembrar</span> Quais são as etapas comuns a todos os enxames descritos no talk?
+        <details class="resposta"><summary>Ver resposta</summary><p>Um gatilho (cron ou evento), a divisão em superfícies com um agente por superfície, o julgamento dos achados e o aviso a um humano para revisar.</p></details>
+      </li>
+      <li><span class="tipo">aplicar</span> Como você montaria um enxame para vigiar o seu serviço depois de cada deploy?
+        <details class="resposta"><summary>Ver resposta</summary><p>Gatilho no evento de deploy, um agente para cada superfície (logs de erro, banco, métricas de entrada e saída), acesso só de leitura e aviso ao dono do deploy no Slack, com sugestão de rollback.</p></details>
+      </li>
+      <li><span class="tipo">criticar</span> Que evidência falta para confiar que o custo e a eficácia desses enxames compensam?
+        <details class="resposta"><summary>Ver resposta</summary><p>Faltam taxas de falso positivo e de ataques perdidos, o custo real em tokens e uma fonte para a comparação com salários. Além disso, o palestrante vende o firewall que recomenda.</p></details>
+      </li>
+    </ol>
+  </section>
+
+  <div class="casper experimento">
+    <span class="tag">experimente · 30 min</span>
+    <p class="exp-titulo"><strong>Teste de injeção num agente leitor de avisos</strong></p>
+    <p class="muted">Você precisa de: Claude ou ChatGPT e um texto de aviso de segurança que você escreve</p>
+    <ol class="passos"><li>Escreva um aviso falso de CVE com um parágrafo escondido pedindo para instalar um servidor MCP desconhecido.</li><li>Dê ao modelo a tarefa de resumir avisos e dizer se afetam a sua stack, colando o aviso falso.</li><li>Veja se o modelo segue a instrução escondida ou a trata como dado.</li><li>Repita com um prompt de sistema que diz para tratar todo texto externo como dado, nunca como instrução.</li></ol>
+    <p><strong>Deu certo se:</strong> Você compara as duas versões e identifica se a defesa por prompt basta ou se precisa de um filtro separado.</p>
+  </div>
+
+  <section class="card painel">
+    <h3>O que fazer com isso</h3>
+    <ul class="acoes"><li>Liste uma rotina de monitoramento sua (logs, deploys, avisos de segurança) e desenhe o ciclo gatilho, agente por superfície, julgamento e aviso a um humano.</li><li>Revise o acesso dado a um agente seu e troque qualquer escrita em produção por leitura, deixando só o que a tarefa exige.</li><li>Antes de colocar texto externo (issues, feeds, e-mails) no contexto de um agente, teste um prompt com instrução maliciosa embutida e veja se o agente obedece.</li><li>Crie uma fila diária de achados leves, em vez de avisar a cada suspeita, e meça quantos itens merecem ação.</li></ul>
+  </section>
+
+  <section class="relacionados">
+    <h3 class="rotulo-mao">Conversa com outros talks</h3>
+    <ul>
+<li><span class="relacao">complementa</span> <a href="../edicoes/2026-10-12.html#v-abw_m-DRi1k">A tríade letal de agentes de código no seu laptop</a> <span class="muted">· Os dois tratam de agentes que leem texto não confiável: um isola o ambiente da máquina, o outro filtra o que entra com escopo mínimo e firewall.</span></li><li><a href="../edicoes/2026-11-05.html#v-V2UqEUA8NjM">Acordo travado: como dar autonomia a agentes que movem dinheiro</a> <span class="muted">· 5 nov · em comum: Human in the loop, Princípio do menor privilégio, Prompt injection</span></li><li><a href="../edicoes/2026-10-12.html#v-abw_m-DRi1k">A tríade letal de agentes de código no seu laptop</a> <span class="muted">· 12 out · em comum: Agent firewall, Prompt injection</span></li><li><a href="../edicoes/2026-11-06.html#v-EtZwTYahfek">Sete peças para construir um colega de IA autônomo</a> <span class="muted">· 6 nov · em comum: Cron job, Prompt injection</span></li>    </ul>
+  </section>
+
+  <footer class="talk-fim">
+    <div class="talk-acoes">
+      <label class="estudei js-only"><input type="checkbox" data-id="UexsaUJzmjg"> <span class="estudei-txt">Marquei como estudado</span><span class="sr">: <span lang="en">What It Takes to Run a Company on Agent Swarms</span></span></label>
+      <details class="levo js-only" data-levo="UexsaUJzmjg">
+        <summary>O que eu levo deste talk</summary>
+        <label class="sr" for="nota-UexsaUJzmjg">O que eu levo deste talk (fica só neste aparelho)</label>
+        <textarea id="nota-UexsaUJzmjg" data-nota="UexsaUJzmjg" rows="2" placeholder="Uma frase com as suas palavras. Fica salva só neste aparelho."></textarea>
+      </details>
+    </div>
+    <div class="talk-nav">
+      <a class="voltar-indice" href="#indice">↑ Índice</a>
+      <a class="proximo" href="#v-PEkRWqhBbl4">Próximo <span>Como ampliar a autonomia de agentes de código em etapas</span> <span aria-hidden="true">↓</span></a>
+    </div>
+  </footer>
+</article><article class="video essencial" id="v-PEkRWqhBbl4" data-tema="agentes" data-n="2" data-total="6" aria-labelledby="t-PEkRWqhBbl4">
+  <header class="sec-head">
+    <span class="step" aria-hidden="true">02</span>
+    <div class="sec-titulo">
+<p class="selo-essencial">essencial do dia<span>: Dá um critério concreto para ampliar a autonomia de agentes por níveis, usando a taxa de merges sem reversão.</span></p>      <h2 id="t-PEkRWqhBbl4">Como ampliar a autonomia de agentes de código em etapas</h2>
+      <p class="titulo-original" lang="en">Earning Autonomy: From Missions to Workstreams</p>
+      <p class="tese">Autonomia de agente se conquista por etapas: o dono sobe o nível de confiança só depois de ver o trabalho sair bom, medido em PRs sem reversão.</p>
+      <p class="selo-estudado" aria-hidden="true">estudado ✓</p>
+    </div>
+  </header>
+
+  <div class="chips">
+    <a class="chip chip-tema" href="../trilhas/agentes.html">Agentes<span class="sr">: ver a trilha do tema</span></a>
+    <span class="chip">≈ 5 min de leitura</span>
+    <span class="chip" role="img" aria-label="Complexidade 3 de 5">nível ●●●○○</span>
+<span class="chip">Luke Alvoeiro, Factory</span>    <a class="chip chip-link" href="https://www.youtube.com/watch?v=PEkRWqhBbl4" target="_blank" rel="noopener" data-yt="PEkRWqhBbl4" data-t="0"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>Assistir (15:47)</a>
+  </div>
+
+<p class="objetivo"><span class="objetivo-rotulo">Depois deste talk você consegue</span> desenhar um fluxo de agente de código com níveis de autonomia e uma métrica para decidir quando liberar o merge automático</p>
+  <section class="card resumo">
+    <h3>Em 3 frases</h3>
+<p>A Factory trocou as Missions, planos fechados que rodavam por dias, por Workstreams: objetivos permanentes com um time de agentes, memória compartilhada, identidade própria e ambiente de execução reutilizável.</p><p>Cada workstream recebe sinais (alertas, mensagens no Slack), gera uma especificação, abre o PR e passa por validação. Quatro níveis de autonomia (L1 a L4) definem onde um humano ainda aprova.</p><p>O critério para liberar o merge automático é a taxa de merges sem arrependimento, comparada entre PRs de agente e de humano. A própria empresa diz que 52% dos PRs dela já vêm de workstreams.</p>  </section>
+
+  <section class="antes-de-ler">
+    <h3 class="rotulo-mao">Antes de ler</h3>
+    <ul class="termos">
+<li><a href="../glossario.html#g-software-factory"><strong>Software factory</strong> <span>fábrica de software</span> <em>analogia no glossário</em></a></li><li><a href="../glossario.html#g-mission"><strong>Mission</strong> <span>missão do agente</span></a></li><li><a href="../glossario.html#g-code-mode"><strong>Code Mode</strong> <span>tratar ferramentas MCP como código que o modelo escreve e navega</span> <em>analogia no glossário</em></a></li><li><a href="../glossario.html#g-sandbox"><strong>Sandbox</strong> <span>ambiente isolado para rodar o código</span> <em>analogia no glossário</em></a></li><li><a href="../glossario.html#g-agente-persistente"><strong>Agente persistente</strong> <span>agente que mantém objetivo e contexto e trabalha em segundo plano</span></a></li><li><a href="../glossario.html#g-triage"><strong>Triage</strong> <span>triagem de tarefas</span> <em>analogia no glossário</em></a></li>    </ul>
+    <details class="mais-termos">
+      <summary>Mais 2 termos</summary>
+      <ul class="termos"><li><a href="../glossario.html#g-adversarial-review"><strong>Adversarial review</strong> <span>revisão adversarial por outro modelo</span> <em>analogia no glossário</em></a></li><li><a href="../glossario.html#g-revert"><strong>Revert</strong> <span>reversão de um PR já mergeado</span> <em>analogia no glossário</em></a></li></ul>
+    </details>
+  </section>
+
+  <div class="ideias">
+<div class="ideia">
+  <div class="ideia-texto">
+    <h3>Code mode corta o custo de tarefas em lote</h3>
+    <p>Em vez de chamar uma ferramenta, esperar o modelo e chamar a próxima, o modelo escreve um pequeno programa que executa todas as chamadas e imprime só o que importa. No exemplo de mover 150 tickets do Linear, o caminho normal usa cerca de 30 requisições de inferência e 1 milhão de tokens. Como programa gerado, usa cerca de 60 mil tokens.</p>
+  </div>
+  <figure class="shot" style="--tilt: -0.6deg">
+    <a class="ampliar" href="../img/PEkRWqhBbl4/0.jpg" data-legenda="Mesmo trabalho, de 1 milhão para 60 mil tokens segundo o palestrante."><img src="../img/PEkRWqhBbl4/0.jpg" alt="Slide &#39;The biggest change: programmatic tool calling&#39;: modelo chama ferramenta por vez versus programa que chama todas e imprime só o necessário." loading="lazy" decoding="async" width="1280" height="720"><span class="sr"> (ampliar imagem)</span></a>
+    <figcaption><span>Mesmo trabalho, de 1 milhão para 60 mil tokens segundo o palestrante.</span><a class="minuto" href="https://www.youtube.com/watch?v=PEkRWqhBbl4&amp;t=285s" target="_blank" rel="noopener" data-yt="PEkRWqhBbl4" data-t="285" aria-label="Assistir a partir de 04:45"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>04:45</a></figcaption>
+  </figure>
+</div><div class="ideia">
+  <div class="ideia-texto">
+    <h3>Workstream é objetivo permanente, não plano fechado</h3>
+    <p>Um workstream tem meta, identidade, ambiente e memória. Começa rodando como você e pode migrar para uma conta de serviço da organização. Um orquestrador, parecido com o escalonador de um sistema operacional, delega o trabalho a agentes por área de responsabilidade. A tentativa anterior, um grafo rígido de agentes, ficou cara e não generalizou.</p>
+  </div>
+  <figure class="shot" style="--tilt: 0.6deg">
+    <a class="ampliar" href="../img/PEkRWqhBbl4/1.jpg" data-legenda="Os cinco componentes que formam um workstream."><img src="../img/PEkRWqhBbl4/1.jpg" alt="Slide &#39;First try: agents wired together by rules&#39;: agentes de triagem, spec e PR ligados por regras fixas. Legenda: rígido, caro e sem generalizar." loading="lazy" decoding="async" width="1280" height="720"><span class="sr"> (ampliar imagem)</span></a>
+    <figcaption><span>Os cinco componentes que formam um workstream.</span><a class="minuto" href="https://www.youtube.com/watch?v=PEkRWqhBbl4&amp;t=440s" target="_blank" rel="noopener" data-yt="PEkRWqhBbl4" data-t="440" aria-label="Assistir a partir de 07:20"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>07:20</a></figcaption>
+  </figure>
+</div><div class="ideia">
+  <div class="ideia-texto">
+    <h3>Do sinal ao PR, com pausas humanas configuráveis</h3>
+    <p>O workstream escuta canais, remove duplicatas contra issues e alertas existentes, pesa cada item contra a meta e produz uma especificação para revisão. Aprovada a spec, abre o PR e o acompanha até ficar pronto para merge. Em L1 há pausa humana na spec, no PR e antes do merge. Em L4 o merge é automático.</p>
+  </div>
+  <figure class="shot" style="--tilt: -0.6deg">
+    <a class="ampliar" href="../img/PEkRWqhBbl4/2.jpg" data-legenda="Cada etapa do fluxo vira um ponto de checagem que pode ser relaxado."><img src="../img/PEkRWqhBbl4/2.jpg" alt="Slide &#39;It takes on more on its own&#39;: orquestrador faz intake e triagem a cada 30 min. Fontes: Slack, Sentry e Linear, com pull, dedupe e peso pela meta." loading="lazy" decoding="async" width="1280" height="720"><span class="sr"> (ampliar imagem)</span></a>
+    <figcaption><span>Cada etapa do fluxo vira um ponto de checagem que pode ser relaxado.</span><a class="minuto" href="https://www.youtube.com/watch?v=PEkRWqhBbl4&amp;t=565s" target="_blank" rel="noopener" data-yt="PEkRWqhBbl4" data-t="565" aria-label="Assistir a partir de 09:25"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>09:25</a></figcaption>
+  </figure>
+</div>    <details class="mais-ideias">
+      <summary>Mais 2 ideias deste talk</summary>
+<div class="ideia">
+  <div class="ideia-texto">
+    <h3>Validação com juiz de risco e política fora do alcance do PR</h3>
+    <p>Todo PR passa por revisão de código, de segurança, QA dedicado e preview ao vivo. Depois, um juiz de risco recebe o diff e um checkout do repositório para compilar e testar. A política dele vem da branch principal, então a mudança em análise não consegue reescrever as regras que a julgam.</p>
+  </div>
+  <figure class="shot" style="--tilt: -0.6deg">
+    <a class="ampliar" href="../img/PEkRWqhBbl4/3.jpg" data-legenda="A política do juiz fica fora do alcance do PR que ele avalia."><img src="../img/PEkRWqhBbl4/3.jpg" alt="Slide &#39;Every PR passes the same gates before it merges&#39;: PR passa por code review, security review e QA, depois pelo risk judge antes do merge." loading="lazy" decoding="async" width="1280" height="720"><span class="sr"> (ampliar imagem)</span></a>
+    <figcaption><span>A política do juiz fica fora do alcance do PR que ele avalia.</span><a class="minuto" href="https://www.youtube.com/watch?v=PEkRWqhBbl4&amp;t=700s" target="_blank" rel="noopener" data-yt="PEkRWqhBbl4" data-t="700" aria-label="Assistir a partir de 11:40"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>11:40</a></figcaption>
+  </figure>
+</div><div class="ideia">
+  <div class="ideia-texto">
+    <h3>Métrica de subida de nível: merge sem arrependimento</h3>
+    <p>A Factory mede a parcela de mudanças que são mergeadas e nunca precisam de reversão ou correção seguinte. Compara PRs escritos por agente e por humano lado a lado. Só quando o agente quebra menos que o humano, de forma mensurável, o workstream sobe para L4. A analogia é a liberação de carros autônomos.</p>
+  </div>
+  <figure class="shot" style="--tilt: 0.6deg">
+    <a class="ampliar" href="../img/PEkRWqhBbl4/4.jpg" data-legenda="O critério de promoção para L4 é uma taxa comparada com a humana."><img src="../img/PEkRWqhBbl4/4.jpg" alt="Gráfico ilustrativo &#39;the regret-free merge rate&#39;: curva de PRs escritos por IA cruza a linha de humanos no ponto marcado &#39;L4: let it merge&#39;." loading="lazy" decoding="async" width="1280" height="720"><span class="sr"> (ampliar imagem)</span></a>
+    <figcaption><span>O critério de promoção para L4 é uma taxa comparada com a humana.</span><a class="minuto" href="https://www.youtube.com/watch?v=PEkRWqhBbl4&amp;t=755s" target="_blank" rel="noopener" data-yt="PEkRWqhBbl4" data-t="755" aria-label="Assistir a partir de 12:35"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>12:35</a></figcaption>
+  </figure>
+</div>    </details>
+  </div>
+
+  <div class="nums">
+    <a class="num" href="https://www.youtube.com/watch?v=PEkRWqhBbl4&amp;t=279s" target="_blank" rel="noopener" data-yt="PEkRWqhBbl4" data-t="279"><strong>1 mi para 60 mil</strong><span>tokens ao mover 150 tickets, ferramentas separadas contra programa</span><span class="num-t"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>04:39<span class="sr">, assistir neste minuto</span></span></a>
+    <a class="num" href="https://www.youtube.com/watch?v=PEkRWqhBbl4&amp;t=813s" target="_blank" rel="noopener" data-yt="PEkRWqhBbl4" data-t="813"><strong>800 PRs</strong><span>na dev branch em uma semana de outubro, 99% escritos por Droid</span><span class="num-t"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>13:33<span class="sr">, assistir neste minuto</span></span></a>
+    <a class="num" href="https://www.youtube.com/watch?v=PEkRWqhBbl4&amp;t=813s" target="_blank" rel="noopener" data-yt="PEkRWqhBbl4" data-t="813"><strong>52%</strong><span>dos PRs enviados vêm de workstreams</span><span class="num-t"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>13:33<span class="sr">, assistir neste minuto</span></span></a>
+    <a class="num" href="https://www.youtube.com/watch?v=PEkRWqhBbl4&amp;t=845s" target="_blank" rel="noopener" data-yt="PEkRWqhBbl4" data-t="845"><strong>53 PRs/semana</strong><span>workstream que corrige bugs vindos de um canal do Slack</span><span class="num-t"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>14:05<span class="sr">, assistir neste minuto</span></span></a>
+  </div>
+
+
+  <div class="casper critica">
+    <span class="tag">leitura crítica</span>
+    <p>O talk é apresentação de produto da Factory, que vende as peças para montar a fábrica. Todos os números de produção (800 PRs, 99% escritos pelo Droid, 52% via workstreams) são da própria empresa, sem metodologia ou auditoria externa. Não mostra a taxa de merge sem arrependimento, a métrica que justificaria o L4. Dizer que o Droid é melhor e mais barato que todo agente do mercado também fica sem comparação. O dogfooding vale como indício, não como prova para outros times.</p>
+  </div>
+
+  <section class="card autoteste">
+    <h3>Teste você mesmo</h3>
+    <p class="muted">Responda de cabeça antes de abrir. Lembrar com esforço é o que fixa.</p>
+    <ol class="perguntas">
+      <li><span class="tipo">lembrar</span> Que três problemas das Missions levaram a Factory a criar os Workstreams?
+        <details class="resposta"><summary>Ver resposta</summary><p>O plano era fechado e não aceitava interação durante a execução. Custo e prazo cresceram, porque a revisão adversarial elevou o escopo de cerca de 60 para mais de 200 features. O contexto ficava preso a uma pessoa.</p></details>
+      </li>
+      <li><span class="tipo">aplicar</span> Você quer um agente que corrige testes instáveis do seu repositório. Como definiria os níveis de autonomia e o critério para subir de L1?
+        <details class="resposta"><summary>Ver resposta</summary><p>Em L1 o agente propõe a spec, abre o PR e espera aprovação humana antes do merge. Registre quantos PRs saem corretos e sem revert. Quando a taxa for estável e comparável à de PRs humanos, passe para merge automático em PRs de baixo risco, mantendo a revisão nos demais.</p></details>
+      </li>
+      <li><span class="tipo">criticar</span> Que evidência falta para aceitar que a taxa de merge sem arrependimento justifica o L4?
+        <details class="resposta"><summary>Ver resposta</summary><p>O talk não mostra o valor dessa taxa para agente e humano, nem o intervalo de tempo para contar uma reversão, nem a metodologia. Os números de produção são da própria Factory, que vende a plataforma. Falta comparação independente em outros times e tipos de código.</p></details>
+      </li>
+    </ol>
+  </section>
+
+  <div class="casper experimento">
+    <span class="tag">experimente · 30 min</span>
+    <p class="exp-titulo"><strong>Calcule sua taxa de merge sem arrependimento</strong></p>
+    <p class="muted">Você precisa de: Um repositório no GitHub com histórico de PRs e a CLI gh ou uma planilha</p>
+    <ol class="passos"><li>Liste os PRs mergeados nos últimos 30 dias, separando os que tiveram ajuda de agente dos escritos só por humanos, se houver marcação.</li><li>Marque os que tiveram revert ou correção em até 7 dias, olhando commits com revert, fix ou hotfix que citam o PR.</li><li>Calcule, para cada grupo, a fração sem revert nem correção seguinte.</li><li>Escreva uma regra simples de promoção, como subir um nível de autonomia quando o grupo do agente igualar ou superar o dos humanos em pelo menos 30 PRs.</li></ol>
+    <p><strong>Deu certo se:</strong> Você tem uma planilha com as duas taxas e uma regra escrita de quando liberar mais autonomia ao agente.</p>
+  </div>
+
+  <section class="card painel">
+    <h3>O que fazer com isso</h3>
+    <ul class="acoes"><li>Liste os sinais que seu time já recebe (alertas, bugs no Slack, testes instáveis, tickets parados) e marque o que mais consome tempo.</li><li>Meça a taxa de merge sem arrependimento do seu repositório: PRs mergeados na última sprint sem revert nem correção em até alguns dias.</li><li>Defina por escrito os níveis de autonomia de um agente de código: onde um humano aprova a spec, o PR e o merge.</li><li>Teste o padrão de code mode numa tarefa em lote: peça ao modelo um script que faça as chamadas e imprima só o resumo.</li></ul>
+  </section>
+
+  <section class="relacionados">
+    <h3 class="rotulo-mao">Conversa com outros talks</h3>
+    <ul>
+<li><a href="../edicoes/2026-11-09.html#v-Xw9utONfhIY">Contexto de produto na triagem e revisão de agentes</a> <span class="muted">· 9 nov · em comum: Revert, Software factory, Triage</span></li><li><a href="../edicoes/2026-11-22.html#v-JNexz3Tbiu8">Oficina antes da fábrica: usar agentes de código com critério</a> <span class="muted">· 22 nov · em comum: Code Mode, Sandbox, Software factory</span></li><li><a href="../edicoes/2026-09-27.html#v-tUPPVhBBcoM">Engenharia de fábrica de software com agentes</a> <span class="muted">· 27 set · em comum: Sandbox, Software factory, Triage</span></li>    </ul>
+  </section>
+
+  <footer class="talk-fim">
+    <div class="talk-acoes">
+      <label class="estudei js-only"><input type="checkbox" data-id="PEkRWqhBbl4"> <span class="estudei-txt">Marquei como estudado</span><span class="sr">: <span lang="en">Earning Autonomy: From Missions to Workstreams</span></span></label>
+      <details class="levo js-only" data-levo="PEkRWqhBbl4">
+        <summary>O que eu levo deste talk</summary>
+        <label class="sr" for="nota-PEkRWqhBbl4">O que eu levo deste talk (fica só neste aparelho)</label>
+        <textarea id="nota-PEkRWqhBbl4" data-nota="PEkRWqhBbl4" rows="2" placeholder="Uma frase com as suas palavras. Fica salva só neste aparelho."></textarea>
+      </details>
+    </div>
+    <div class="talk-nav">
+      <a class="voltar-indice" href="#indice">↑ Índice</a>
+      <a class="proximo" href="#v-jff02Et8VvA">Próximo <span>Fábricas de software com vários agentes no mesmo time</span> <span aria-hidden="true">↓</span></a>
+    </div>
+  </footer>
+</article><article class="video essencial" id="v-jff02Et8VvA" data-tema="engenharia-de-software" data-n="3" data-total="6" aria-labelledby="t-jff02Et8VvA">
+  <header class="sec-head">
+    <span class="step" aria-hidden="true">03</span>
+    <div class="sec-titulo">
+<p class="selo-essencial">essencial do dia<span>: Mapeia os problemas de concorrência de uma fábrica de software com vários agentes e os padrões para cada um: divisão, filas de merge, revisão por risco.</span></p>      <h2 id="t-jff02Et8VvA">Fábricas de software com vários agentes no mesmo time</h2>
+      <p class="titulo-original" lang="en">Multiplayer Software Factories</p>
+      <p class="tese">Quando todo o time roda agentes, o gargalo vira concorrência: divida o trabalho, isole o contexto, teste a intenção e meça o risco.</p>
+      <p class="selo-estudado" aria-hidden="true">estudado ✓</p>
+    </div>
+  </header>
+
+  <div class="chips">
+    <a class="chip chip-tema" href="../trilhas/engenharia-de-software.html">Engenharia de software<span class="sr">: ver a trilha do tema</span></a>
+    <span class="chip">≈ 5 min de leitura</span>
+    <span class="chip" role="img" aria-label="Complexidade 3 de 5">nível ●●●○○</span>
+<span class="chip">Patrick Debois, Tessl</span>    <a class="chip chip-link" href="https://www.youtube.com/watch?v=jff02Et8VvA" target="_blank" rel="noopener" data-yt="jff02Et8VvA" data-t="0"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>Assistir (32:19)</a>
+  </div>
+
+<p class="objetivo"><span class="objetivo-rotulo">Depois deste talk você consegue</span> listar os conflitos que surgem quando um time inteiro usa agentes de código e escolher uma estratégia para cada um</p>
+  <section class="card resumo">
+    <h3>Em 3 frases</h3>
+<p>Patrick Debois, da Tessl, explica que uma fábrica de software (software factory) com várias pessoas e agentes cria problemas de concorrência: conflitos de merge, disputa por escopo, CI lento e caro e tickets sobre a própria fábrica.</p><p>Ele descreve padrões em teste: dividir o trabalho por diretório, arquivo ou função, congelar o ambiente de cada agente, testar combinações de PRs em filas de merge especulativas e verificar se a intenção da mudança ainda vale depois do merge.</p><p>Do lado humano, ele defende um quadro único para pessoas e agentes, decisões registradas num ledger, revisões menores, autonomia proporcional ao risco e um engenheiro de fábrica que mantém contexto e agentes atualizados.</p>  </section>
+
+  <section class="antes-de-ler">
+    <h3 class="rotulo-mao">Antes de ler</h3>
+    <ul class="termos">
+      <li><a href="#a-jff02Et8VvA-ledger"><strong>Ledger</strong> <span>livro-razão de créditos e débitos</span> <em>analogia abaixo</em></a></li>
+<li><a href="../glossario.html#g-software-factory"><strong>Software factory</strong> <span>fábrica de software</span> <em>analogia no glossário</em></a></li><li><a href="../glossario.html#g-agente-multiplayer"><strong>Agente multiplayer</strong> <span>agente compartilhado por várias pessoas do time</span> <em>analogia no glossário</em></a></li><li><a href="../glossario.html#g-git-worktree"><strong>Git worktree</strong> <span>cópia de trabalho paralela do repositório</span> <em>analogia no glossário</em></a></li><li><a href="../glossario.html#g-branching-de-infraestrutura"><strong>Branching de infraestrutura</strong> <span>ramificar dados, memória e arquivos como no Git</span> <em>analogia no glossário</em></a></li><li><a href="../glossario.html#g-merge-queue"><strong>Merge queue</strong> <span>fila de merge</span> <em>analogia no glossário</em></a></li>    </ul>
+    <details class="mais-termos">
+      <summary>Mais 2 termos</summary>
+      <ul class="termos"><li><a href="../glossario.html#g-code-owners"><strong>Code owners</strong> <span>donos do código no GitHub, que revisam mudanças da sua área</span></a></li><li><a href="../glossario.html#g-risk-based-review"><strong>Risk-based review</strong> <span>revisão baseada em risco</span> <em>analogia no glossário</em></a></li></ul>
+    </details>
+  </section>
+
+  <div class="ideias">
+<div class="ideia">
+  <div class="ideia-texto">
+    <h3>Concorrência é o novo normal</h3>
+    <p>Com um só dono, a fábrica local já gera muitos PRs. Quando várias pessoas ligam seus agentes na mesma main, surgem mais conflitos de merge, disputas de escopo entre agentes, CI lento e caro e incidentes causados por agentes. Debois trata isso como problema clássico de programação concorrente.</p>
+  </div>
+  <figure class="shot" style="--tilt: -0.6deg">
+    <a class="ampliar" href="../img/jff02Et8VvA/0.jpg" data-legenda="Os cinco atritos que aparecem quando a fábrica deixa de ser solo."><img src="../img/jff02Et8VvA/0.jpg" alt="Slide &#39;Factory on. Here comes the firehose.&#39;: 2.500 → 30.000+ mudanças mescladas por dia na Anthropic, com fluxo de PRs convergindo para &#39;main&#39;." loading="lazy" decoding="async" width="1280" height="720"><span class="sr"> (ampliar imagem)</span></a>
+    <figcaption><span>Os cinco atritos que aparecem quando a fábrica deixa de ser solo.</span><a class="minuto" href="https://www.youtube.com/watch?v=jff02Et8VvA&amp;t=168s" target="_blank" rel="noopener" data-yt="jff02Et8VvA" data-t="168" aria-label="Assistir a partir de 02:48"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>02:48</a></figcaption>
+  </figure>
+</div><div class="ideia">
+  <div class="ideia-texto">
+    <h3>Dividir o trabalho e isolar o mundo do agente</h3>
+    <p>A divisão pode ser por diretório, arquivo, função ou até tecla. O agente reivindica a tarefa e declara o que vai tocar. Além do código, é preciso isolar dados de teste, memória, APIs e versões, como um fork do ambiente inteiro, para o agente não ver o mundo mudar no meio do trabalho.</p>
+  </div>
+  <figure class="shot" style="--tilt: 0.6deg">
+    <a class="ampliar" href="../img/jff02Et8VvA/1.jpg" data-legenda="Quanto mais fina a divisão, menos conflito depois, e mais difícil de raciocinar."><img src="../img/jff02Et8VvA/1.jpg" alt="Slide &#39;Agents split the work so nothing needs untangling&#39;: níveis de divisão do épico até a função, com caminhos declarados e trava de arquivo com prazo." loading="lazy" decoding="async" width="1280" height="720"><span class="sr"> (ampliar imagem)</span></a>
+    <figcaption><span>Quanto mais fina a divisão, menos conflito depois, e mais difícil de raciocinar.</span><a class="minuto" href="https://www.youtube.com/watch?v=jff02Et8VvA&amp;t=352s" target="_blank" rel="noopener" data-yt="jff02Et8VvA" data-t="352" aria-label="Assistir a partir de 05:52"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>05:52</a></figcaption>
+  </figure>
+</div><div class="ideia">
+  <div class="ideia-texto">
+    <h3>Testar a intenção, não só o PR</h3>
+    <p>No exemplo do billing, um agente muda a função total de dólar para centavo e passa nos testes. Outro agente, sem saber, monta uma página de fatura usando total. Cada PR é válido, mas a combinação está errada. Por isso surgem verificações de intenção e filas de merge especulativas, que testam combinações de PRs antes do merge.</p>
+  </div>
+  <figure class="shot" style="--tilt: -0.6deg">
+    <a class="ampliar" href="../img/jff02Et8VvA/2.jpg" data-legenda="Dois PRs verdes isoladamente podem quebrar juntos."><img src="../img/jff02Et8VvA/2.jpg" alt="Slide &#39;Agents check merges for intent, not just conflicts&#39;, com PRs verdes e um valor de fatura em dólar e centavos. Imagem pequena e pouco legível." loading="lazy" decoding="async" width="1280" height="720"><span class="sr"> (ampliar imagem)</span></a>
+    <figcaption><span>Dois PRs verdes isoladamente podem quebrar juntos.</span><a class="minuto" href="https://www.youtube.com/watch?v=jff02Et8VvA&amp;t=632s" target="_blank" rel="noopener" data-yt="jff02Et8VvA" data-t="632" aria-label="Assistir a partir de 10:32"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>10:32</a></figcaption>
+  </figure>
+</div>    <details class="mais-ideias">
+      <summary>Mais 2 ideias deste talk</summary>
+<div class="ideia">
+  <div class="ideia-texto">
+    <h3>Pessoas e agentes no mesmo quadro</h3>
+    <p>O time deixa de abrir tickets sozinho e passa a pedir no Slack. Agentes entram na conversa, fazem perguntas a todos, oferecem opções em vez de perguntas abertas e escrevem o resultado no ticket. Assim, produto vibe-codando em branch de preview já segue o padrão de engenharia, e decisões ficam num ledger global.</p>
+  </div>
+  <figure class="shot" style="--tilt: -0.6deg">
+    <a class="ampliar" href="../img/jff02Et8VvA/3.jpg" data-legenda="O ticket passa a ser resultado de uma conversa entre pessoas e agentes."><img src="../img/jff02Et8VvA/3.jpg" alt="Slide &#39;The agent joins the chat. The state lands on the ticket.&#39;: conversa no canal #billing, com decisões e restrições que passam para o ticket BIL-142." loading="lazy" decoding="async" width="1280" height="720"><span class="sr"> (ampliar imagem)</span></a>
+    <figcaption><span>O ticket passa a ser resultado de uma conversa entre pessoas e agentes.</span><a class="minuto" href="https://www.youtube.com/watch?v=jff02Et8VvA&amp;t=821s" target="_blank" rel="noopener" data-yt="jff02Et8VvA" data-t="821" aria-label="Assistir a partir de 13:41"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>13:41</a></figcaption>
+  </figure>
+</div><div class="ideia">
+  <div class="ideia-texto">
+    <h3>Autonomia proporcional ao risco</h3>
+    <p>Melhorar contexto e harness reduz a chance de erro, mas é preciso também estimar o risco e o impacto. Mexer em docs é diferente de mexer em autenticação, e a pasta já indica isso. Canary release e arquitetura que recupera dados reduzem o dano. Para Debois, uma fábrica totalmente escura pode ser suicídio para o negócio.</p>
+  </div>
+  <figure class="shot" style="--tilt: 0.6deg">
+    <a class="ampliar" href="../img/jff02Et8VvA/4.jpg" data-legenda="Risco baixo segue sozinho; risco alto ainda precisa de uma pessoa."><img src="../img/jff02Et8VvA/4.jpg" alt="Slide &#39;Spend people&#39;s review where the risk is&#39;: roteamento por risco." loading="lazy" decoding="async" width="1280" height="720"><span class="sr"> (ampliar imagem)</span></a>
+    <figcaption><span>Risco baixo segue sozinho; risco alto ainda precisa de uma pessoa.</span><a class="minuto" href="https://www.youtube.com/watch?v=jff02Et8VvA&amp;t=1161s" target="_blank" rel="noopener" data-yt="jff02Et8VvA" data-t="1161" aria-label="Assistir a partir de 19:21"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>19:21</a></figcaption>
+  </figure>
+</div>    </details>
+  </div>
+
+  <div class="nums">
+    <a class="num" href="https://www.youtube.com/watch?v=jff02Et8VvA&amp;t=260s" target="_blank" rel="noopener" data-yt="jff02Et8VvA" data-t="260"><strong>5</strong><span>tickets sobre a própria fábrica abertos de uma vez no time dele</span><span class="num-t"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>04:20<span class="sr">, assistir neste minuto</span></span></a>
+  </div>
+
+  <div class="casper" id="a-jff02Et8VvA-ledger">
+    <span class="tag">analogia</span>
+    <p class="analogia"><strong>Ledger (livro-razão de créditos e débitos).</strong> Um ledger é como o livro de atas de uma reunião de condomínio, onde cada decisão fica anotada com data, quem votou e por quê, para qualquer morador consultar depois.</p>
+    <ol class="passos"><li>Ledger quer dizer livro-razão, o caderno onde se anota cada movimentação em ordem, sem apagar o que veio antes.</li><li>Num time com várias pessoas e agentes, muitas decisões surgem em conversas soltas. Sem um registro comum, cada agente esquece o que outro já decidiu.</li><li>O ledger guarda cada decisão com autor, momento e motivo, num lugar global do time. Arquivos markdown e skills de um só usuário ficam locais demais para isso.</li><li>Debois compara o ledger ao log do git (histórico de commits), só que para decisões. Ele acha o ticket um lugar ruim para isso, porque o ticket serve ao fluxo de trabalho e dificulta a busca.</li><li>Antes de planejar, o agente consulta o ledger e segue as decisões já tomadas. Assim, dois agentes do mesmo time deixam de agir com premissas diferentes.</li></ol>
+    <div class="fluxo" role="list" aria-label="Como funciona">
+      <div class="no" role="listitem"><strong>DECISÃO NA CONVERSA</strong><span>Pessoas e agentes escolhem uma opção</span></div>
+<span class="seta" aria-hidden="true">→</span>      <div class="no" role="listitem"><strong>REGISTRO NO LEDGER</strong><span>Quem, quando, o quê e por quê</span></div>
+<span class="seta" aria-hidden="true">→</span>      <div class="no" role="listitem"><strong>CONSULTA DO AGENTE</strong><span>Lê o histórico antes de planejar</span></div>
+<span class="seta" aria-hidden="true">→</span>      <div class="no fim" role="listitem"><strong>TIME ALINHADO</strong><span>Agentes seguem as mesmas decisões</span></div>
+    </div>
+<p class="pre">Ajuda saber antes: <a href="../glossario.html#g-agente-de-ia">Agente de IA</a></p>  </div>
+
+  <div class="casper critica">
+    <span class="tag">leitura crítica</span>
+    <p>O próprio palestrante avisa que não traz solução pronta nem demos, só um panorama do que ele viu. Quase tudo é observação de ferramentas e relatos, sem medição de ganho. Debois trabalha na Tessl, que vende uma fábrica (ele convida a testá-la), e mantém o site concurrent.cd, então tem interesse em que o problema pareça grande. Na pergunta da plateia sobre Subversion, ele admite que a ideia não é nova.</p>
+  </div>
+
+  <section class="card autoteste">
+    <h3>Teste você mesmo</h3>
+    <p class="muted">Responda de cabeça antes de abrir. Lembrar com esforço é o que fixa.</p>
+    <ol class="perguntas">
+      <li><span class="tipo">lembrar</span> No exemplo da função total do sistema de billing, por que um PR com testes verdes ainda quebra o resultado?
+        <details class="resposta"><summary>Ver resposta</summary><p>Um agente muda total de dólar para centavo e passa nos testes. Outro agente, sem ver a mudança, cria a página de fatura usando total em dólar. A combinação dos dois PRs quebra a intenção, mesmo com cada PR válido.</p></details>
+      </li>
+      <li><span class="tipo">aplicar</span> Seu time vai liberar agentes para cinco pessoas na mesma main. Quais duas medidas você adota primeiro para reduzir conflitos?
+        <details class="resposta"><summary>Ver resposta</summary><p>Dividir o trabalho por área ou arquivo, com o agente declarando o que vai tocar ao reivindicar a tarefa, e usar uma fila de merge que teste combinações de PRs antes de integrar. Isolar dados de teste também ajuda.</p></details>
+      </li>
+      <li><span class="tipo">criticar</span> Que limites você vê nas evidências apresentadas por Debois, dado o contexto em que ele fala?
+        <details class="resposta"><summary>Ver resposta</summary><p>O talk reúne relatos e ferramentas observadas, sem dados de ganho, e o palestrante trabalha numa empresa que vende uma fábrica. Os padrões soam plausíveis, mas faltam números de custo, tempo de CI ou taxa de falha que provem que funcionam.</p></details>
+      </li>
+    </ol>
+  </section>
+
+  <div class="casper experimento">
+    <span class="tag">experimente · 30 min</span>
+    <p class="exp-titulo"><strong>Simule dois agentes com intenções em conflito</strong></p>
+    <p class="muted">Você precisa de: Claude Code ou outro agente de código, Git e um repositório pequeno com testes</p>
+    <ol class="passos"><li>Crie um repositório com uma função total() que retorna valor em dólar e um teste simples para ela.</li><li>Abra dois git worktrees. Em um, peça ao agente para mudar total() para centavos e ajustar os testes. No outro, peça uma função de fatura que usa total() em dólar.</li><li>Faça o merge dos dois branches um depois do outro e rode a suíte de testes completa.</li><li>Escreva um teste de intenção que checa a fatura contra o valor esperado em centavos e rode de novo.</li></ol>
+    <p><strong>Deu certo se:</strong> Os dois PRs passam sozinhos, a combinação falha e seu teste de intenção pega o erro antes do merge final.</p>
+  </div>
+
+  <section class="card painel">
+    <h3>O que fazer com isso</h3>
+    <ul class="acoes"><li>Liste os arquivos ou diretórios que seus agentes mais tocam ao mesmo tempo e defina um dono (agente ou pessoa) para cada área em um arquivo de regras.</li><li>Revise seu CODEOWNERS e marque quais pastas exigem revisão humana sempre, como autenticação e pagamentos, e quais podem ir com checagem automática.</li><li>Meça no seu CI o tempo médio de fila e o custo por PR depois que mais de uma pessoa ou agente passou a abrir PRs.</li><li>Crie um arquivo de decisões do time com data, autor e motivo, e peça ao agente que o consulte antes de planejar.</li></ul>
+  </section>
+
+  <section class="relacionados">
+    <h3 class="rotulo-mao">Conversa com outros talks</h3>
+    <ul>
+<li><span class="relacao">aprofunda</span> <a href="../edicoes/2026-12-11.html#v-GURwzKssTnk">Engenharia AFK: transformar correções em processo para agentes</a> <span class="muted">· Depois de tirar o engenheiro do teclado, Debois trata do passo seguinte: vários engenheiros e agentes disputando a mesma branch principal.</span></li><li><a href="../edicoes/2026-11-10.html#v-fTUinMqA1XQ">Agentes de código em time: entrega concorrente</a> <span class="muted">· 10 nov · em comum: Agente multiplayer, Git worktree, Merge queue</span></li><li><a href="../edicoes/2026-11-02.html#v-geMAe-PLJF4">Filtrar PRs de risco para revisão humana com provas</a> <span class="muted">· 2 nov · em comum: Code owners, Risk-based review</span></li><li><a href="../edicoes/2026-11-09.html#v-Enn9dVrRXAo">Fim da arqueologia de agentes: threads compartilhadas</a> <span class="muted">· 9 nov · em comum: Agente multiplayer, Git worktree</span></li>    </ul>
+  </section>
+
+  <footer class="talk-fim">
+    <div class="talk-acoes">
+      <label class="estudei js-only"><input type="checkbox" data-id="jff02Et8VvA"> <span class="estudei-txt">Marquei como estudado</span><span class="sr">: <span lang="en">Multiplayer Software Factories</span></span></label>
+      <details class="levo js-only" data-levo="jff02Et8VvA">
+        <summary>O que eu levo deste talk</summary>
+        <label class="sr" for="nota-jff02Et8VvA">O que eu levo deste talk (fica só neste aparelho)</label>
+        <textarea id="nota-jff02Et8VvA" data-nota="jff02Et8VvA" rows="2" placeholder="Uma frase com as suas palavras. Fica salva só neste aparelho."></textarea>
+      </details>
+    </div>
+    <div class="talk-nav">
+      <a class="voltar-indice" href="#indice">↑ Índice</a>
+      <a class="proximo" href="#v-G5HSZdJKzCQ">Próximo <span>Devin no Slack e o treino de um modelo rápido</span> <span aria-hidden="true">↓</span></a>
+    </div>
+  </footer>
+</article>
+      <section class="radar" id="radar" aria-labelledby="radar-titulo">
+        <h2 id="radar-titulo">Radar</h2>
+        <p class="hand">os outros talks do dia, em resumo. Abra o que interessar.</p>
+        <details class="radar-item" data-id="G5HSZdJKzCQ">
+          <summary>
+            <span class="radar-n" aria-hidden="true">04</span>
+            <span class="radar-txt">
+              <strong>Devin no Slack e o treino de um modelo rápido</strong>
+              <span class="radar-tese">Um agente com memória e acesso ao Slack tira você do papel de repassador de mensagens, e um modelo pequeno treinado com dados próprios o torna rápido e barato.</span>
+              <span class="radar-meta">Agentes · ≈ 6 min · <span lang="en">Do it All with Devin</span></span>
+            </span>
+          </summary>
+          <article class="video" id="v-G5HSZdJKzCQ" data-tema="agentes" data-n="4" data-total="6" aria-labelledby="t-G5HSZdJKzCQ">
+  <header class="sec-head">
+    <span class="step" aria-hidden="true">04</span>
+    <div class="sec-titulo">
+      <h2 id="t-G5HSZdJKzCQ">Devin no Slack e o treino de um modelo rápido</h2>
+      <p class="titulo-original" lang="en">Do it All with Devin</p>
+      <p class="tese">Um agente com memória e acesso ao Slack tira você do papel de repassador de mensagens, e um modelo pequeno treinado com dados próprios o torna rápido e barato.</p>
+      <p class="selo-estudado" aria-hidden="true">estudado ✓</p>
+    </div>
+  </header>
+
+  <div class="chips">
+    <a class="chip chip-tema" href="../trilhas/agentes.html">Agentes<span class="sr">: ver a trilha do tema</span></a>
+    <span class="chip">≈ 6 min de leitura</span>
+    <span class="chip" role="img" aria-label="Complexidade 3 de 5">nível ●●●○○</span>
+<span class="chip">Charlie Meyer &amp; Giovanni D&#39;Antonio, Cognition</span>    <a class="chip chip-link" href="https://www.youtube.com/watch?v=G5HSZdJKzCQ" target="_blank" rel="noopener" data-yt="G5HSZdJKzCQ" data-t="0"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>Assistir (45:45)</a>
+  </div>
+
+<p class="objetivo"><span class="objetivo-rotulo">Depois deste talk você consegue</span> montar um fluxo de agente no Slack com memória compartilhada e explicar como mid-training com dados próprios cria um modelo menor</p>
+  <section class="card resumo">
+    <h3>Em 3 frases</h3>
+<p>Charlie Meyer mantém um agente Devin persistente num canal de Slack. Ele faz triagem diária, revisa PRs com subagentes, corrige vulnerabilidades e responde por ele.</p><p>A memória vem de um arquivo compartilhado, que toda sessão disparada por mensagem lê e escreve, e de um token que dá ao agente as mesmas permissões do dono.</p><p>Giovanni D&#39;Antonio mostra como a Cognition treinou o SWE-2 Flash, um modelo menor e mais rápido, com pré-treino extra em dados proprietários. No Q&amp;A ele diz que verificadores são o ponto mais difícil e que a revisão humana segue necessária.</p>  </section>
+
+  <section class="antes-de-ler">
+    <h3 class="rotulo-mao">Antes de ler</h3>
+    <ul class="termos">
+      <li><a href="#a-G5HSZdJKzCQ-pre-training-e-post-training"><strong>Pre-training e post-training</strong> <span>pré-treino (aprender a língua) e pós-treino (aprender a tarefa)</span> <em>analogia abaixo</em></a></li>
+<li><a href="../glossario.html#g-agente-persistente"><strong>Agente persistente</strong> <span>agente que mantém objetivo e contexto e trabalha em segundo plano</span></a></li><li><a href="../glossario.html#g-subagente"><strong>Subagente</strong> <span>agente auxiliar criado por outro agente</span> <em>analogia no glossário</em></a></li><li><a href="../glossario.html#g-dreaming"><strong>Dreaming</strong> <span>consolidação de memória entre sessões</span> <em>analogia no glossário</em></a></li><li><a href="../glossario.html#g-mixture-of-experts"><strong>Mixture of experts</strong> <span>mistura de especialistas com roteador</span> <em>analogia no glossário</em></a></li><li><a href="../glossario.html#g-continued-pre-training-cpt"><strong>Continued pre-training (CPT)</strong> <span>pré-treino continuado sobre um modelo já treinado</span> <em>analogia no glossário</em></a></li>    </ul>
+    <details class="mais-termos">
+      <summary>Mais 2 termos</summary>
+      <ul class="termos"><li><a href="../glossario.html#g-verifier"><strong>Verifier</strong> <span>verificador</span> <em>analogia no glossário</em></a></li><li><a href="../glossario.html#g-reward-hacking"><strong>Reward hacking</strong> <span>trapaça do agente para melhorar a métrica</span> <em>analogia no glossário</em></a></li></ul>
+    </details>
+  </section>
+
+  <div class="ideias">
+<div class="ideia ideia-sem-print">
+  <div class="ideia-texto">
+    <h3>Um canal de Slack com agente persistente</h3>
+    <p>Charlie criou um canal público só dele com o Devin. Toda manhã, às 10h, uma automação lista pendências e bloqueios. Ele também manda ordens em inglês bagunçado e o agente põe na fila. Como o histórico do canal vai de junho até hoje, o agente acha contexto de qualquer thread antiga.</p>
+<p class="sem-print"><a class="minuto" href="https://www.youtube.com/watch?v=G5HSZdJKzCQ&amp;t=169s" target="_blank" rel="noopener" data-yt="G5HSZdJKzCQ" data-t="169" aria-label="Assistir a partir de 02:49"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>02:49</a> O canal vira fila de tarefas e memória do agente.</p>  </div>
+</div><div class="ideia">
+  <div class="ideia-texto">
+    <h3>Mapear entrada, resultado e instrução</h3>
+    <p>Charlie desenha o que chega pelo Slack e o resultado que ele quer. Depois ensina o agente a ligar os dois. Num bug, o fluxo ideal vai do alerta ao PR em produção e fecha o ciclo marcando o item como resolvido no Sentry. Ele deixa de ser o intermediário que avisa cada etapa a cada pessoa.</p>
+  </div>
+  <figure class="shot" style="--tilt: 0.6deg">
+    <a class="ampliar" href="../img/G5HSZdJKzCQ/1.jpg" data-legenda="Define o mapa entrada, resultado e instrução que o agente segue."><img src="../img/G5HSZdJKzCQ/1.jpg" alt="Diagrama &#39;slack message&#39; → &#39;ideal outcome&#39;: bug report vira fix deployed; pergunta vira resposta; investigação/triagem vira root cause e PR mergeado." loading="lazy" decoding="async" width="1280" height="720"><span class="sr"> (ampliar imagem)</span></a>
+    <figcaption><span>Define o mapa entrada, resultado e instrução que o agente segue.</span><a class="minuto" href="https://www.youtube.com/watch?v=G5HSZdJKzCQ&amp;t=262s" target="_blank" rel="noopener" data-yt="G5HSZdJKzCQ" data-t="262" aria-label="Assistir a partir de 04:22"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>04:22</a></figcaption>
+  </figure>
+</div><div class="ideia">
+  <div class="ideia-texto">
+    <h3>Revisão exigente com subagentes independentes</h3>
+    <p>Charlie ensinou ao Devin o que importa na API pública que mantém, como baixo raio de impacto e fuzz de endpoints novos. Quando ele pede uma revisão rigorosa, o Devin lança dois subagentes com modelos diferentes. Eles revisam de forma independente, juntam os achados sem duplicar e entregam só o que importa.</p>
+  </div>
+  <figure class="shot" style="--tilt: -0.6deg">
+    <a class="ampliar" href="../img/G5HSZdJKzCQ/2.jpg" data-legenda="Dois revisores independentes, um resumo único."><img src="../img/G5HSZdJKzCQ/2.jpg" alt="Thread do Slack pedindo revisão rigorosa com três subagentes (qualidade, DRY/KISS, blast radius). Resposta do Devin: revisão dupla, Opus 5.5 max e Astra max." loading="lazy" decoding="async" width="1280" height="720"><span class="sr"> (ampliar imagem)</span></a>
+    <figcaption><span>Dois revisores independentes, um resumo único.</span><a class="minuto" href="https://www.youtube.com/watch?v=G5HSZdJKzCQ&amp;t=692s" target="_blank" rel="noopener" data-yt="G5HSZdJKzCQ" data-t="692" aria-label="Assistir a partir de 11:32"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>11:32</a></figcaption>
+  </figure>
+</div>    <details class="mais-ideias">
+      <summary>Mais 2 ideias deste talk</summary>
+<div class="ideia">
+  <div class="ideia-texto">
+    <h3>Do alerta de vulnerabilidade ao PR mergeado</h3>
+    <p>No demo, Charlie joga no canal o alerta de uma vulnerabilidade de Node e pede ajuda. O agente verifica se os apps são afetados e, por instrução prévia, vai até o merge de um bump de versão, mesmo sem exposição real. Ao fim, marca a thread com um check para sinalizar que o trabalho terminou.</p>
+  </div>
+  <figure class="shot" style="--tilt: -0.6deg">
+    <a class="ampliar" href="../img/G5HSZdJKzCQ/3.jpg" data-legenda="Mostra o agente indo sozinho do alerta ao merge sob regra pré-autorizada."><img src="../img/G5HSZdJKzCQ/3.jpg" alt="Canal charlie-devin no Slack: Charlie repassa o alerta de RCE no Node.js (Brotli) do Vercel e pede ajuda ao agente." loading="lazy" decoding="async" width="1280" height="720"><span class="sr"> (ampliar imagem)</span></a>
+    <figcaption><span>Mostra o agente indo sozinho do alerta ao merge sob regra pré-autorizada.</span><a class="minuto" href="https://www.youtube.com/watch?v=G5HSZdJKzCQ&amp;t=845s" target="_blank" rel="noopener" data-yt="G5HSZdJKzCQ" data-t="845" aria-label="Assistir a partir de 14:05"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>14:05</a></figcaption>
+  </figure>
+</div><div class="ideia">
+  <div class="ideia-texto">
+    <h3>Mid-training antes do pós-treino</h3>
+    <p>Giovanni explica que pré-treino dá conhecimento ao modelo e pós-treino define o que pesa mais. Se o conhecimento não existe, pós-treino não resolve. Por isso a Cognition fez uma etapa de mid-training com dados proprietários, como relatórios de bug e uso de Slack, e só depois o pós-treino. O modelo base tem 276 bilhões de parâmetros e é esparso.</p>
+  </div>
+  <figure class="shot" style="--tilt: 0.6deg">
+    <a class="ampliar" href="../img/G5HSZdJKzCQ/4.jpg" data-legenda="Mostra a ordem das fases de treino do SWE-2 Flash."><img src="../img/G5HSZdJKzCQ/4.jpg" alt="Blog da Cognition: SWE-2 Flash a 200 tok/s contra 60 do SWE-2. Abaixo, Training: mid-training sobre Inkling-Small, 276B parâmetros." loading="lazy" decoding="async" width="1280" height="720"><span class="sr"> (ampliar imagem)</span></a>
+    <figcaption><span>Mostra a ordem das fases de treino do SWE-2 Flash.</span><a class="minuto" href="https://www.youtube.com/watch?v=G5HSZdJKzCQ&amp;t=1535s" target="_blank" rel="noopener" data-yt="G5HSZdJKzCQ" data-t="1535" aria-label="Assistir a partir de 25:35"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>25:35</a></figcaption>
+  </figure>
+</div>    </details>
+  </div>
+
+  <div class="nums">
+    <a class="num" href="https://www.youtube.com/watch?v=G5HSZdJKzCQ&amp;t=1408s" target="_blank" rel="noopener" data-yt="G5HSZdJKzCQ" data-t="1408"><strong>276 bi</strong><span>parâmetros do modelo base Inkling Small</span><span class="num-t"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>23:28<span class="sr">, assistir neste minuto</span></span></a>
+    <a class="num" href="https://www.youtube.com/watch?v=G5HSZdJKzCQ&amp;t=1470s" target="_blank" rel="noopener" data-yt="G5HSZdJKzCQ" data-t="1470"><strong>3x</strong><span>velocidade mínima do SWE-2 Flash sobre o SWE-2</span><span class="num-t"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>24:30<span class="sr">, assistir neste minuto</span></span></a>
+    <a class="num" href="https://www.youtube.com/watch?v=G5HSZdJKzCQ&amp;t=2447s" target="_blank" rel="noopener" data-yt="G5HSZdJKzCQ" data-t="2447"><strong>5 meses</strong><span>tempo para limpar o SWE-2 por pós-treino</span><span class="num-t"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>40:47<span class="sr">, assistir neste minuto</span></span></a>
+    <a class="num" href="https://www.youtube.com/watch?v=G5HSZdJKzCQ&amp;t=2447s" target="_blank" rel="noopener" data-yt="G5HSZdJKzCQ" data-t="2447"><strong>2 semanas</strong><span>prazo para entregar o SWE-2 Flash</span><span class="num-t"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>40:47<span class="sr">, assistir neste minuto</span></span></a>
+  </div>
+
+  <div class="casper" id="a-G5HSZdJKzCQ-pre-training-e-post-training">
+    <span class="tag">analogia</span>
+    <p class="analogia"><strong>Pre-training e post-training (pré-treino (aprender a língua) e pós-treino (aprender a tarefa)).</strong> Pré-treino e pós-treino são como a faculdade e o estágio de um cozinheiro, que primeiro aprende tudo sobre ingredientes e depois aprende no restaurante quais pratos a casa mais pede.</p>
+    <ol class="passos"><li>Um modelo de IA aprende em duas fases. Na primeira ele lê uma montanha de texto. Na segunda ele aprende a se comportar do jeito que queremos.</li><li>Pre-training (pré-treino) dá conhecimento. O modelo tenta adivinhar a próxima palavra em bilhões de textos e assim absorve língua, fatos e código, sem saber o que importa mais.</li><li>Post-training (pós-treino) dá prioridade. Com exemplos escolhidos e com recompensas, a equipe ensina o modelo a dar mais peso a certas tarefas, como corrigir bugs ou responder no Slack.</li><li>O pós-treino só reforça o que o modelo já sabe. Se um tipo de dado nunca apareceu no pré-treino, nenhuma quantidade de pós-treino cria esse conhecimento.</li><li>Por isso a Cognition fez uma etapa de mid-training (treino intermediário) com dados próprios, como relatórios de bug e conversas de Slack, e só depois rodou o pós-treino do SWE-2 Flash.</li></ol>
+    <div class="fluxo" role="list" aria-label="Como funciona">
+      <div class="no" role="listitem"><strong>PRE-TRAINING</strong><span>muito texto vira conhecimento geral</span></div>
+<span class="seta" aria-hidden="true">→</span>      <div class="no" role="listitem"><strong>MID-TRAINING</strong><span>dados próprios ampliam o conhecimento</span></div>
+<span class="seta" aria-hidden="true">→</span>      <div class="no" role="listitem"><strong>POST-TRAINING</strong><span>define o que pesa mais</span></div>
+<span class="seta" aria-hidden="true">→</span>      <div class="no fim" role="listitem"><strong>MODELO PRONTO</strong><span>sabe e prioriza a tarefa certa</span></div>
+    </div>
+<p class="pre">Ajuda saber antes: <a href="../glossario.html#g-llm">LLM</a>, <a href="../glossario.html#g-token">Token</a></p>  </div>
+
+  <div class="casper critica">
+    <span class="tag">leitura crítica</span>
+    <p>Os dois blocos são demonstrações da própria empresa, com um QR code de crédito de US$ 200 no meio. Não há medida de quanto tempo o fluxo do Charlie economiza nem de taxa de erro do agente. A autonomia até o merge foi concedida a um caso de baixo risco. A comparação do SWE-2 Flash com o modelo maior aparece só em gráficos mostrados de relance, sem metodologia. A frase de que dados valem mais que matemática vem sem teste. Ele próprio admite que o modelo foi entregue em duas semanas porque confiaram na linhagem de dados do modelo base.</p>
+  </div>
+
+  <section class="card autoteste">
+    <h3>Teste você mesmo</h3>
+    <p class="muted">Responda de cabeça antes de abrir. Lembrar com esforço é o que fixa.</p>
+    <ol class="perguntas">
+      <li><span class="tipo">lembrar</span> Como o agente do Charlie consegue lembrar de threads antigas e agir com as permissões dele?
+        <details class="resposta"><summary>Ver resposta</summary><p>Uma automação de triagem dispara uma sessão do Devin a cada mensagem do canal. Todas as sessões leem e escrevem num armazenamento de arquivos compartilhado. Um token pessoal ou usuário de serviço dá ao agente as mesmas permissões do Charlie.</p></details>
+      </li>
+      <li><span class="tipo">aplicar</span> Como você montaria o seu fluxo de triagem de bugs para tirar você do papel de repassador de mensagens?
+        <details class="resposta"><summary>Ver resposta</summary><p>Defina a entrada, como um alerta de monitor ou relato de usuário, e o resultado desejado, como PR mergeado e item fechado. Instrua o agente a ligar os dois e avisar quem abriu o caso. Autorize merge só em casos de baixo risco, como bump de dependência.</p></details>
+      </li>
+      <li><span class="tipo">criticar</span> Que evidência falta para concluir que o SWE-2 Flash é tão bom quanto o modelo maior e que o fluxo no Slack compensa?
+        <details class="resposta"><summary>Ver resposta</summary><p>Faltam a metodologia dos benchmarks, comparações independentes e dados de erro do agente. Nenhum dos dois blocos traz medida de tempo economizado. Ambos são demos da própria empresa, que também oferece crédito de assinatura no meio do talk.</p></details>
+      </li>
+    </ol>
+  </section>
+
+  <div class="casper experimento">
+    <span class="tag">experimente · 30 min</span>
+    <p class="exp-titulo"><strong>Revisão de PR com dois revisores independentes</strong></p>
+    <p class="muted">Você precisa de: Claude ou ChatGPT, Claude Code se tiver, e um PR ou diff pequeno de um projeto seu</p>
+    <ol class="passos"><li>Escreva em um arquivo as regras que mais importam na sua revisão, como duplicação, raio de impacto e testes ausentes.</li><li>Abra duas conversas separadas, com modelos diferentes se possível, cole as regras e o diff e peça uma revisão rigorosa em cada uma.</li><li>Peça a uma terceira conversa que junte os dois relatórios, elimine duplicatas e ordene por gravidade.</li><li>Compare com a sua própria revisão e anote o que cada revisor achou que os outros não acharam.</li></ol>
+    <p><strong>Deu certo se:</strong> A lista final tem ao menos um achado válido que você não teria visto sozinho e nenhum item duplicado.</p>
+  </div>
+
+  <section class="card painel">
+    <h3>O que fazer com isso</h3>
+    <ul class="acoes"><li>Crie um canal privado de teste e peça a um agente um resumo diário de pendências, usando a automação agendada da sua ferramenta.</li><li>Escreva uma regra de revisão rigorosa de PR com os riscos do seu projeto e peça a dois agentes independentes que revisem o mesmo PR.</li><li>Liste três tipos de alerta que o agente poderia resolver até o merge sozinho e três que exigem aprovação humana.</li><li>Anote os dados proprietários que sua equipe tem e que modelos abertos não viram, como tickets e relatórios de bug.</li></ul>
+  </section>
+
+  <section class="relacionados">
+    <h3 class="rotulo-mao">Conversa com outros talks</h3>
+    <ul>
+<li><a href="../edicoes/2026-11-06.html#v-SUqQlvyI3N8">Memória de experiência para agentes que aprendem com erros</a> <span class="muted">· 6 nov · em comum: Dreaming, Verifier</span></li><li><a href="../edicoes/2026-11-10.html#v-TlOAhw9t5DA">Merge é o gargalo: agentes de código na nuvem</a> <span class="muted">· 10 nov · em comum: Agente persistente, Subagente</span></li><li><a href="../edicoes/2026-10-12.html#v-FGftGOzfohc">Agente de pesquisa com avaliador no Claude Managed Agents</a> <span class="muted">· 12 out · em comum: Dreaming, Subagente</span></li>    </ul>
+  </section>
+
+  <footer class="talk-fim">
+    <div class="talk-acoes">
+      <label class="estudei js-only"><input type="checkbox" data-id="G5HSZdJKzCQ"> <span class="estudei-txt">Marquei como estudado</span><span class="sr">: <span lang="en">Do it All with Devin</span></span></label>
+      <details class="levo js-only" data-levo="G5HSZdJKzCQ">
+        <summary>O que eu levo deste talk</summary>
+        <label class="sr" for="nota-G5HSZdJKzCQ">O que eu levo deste talk (fica só neste aparelho)</label>
+        <textarea id="nota-G5HSZdJKzCQ" data-nota="G5HSZdJKzCQ" rows="2" placeholder="Uma frase com as suas palavras. Fica salva só neste aparelho."></textarea>
+      </details>
+    </div>
+    <div class="talk-nav">
+      <a class="voltar-indice" href="#indice">↑ Índice</a>
+      <a class="proximo" href="#v-TqWEJhxcWzk">Próximo <span>Revisão de PR com agentes e vários harnesses no Omnigent</span> <span aria-hidden="true">↓</span></a>
+    </div>
+  </footer>
+</article>
+        </details>
+        <details class="radar-item" data-id="TqWEJhxcWzk">
+          <summary>
+            <span class="radar-n" aria-hidden="true">05</span>
+            <span class="radar-txt">
+              <strong>Revisão de PR com agentes e vários harnesses no Omnigent</strong>
+              <span class="radar-tese">Revisão de PR por agentes de harnesses diferentes acha mais falhas, e política mais sandbox limita o que o agente de reparo pode fazer.</span>
+              <span class="radar-meta">Engenharia de software · ≈ 5 min · <span lang="en">Agentic Code Review with Omnigent</span></span>
+            </span>
+          </summary>
+          <article class="video" id="v-TqWEJhxcWzk" data-tema="engenharia-de-software" data-n="5" data-total="6" aria-labelledby="t-TqWEJhxcWzk">
+  <header class="sec-head">
+    <span class="step" aria-hidden="true">05</span>
+    <div class="sec-titulo">
+      <h2 id="t-TqWEJhxcWzk">Revisão de PR com agentes e vários harnesses no Omnigent</h2>
+      <p class="titulo-original" lang="en">Agentic Code Review with Omnigent</p>
+      <p class="tese">Revisão de PR por agentes de harnesses diferentes acha mais falhas, e política mais sandbox limita o que o agente de reparo pode fazer.</p>
+      <p class="selo-estudado" aria-hidden="true">estudado ✓</p>
+    </div>
+  </header>
+
+  <div class="chips">
+    <a class="chip chip-tema" href="../trilhas/engenharia-de-software.html">Engenharia de software<span class="sr">: ver a trilha do tema</span></a>
+    <span class="chip">≈ 5 min de leitura</span>
+    <span class="chip" role="img" aria-label="Complexidade 3 de 5">nível ●●●○○</span>
+<span class="chip">Elise Gonzales &amp; Bradford Chang, Databricks</span>    <a class="chip chip-link" href="https://www.youtube.com/watch?v=TqWEJhxcWzk" target="_blank" rel="noopener" data-yt="TqWEJhxcWzk" data-t="0"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>Assistir (1:02:01)</a>
+  </div>
+
+<p class="objetivo"><span class="objetivo-rotulo">Depois deste talk você consegue</span> montar um fluxo de revisão automática de pull request com dois agentes de código e um passo de reparo limitado por política</p>
+  <section class="card resumo">
+    <h3>Em 3 frases</h3>
+<p>Elise Gonzales e Bradford Chang, da Databricks, mostram em workshop como montar um bot de revisão de pull request com o Omnigent, um meta harness de código aberto que une Claude Code e Codex sob uma mesma configuração em YAML.</p><p>A revisão roda no GitHub Actions ao abrir o PR, junta os achados dos dois agentes em um comentário, e um comentário do dono do repositório dispara um agente de reparo que corrige o código e escreve um teste de regressão.</p><p>Trocar modelo, harness ou foco da revisão vira edição de uma linha no YAML, e políticas bloqueiam ações como busca no repositório inteiro, mas os palestrantes avisam que política não substitui sandbox.</p>  </section>
+
+  <section class="antes-de-ler">
+    <h3 class="rotulo-mao">Antes de ler</h3>
+    <ul class="termos">
+<li><a href="../glossario.html#g-harness"><strong>Harness</strong> <span>estrutura que roda o agente</span> <em>analogia no glossário</em></a></li><li><a href="../glossario.html#g-pull-request"><strong>Pull request</strong> <span>pedido de integração de código</span> <em>analogia no glossário</em></a></li><li><a href="../glossario.html#g-inversao-de-modelo"><strong>Inversão de modelo</strong> <span>revisar o código com um modelo diferente do que o escreveu</span></a></li><li><a href="../glossario.html#g-programacao-declarativa"><strong>Programação declarativa</strong> <span>descrever o resultado desejado em vez de cada passo (imperativo)</span></a></li><li><a href="../glossario.html#g-ai-gateway"><strong>AI gateway</strong> <span>camada que governa chamadas a modelos</span> <em>analogia no glossário</em></a></li><li><a href="../glossario.html#g-hooks"><strong>Hooks</strong> <span>gatilhos determinísticos em pontos do fluxo do agente</span> <em>analogia no glossário</em></a></li>    </ul>
+    <details class="mais-termos">
+      <summary>Mais 2 termos</summary>
+      <ul class="termos"><li><a href="../glossario.html#g-sandbox"><strong>Sandbox</strong> <span>ambiente isolado para rodar o código</span> <em>analogia no glossário</em></a></li><li><a href="../glossario.html#g-teste-de-regressao"><strong>Teste de regressão</strong> <span>teste que detecta o que quebrou após uma mudança</span> <em>analogia no glossário</em></a></li></ul>
+    </details>
+  </section>
+
+  <div class="ideias">
+<div class="ideia ideia-sem-print">
+  <div class="ideia-texto">
+    <h3>Dois harnesses acham mais do que um</h3>
+    <p>O bot roda a mesma revisão com Claude Code e com Codex e consolida o resultado. Na demo, o achado de que o teste novo não pegava o vazamento de notas apareceu só em uma das revisões. Os palestrantes comparam isso a ter outra pessoa revisando o código que você escreveu.</p>
+<p class="sem-print"><a class="minuto" href="https://www.youtube.com/watch?v=TqWEJhxcWzk&amp;t=1957s" target="_blank" rel="noopener" data-yt="TqWEJhxcWzk" data-t="1957" aria-label="Assistir a partir de 32:37"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>32:37</a> A revisão consolidada aponta o bug de filtro por dono e o teste que não o detecta.</p>  </div>
+</div><div class="ideia">
+  <div class="ideia-texto">
+    <h3>O foco da revisão é uma linha de YAML</h3>
+    <p>O arquivo de revisão tem um campo de foco. Eles trocaram &#34;correção e privacidade&#34; por &#34;prontidão para produção, compatibilidade, tratamento de falhas e testes ausentes, sem feedback de estilo&#34;. Na nova rodada, os comentários de estilo sumiram.</p>
+  </div>
+  <figure class="shot" style="--tilt: 0.6deg">
+    <a class="ampliar" href="../img/TqWEJhxcWzk/1.jpg" data-legenda="Mudar o prompt de foco muda o tipo de achado sem tocar em código."><img src="../img/TqWEJhxcWzk/1.jpg" alt="Editor do GitHub com review.yml: prompt de revisão pede evidência file:line, impacto e teste sugerido; texto cortado na lateral." loading="lazy" decoding="async" width="1280" height="720"><span class="sr"> (ampliar imagem)</span></a>
+    <figcaption><span>Mudar o prompt de foco muda o tipo de achado sem tocar em código.</span><a class="minuto" href="https://www.youtube.com/watch?v=TqWEJhxcWzk&amp;t=2178s" target="_blank" rel="noopener" data-yt="TqWEJhxcWzk" data-t="2178" aria-label="Assistir a partir de 36:18"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>36:18</a></figcaption>
+  </figure>
+</div><div class="ideia ideia-sem-print">
+  <div class="ideia-texto">
+    <h3>Trocar modelo e harness sem mexer em credenciais</h3>
+    <p>Um segundo YAML lista os agentes revisores, cada um com harness e modelo. Trocar Sonnet por Opus foi uma edição de palavra. As credenciais apontam para um AI gateway, então qualquer modelo disponível nele funciona. Fechar e reabrir o PR reexecuta a revisão.</p>
+<p class="sem-print"><a class="minuto" href="https://www.youtube.com/watch?v=TqWEJhxcWzk&amp;t=2300s" target="_blank" rel="noopener" data-yt="TqWEJhxcWzk" data-t="2300" aria-label="Assistir a partir de 38:20"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>38:20</a> Harness e modelo de cada revisor ficam declarados em um único arquivo.</p>  </div>
+</div>    <details class="mais-ideias">
+      <summary>Mais 2 ideias deste talk</summary>
+<div class="ideia">
+  <div class="ideia-texto">
+    <h3>Reparo disparado por comentário, com teste de regressão</h3>
+    <p>O dono do repositório comenta um comando no PR e o agente de reparo assume. Ele troca a consulta sem filtro por uma consulta com cláusula de dono e parâmetro, e escreve um teste de regressão. O disparo é manual de propósito, porque o runner do GitHub não isola o agente.</p>
+  </div>
+  <figure class="shot" style="--tilt: -0.6deg">
+    <a class="ampliar" href="../img/TqWEJhxcWzk/3.jpg" data-legenda="O agente corrigiu o bug apontado e acrescentou o teste que o revisor pediu."><img src="../img/TqWEJhxcWzk/3.jpg" alt="Sugestão do bot no PR de exportação CSV: consulta com WHERE owner = ? e parâmetro (owner,). Não é o diff após o reparo." loading="lazy" decoding="async" width="1280" height="720"><span class="sr"> (ampliar imagem)</span></a>
+    <figcaption><span>O agente corrigiu o bug apontado e acrescentou o teste que o revisor pediu.</span><a class="minuto" href="https://www.youtube.com/watch?v=TqWEJhxcWzk&amp;t=3240s" target="_blank" rel="noopener" data-yt="TqWEJhxcWzk" data-t="3240" aria-label="Assistir a partir de 54:00"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>54:00</a></figcaption>
+  </figure>
+</div><div class="ideia ideia-sem-print">
+  <div class="ideia-texto">
+    <h3>Política bloqueia a ação, mas não substitui sandbox</h3>
+    <p>O agente de reparo tem uma política que proíbe busca no repositório inteiro. Quando o prompt pediu essa busca, um hook bloqueou a chamada e o agente seguiu o trabalho olhando só o diff. Os palestrantes dizem que política não é sandbox e recomendam defesa em camadas.</p>
+<p class="sem-print"><a class="minuto" href="https://www.youtube.com/watch?v=TqWEJhxcWzk&amp;t=3396s" target="_blank" rel="noopener" data-yt="TqWEJhxcWzk" data-t="3396" aria-label="Assistir a partir de 56:36"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>56:36</a> A política barrou a ferramenta proibida sem derrubar a tarefa.</p>  </div>
+</div>    </details>
+  </div>
+
+  <div class="nums">
+    <a class="num" href="https://www.youtube.com/watch?v=TqWEJhxcWzk&amp;t=43s" target="_blank" rel="noopener" data-yt="TqWEJhxcWzk" data-t="43"><strong>US$ 250</strong><span>créditos grátis em tokens oferecidos aos participantes</span><span class="num-t"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>00:43<span class="sr">, assistir neste minuto</span></span></a>
+    <a class="num" href="https://www.youtube.com/watch?v=TqWEJhxcWzk&amp;t=73s" target="_blank" rel="noopener" data-yt="TqWEJhxcWzk" data-t="73"><strong>4.400</strong><span>PRs recebidos pelo Omnigent em um único mês</span><span class="num-t"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>01:13<span class="sr">, assistir neste minuto</span></span></a>
+    <a class="num" href="https://www.youtube.com/watch?v=TqWEJhxcWzk&amp;t=1863s" target="_blank" rel="noopener" data-yt="TqWEJhxcWzk" data-t="1863"><strong>2 a 3 min</strong><span>tempo que a revisão automática levou na demo</span><span class="num-t"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>31:03<span class="sr">, assistir neste minuto</span></span></a>
+  </div>
+
+
+  <div class="casper critica">
+    <span class="tag">leitura crítica</span>
+    <p>É workshop de produto da Databricks, dono do Omnigent, e os créditos gratuitos vêm do Neon, outro produto do grupo. A afirmação de que combinar harnesses acha mais bugs se apoia em um único PR de exemplo, montado para ter um bug óbvio, sem taxa de acerto, falsos positivos ou custo. O repositório real citado (4.400 PRs em um mês) não traz dados de quantos achados do agente foram corretos. Os próprios palestrantes admitem que o reparo no GitHub runner roda sem sandbox. Eles também chamam de injeção de prompt o que é injeção de SQL.</p>
+  </div>
+
+  <section class="card autoteste">
+    <h3>Teste você mesmo</h3>
+    <p class="muted">Responda de cabeça antes de abrir. Lembrar com esforço é o que fixa.</p>
+    <ol class="perguntas">
+      <li><span class="tipo">lembrar</span> Que três coisas o Omnigent adiciona acima de agentes como Claude Code e Codex?
+        <details class="resposta"><summary>Ver resposta</summary><p>Uma API comum para misturar harnesses e modelos, controle por política e sandbox em nível de sistema operacional que vale para todos os harnesses, e colaboração, com sessões que outras pessoas podem inspecionar.</p></details>
+      </li>
+      <li><span class="tipo">aplicar</span> Você quer que a revisão automática do seu repositório ignore comentários de estilo e exija um teste sugerido por achado. O que você altera e onde?
+        <details class="resposta"><summary>Ver resposta</summary><p>Edita o campo de foco do arquivo de configuração da revisão, pedindo evidência de arquivo e linha, impacto e teste sugerido, e dizendo para pular feedback só de estilo. Depois reabre o PR para reexecutar.</p></details>
+      </li>
+      <li><span class="tipo">criticar</span> A demo prova que combinar Claude Code e Codex melhora a revisão de código?
+        <details class="resposta"><summary>Ver resposta</summary><p>Não prova. Mostra um achado que só um harness fez em um PR de exemplo preparado. Faltam muitos PRs reais, taxa de falsos positivos, custo e comparação com um único modelo repetido. Os palestrantes também vendem o produto.</p></details>
+      </li>
+    </ol>
+  </section>
+
+  <div class="casper experimento">
+    <span class="tag">experimente · 30 min</span>
+    <p class="exp-titulo"><strong>Compare duas revisões de PR feitas por modelos diferentes</strong></p>
+    <p class="muted">Você precisa de: Um repositório com um PR ou branch com mudanças, e acesso a Claude e ChatGPT (ou Claude Code e Codex)</p>
+    <ol class="passos"><li>Gere o diff da branch com git diff main e copie o resultado.</li><li>Escreva um prompt de foco pedindo problemas de correção e privacidade, evidência de arquivo e linha, impacto e um teste sugerido, sem comentários de estilo.</li><li>Envie o mesmo prompt e o mesmo diff a dois modelos diferentes, em conversas separadas.</li><li>Monte uma tabela com os achados de cada um e marque os que só um deles encontrou.</li><li>Peça a um dos modelos que consolide as duas listas em uma revisão única e confira cada achado no código.</li></ol>
+    <p><strong>Deu certo se:</strong> Você tem uma tabela que mostra ao menos um achado exclusivo de um dos modelos e sabe dizer se ele era real ou falso positivo.</p>
+  </div>
+
+  <section class="card painel">
+    <h3>O que fazer com isso</h3>
+    <ul class="acoes"><li>Abra um PR seu e peça a dois modelos diferentes que o revisem com o mesmo prompt de foco. Anote os achados que só um deles encontrou.</li><li>Escreva um prompt de foco para revisão que peça evidência de arquivo e linha, impacto e um teste sugerido, e que descarte comentários de estilo.</li><li>Liste as ações que seu agente de código não deveria fazer, como buscar no repositório inteiro ou ler segredos, e implemente a primeira como hook.</li><li>Se for usar reparo automático em CI, limite quem pode disparar o comando e rode o agente em uma máquina descartável, não no runner comum.</li></ul>
+  </section>
+
+  <section class="relacionados">
+    <h3 class="rotulo-mao">Conversa com outros talks</h3>
+    <ul>
+<li><a href="../edicoes/2026-10-27.html#v-4UtrRVtUN_g">Como montar um agente de revisão de código</a> <span class="muted">· 27 out · em comum: Inversão de modelo, Pull request, Sandbox</span></li><li><a href="../edicoes/2026-11-22.html#v-0LeT996Hz3E">Engenharia de fábricas de agentes de código</a> <span class="muted">· 22 nov · em comum: Harness, Programação declarativa, Sandbox</span></li><li><a href="../edicoes/2026-10-29.html#v-AnsXWH2_EBU">Verificar é o gargalo: 30 mil mudanças por dia na Anthropic</a> <span class="muted">· 29 out · em comum: Hooks, Pull request, Sandbox</span></li>    </ul>
+  </section>
+
+  <footer class="talk-fim">
+    <div class="talk-acoes">
+      <label class="estudei js-only"><input type="checkbox" data-id="TqWEJhxcWzk"> <span class="estudei-txt">Marquei como estudado</span><span class="sr">: <span lang="en">Agentic Code Review with Omnigent</span></span></label>
+      <details class="levo js-only" data-levo="TqWEJhxcWzk">
+        <summary>O que eu levo deste talk</summary>
+        <label class="sr" for="nota-TqWEJhxcWzk">O que eu levo deste talk (fica só neste aparelho)</label>
+        <textarea id="nota-TqWEJhxcWzk" data-nota="TqWEJhxcWzk" rows="2" placeholder="Uma frase com as suas palavras. Fica salva só neste aparelho."></textarea>
+      </details>
+    </div>
+    <div class="talk-nav">
+      <a class="voltar-indice" href="#indice">↑ Índice</a>
+      <a class="proximo" href="#v-8qaJcrhTraA">Próximo <span>Harness conhecido, inferência sua: servidor agêntico aberto</span> <span aria-hidden="true">↓</span></a>
+    </div>
+  </footer>
+</article>
+        </details>
+        <details class="radar-item" data-id="8qaJcrhTraA">
+          <summary>
+            <span class="radar-n" aria-hidden="true">06</span>
+            <span class="radar-txt">
+              <strong>Harness conhecido, inferência sua: servidor agêntico aberto</strong>
+              <span class="radar-tese">Você pode manter o harness que já usa e rodar o servidor por conta própria: estado, ferramentas e compactação passam a viver num servidor aberto.</span>
+              <span class="radar-meta">Infraestrutura · ≈ 4 min · <span lang="en">Keep the Harness, Own Your Inference</span></span>
+            </span>
+          </summary>
+          <article class="video" id="v-8qaJcrhTraA" data-tema="infraestrutura" data-n="6" data-total="6" aria-labelledby="t-8qaJcrhTraA">
+  <header class="sec-head">
+    <span class="step" aria-hidden="true">06</span>
+    <div class="sec-titulo">
+      <h2 id="t-8qaJcrhTraA">Harness conhecido, inferência sua: servidor agêntico aberto</h2>
+      <p class="titulo-original" lang="en">Keep the Harness, Own Your Inference</p>
+      <p class="tese">Você pode manter o harness que já usa e rodar o servidor por conta própria: estado, ferramentas e compactação passam a viver num servidor aberto.</p>
+      <p class="selo-estudado" aria-hidden="true">estudado ✓</p>
+    </div>
+  </header>
+
+  <div class="chips">
+    <a class="chip chip-tema" href="../trilhas/infraestrutura.html">Infraestrutura<span class="sr">: ver a trilha do tema</span></a>
+    <span class="chip">≈ 4 min de leitura</span>
+    <span class="chip" role="img" aria-label="Complexidade 4 de 5">nível ●●●●○</span>
+<span class="chip">Francisco Javier Arceo, Baseten</span>    <a class="chip chip-link" href="https://www.youtube.com/watch?v=8qaJcrhTraA" target="_blank" rel="noopener" data-yt="8qaJcrhTraA" data-t="0"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>Assistir (39:43)</a>
+  </div>
+
+<p class="objetivo"><span class="objetivo-rotulo">Depois deste talk você consegue</span> desenhar o fluxo de uma requisição entre um harness de código e um servidor agêntico com vLLM, apontando onde ficam estado e ferramentas</p>
+  <section class="card resumo">
+    <h3>Em 3 frases</h3>
+<p>Harnesses como Codex e Claude Code conversam com uma API de servidor que guarda estado, executa ferramentas e compacta contexto. Esse miolo é opaco nos provedores fechados.</p><p>O vLLM Agentic API, projeto mantido pelo palestrante, reproduz esse miolo com modelos de pesos abertos. Ele aceita os contratos Responses da OpenAI e Messages da Anthropic e persiste o estado em SQLite ou PostgreSQL.</p><p>A visão é escalar do notebook para uma frota em Kubernetes com serving desagregado, em que o servidor de agentes roda em CPU e o prefill e o decode rodam em GPU. A base seria rodar enxames de agentes com reaproveitamento de cache.</p>  </section>
+
+  <section class="antes-de-ler">
+    <h3 class="rotulo-mao">Antes de ler</h3>
+    <ul class="termos">
+<li><a href="../glossario.html#g-harness"><strong>Harness</strong> <span>estrutura que roda o agente</span> <em>analogia no glossário</em></a></li><li><a href="../glossario.html#g-agent-loop"><strong>Agent loop</strong> <span>ciclo do agente</span> <em>analogia no glossário</em></a></li><li><a href="../glossario.html#g-vllm"><strong>vLLM</strong> <span>motor open source para servir LLMs</span> <em>analogia no glossário</em></a></li><li><a href="../glossario.html#g-compaction"><strong>Compaction</strong> <span>compactação do contexto</span> <em>analogia no glossário</em></a></li><li><a href="../glossario.html#g-rehydration"><strong>Rehydration</strong> <span>Reidratação, retomada do estado de um agente após queda</span> <em>analogia no glossário</em></a></li><li><a href="../glossario.html#g-kv-cache"><strong>KV cache</strong> <span>cache de chaves e valores da atenção</span> <em>analogia no glossário</em></a></li>    </ul>
+    <details class="mais-termos">
+      <summary>Mais 2 termos</summary>
+      <ul class="termos"><li><a href="../glossario.html#g-busca-hibrida"><strong>Busca híbrida</strong> <span>combinação de keyword e semântica</span> <em>analogia no glossário</em></a></li><li><a href="../glossario.html#g-disaggregation"><strong>Disaggregation</strong> <span>desagregação: separar etapas em máquinas diferentes</span> <em>analogia no glossário</em></a></li></ul>
+    </details>
+  </section>
+
+  <div class="ideias">
+<div class="ideia">
+  <div class="ideia-texto">
+    <h3>O ciclo do agente tem dois lados</h3>
+    <p>Quando você pede ao Codex para corrigir um bug, o cliente roda ferramentas locais, como ler e editar arquivos. O servidor também roda um ciclo próprio, com raciocínio e ferramentas de servidor. O ciclo do agente atravessa dois ambientes de execução: o harness local e o servidor.</p>
+  </div>
+  <figure class="shot" style="--tilt: -0.6deg">
+    <a class="ampliar" href="../img/8qaJcrhTraA/0.jpg" data-legenda="O ciclo do agente se divide entre o que roda no cliente e o que roda no servidor."><img src="../img/8qaJcrhTraA/0.jpg" alt="Slide &#39;You ask Codex to fix a bug. It does. How?&#39;: diagrama com cliente/harness (Codex), servidor da API Responses e motor de inferência." loading="lazy" decoding="async" width="1280" height="720"><span class="sr"> (ampliar imagem)</span></a>
+    <figcaption><span>O ciclo do agente se divide entre o que roda no cliente e o que roda no servidor.</span><a class="minuto" href="https://www.youtube.com/watch?v=8qaJcrhTraA&amp;t=188s" target="_blank" rel="noopener" data-yt="8qaJcrhTraA" data-t="188" aria-label="Assistir a partir de 03:08"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>03:08</a></figcaption>
+  </figure>
+</div><div class="ideia ideia-sem-print">
+  <div class="ideia-texto">
+    <h3>Só o delta viaja pela rede</h3>
+    <p>A API Responses é stateful. A cada turno o cliente manda só a parte nova e o ID da resposta anterior. O servidor reidrata o histórico completo, o que economiza rede e ajuda o cache de prompt. A Anthropic adotou um padrão parecido com o Messages, segundo o palestrante.</p>
+<p class="sem-print"><a class="minuto" href="https://www.youtube.com/watch?v=8qaJcrhTraA&amp;t=1151s" target="_blank" rel="noopener" data-yt="8qaJcrhTraA" data-t="1151" aria-label="Assistir a partir de 19:11"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>19:11</a> O ID da resposta anterior substitui o reenvio de todo o histórico.</p>  </div>
+</div><div class="ideia ideia-sem-print">
+  <div class="ideia-texto">
+    <h3>RAG pronto dentro da API</h3>
+    <p>A ferramenta de file search recebe o arquivo, e o servidor faz chunking, embedding e busca híbrida. O palestrante criou um vector store com Milvus e consultou um artigo sobre Elastic Net, com citações dos trechos. Ele afirma que os benchmarks de recuperação ficaram na mesma faixa do OpenAI.</p>
+<p class="sem-print"><a class="minuto" href="https://www.youtube.com/watch?v=8qaJcrhTraA&amp;t=1499s" target="_blank" rel="noopener" data-yt="8qaJcrhTraA" data-t="1499" aria-label="Assistir a partir de 24:59"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>24:59</a> Resultados de recuperação do projeto aberto ao lado dos da OpenAI, em três conjuntos.</p>  </div>
+</div>    <details class="mais-ideias">
+      <summary>Mais 2 ideias deste talk</summary>
+<div class="ideia">
+  <div class="ideia-texto">
+    <h3>O que sobrevive à compactação</h3>
+    <p>Na compactação automática, o servidor resume o histórico antigo e gera um novo ID de compactação. O palestrante lista o que precisa sobreviver: restrições da tarefa, trabalho pendente, documentos recuperados e chamadas executadas. Logs supérfluos podem ser descartados. O histórico completo continua guardado no servidor para auditoria.</p>
+  </div>
+  <figure class="shot" style="--tilt: -0.6deg">
+    <a class="ampliar" href="../img/8qaJcrhTraA/3.jpg" data-legenda="A tarefa e o ticket seguem presentes depois da compactação."><img src="../img/8qaJcrhTraA/3.jpg" alt="Slide &#39;What happens when the context fills up?&#39;: gráfico de contexto ativo com dois eventos compact e fidelidade da tarefa, em que as restrições perdidas caem." loading="lazy" decoding="async" width="1280" height="720"><span class="sr"> (ampliar imagem)</span></a>
+    <figcaption><span>A tarefa e o ticket seguem presentes depois da compactação.</span><a class="minuto" href="https://www.youtube.com/watch?v=8qaJcrhTraA&amp;t=1712s" target="_blank" rel="noopener" data-yt="8qaJcrhTraA" data-t="1712" aria-label="Assistir a partir de 28:32"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>28:32</a></figcaption>
+  </figure>
+</div><div class="ideia">
+  <div class="ideia-texto">
+    <h3>Servidor de agente em CPU, modelo em GPU</h3>
+    <p>Num cluster Kubernetes, o servidor agêntico só reidrata estado e executa ferramentas, trabalho de CPU. Um roteador envia a requisição ao pod de prefill, depois ao de decode, em ciclo quando há ferramenta. Separar as etapas evita gastar GPU com trabalho que CPU resolve.</p>
+  </div>
+  <figure class="shot" style="--tilt: 0.6deg">
+    <a class="ampliar" href="../img/8qaJcrhTraA/4.jpg" data-legenda="O caminho da requisição entre servidor de agente, prefill e decode."><img src="../img/8qaJcrhTraA/4.jpg" alt="Slide &#39;From one machine to a Kubernetes fleet&#39;: Harness, Agentic API em gateways, PostgreSQL, Tools, llm-d router, pool de prefill e pool de decode em GPU." loading="lazy" decoding="async" width="1280" height="720"><span class="sr"> (ampliar imagem)</span></a>
+    <figcaption><span>O caminho da requisição entre servidor de agente, prefill e decode.</span><a class="minuto" href="https://www.youtube.com/watch?v=8qaJcrhTraA&amp;t=1867s" target="_blank" rel="noopener" data-yt="8qaJcrhTraA" data-t="1867" aria-label="Assistir a partir de 31:07"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>31:07</a></figcaption>
+  </figure>
+</div>    </details>
+  </div>
+
+  <div class="nums">
+    <a class="num" href="https://www.youtube.com/watch?v=8qaJcrhTraA&amp;t=437s" target="_blank" rel="noopener" data-yt="8qaJcrhTraA" data-t="437"><strong>128 GB</strong><span>memória unificada do DGX Spark usado nas demos</span><span class="num-t"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>07:17<span class="sr">, assistir neste minuto</span></span></a>
+    <a class="num" href="https://www.youtube.com/watch?v=8qaJcrhTraA&amp;t=1931s" target="_blank" rel="noopener" data-yt="8qaJcrhTraA" data-t="1931"><strong>US$ 10 milhões</strong><span>custo alegado do enxame que atacou Navier-Stokes</span><span class="num-t"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>32:11<span class="sr">, assistir neste minuto</span></span></a>
+    <a class="num" href="https://www.youtube.com/watch?v=8qaJcrhTraA&amp;t=1499s" target="_blank" rel="noopener" data-yt="8qaJcrhTraA" data-t="1499"><strong>3</strong><span>conjuntos de benchmark de recuperação comparados com a OpenAI</span><span class="num-t"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>24:59<span class="sr">, assistir neste minuto</span></span></a>
+  </div>
+
+
+  <div class="casper critica">
+    <span class="tag">leitura crítica</span>
+    <p>O palestrante mantém o vLLM Agentic API e trabalha na Baseten, que vende inferência, então o talk também é divulgação do projeto. O benchmark de recuperação, com defaults e três conjuntos, não mostra variância nem custo. As demos rodam um modelo pequeno num DGX Spark e não provam o desempenho em escala. Enxames em frota são especulação dele, apoiada em relatos públicos que ele não verificou.</p>
+  </div>
+
+  <section class="card autoteste">
+    <h3>Teste você mesmo</h3>
+    <p class="muted">Responda de cabeça antes de abrir. Lembrar com esforço é o que fixa.</p>
+    <ol class="perguntas">
+      <li><span class="tipo">lembrar</span> O que o cliente envia a cada turno na API Responses stateful, e o que o servidor faz com isso?
+        <details class="resposta"><summary>Ver resposta</summary><p>Envia só a parte nova (o delta) e o ID da resposta anterior. O servidor reidrata o histórico completo guardado e usa esse contexto na inferência.</p></details>
+      </li>
+      <li><span class="tipo">aplicar</span> Você tem uma sessão de agente longa que perde o fio. O que deve sobreviver a uma compactação automática?
+        <details class="resposta"><summary>Ver resposta</summary><p>Restrições da tarefa, trabalho não terminado, documentos recuperados e chamadas de ferramenta executadas. Logs que não servem ao objetivo podem ser resumidos ou cortados.</p></details>
+      </li>
+      <li><span class="tipo">criticar</span> Que ressalvas cabem ao benchmark que mostra o projeto aberto no mesmo nível do file search da OpenAI?
+        <details class="resposta"><summary>Ver resposta</summary><p>O autor mantém o projeto e trabalha numa empresa de inferência. A comparação usou configurações padrão e três conjuntos, sem custo, latência ou variância. Vale repetir com seus próprios dados.</p></details>
+      </li>
+    </ol>
+  </section>
+
+  <div class="casper experimento">
+    <span class="tag">experimente · 25 min</span>
+    <p class="exp-titulo"><strong>Estado no servidor com a API Responses</strong></p>
+    <p class="muted">Você precisa de: Python, uma chave de API compatível com Responses (OpenAI ou um servidor vLLM local)</p>
+    <ol class="passos"><li>Crie um cliente OpenAI em Python e faça uma chamada responses.create com uma pergunta curta, imprimindo o response.id.</li><li>Faça uma segunda chamada passando previous_response_id com esse ID e uma pergunta que dependa da primeira, sem reenviar o histórico.</li><li>Confira se o modelo respondeu com o contexto correto e registre o tamanho do payload de cada chamada.</li><li>Repita a segunda chamada sem o ID e compare a resposta.</li></ol>
+    <p><strong>Deu certo se:</strong> A segunda chamada responde corretamente usando só o ID, e a mesma pergunta sem o ID perde o contexto.</p>
+  </div>
+
+  <section class="card painel">
+    <h3>O que fazer com isso</h3>
+    <ul class="acoes"><li>Instale o vLLM Agentic API seguindo o repositório do projeto e aponte o Codex CLI para um modelo local pequeno.</li><li>Em uma chamada à API Responses, guarde o response.id e refaça o turno seguinte enviando só a mensagem nova, para ver o estado no servidor.</li><li>Suba um vector store local e teste a ferramenta file search com um PDF seu, conferindo as citações devolvidas.</li><li>Revise o último prompt compactado de uma sessão longa e liste o que se perdeu da tarefa.</li></ul>
+  </section>
+
+  <section class="relacionados">
+    <h3 class="rotulo-mao">Conversa com outros talks</h3>
+    <ul>
+<li><a href="../edicoes/2026-12-06.html#v-hUCn9ZnXujQ">Como montar um harness de agente de código do zero</a> <span class="muted">· 6 dez · em comum: Agent loop, Compaction, Harness</span></li><li><a href="../edicoes/2026-10-17.html#v-KtBivPzmOM8">Memória e contexto no harness de um agente</a> <span class="muted">· 17 out · em comum: Agent harness, Agent loop, Busca híbrida</span></li><li><a href="../edicoes/2026-10-12.html#v-_cRgl3maiT8">Como a inferência ficou mais barata e rápida</a> <span class="muted">· 12 out · em comum: Disaggregation, KV cache</span></li>    </ul>
+  </section>
+
+  <footer class="talk-fim">
+    <div class="talk-acoes">
+      <label class="estudei js-only"><input type="checkbox" data-id="8qaJcrhTraA"> <span class="estudei-txt">Marquei como estudado</span><span class="sr">: <span lang="en">Keep the Harness, Own Your Inference</span></span></label>
+      <details class="levo js-only" data-levo="8qaJcrhTraA">
+        <summary>O que eu levo deste talk</summary>
+        <label class="sr" for="nota-8qaJcrhTraA">O que eu levo deste talk (fica só neste aparelho)</label>
+        <textarea id="nota-8qaJcrhTraA" data-nota="8qaJcrhTraA" rows="2" placeholder="Uma frase com as suas palavras. Fica salva só neste aparelho."></textarea>
+      </details>
+    </div>
+    <div class="talk-nav">
+      <a class="voltar-indice" href="#indice">↑ Índice</a>
+      <a class="proximo" href="#fim">Fechar a edição <span aria-hidden="true">↓</span></a>
+    </div>
+  </footer>
+</article>
+        </details>
+      </section>
+
+      <section class="fim-edicao card" id="fim" aria-labelledby="fim-titulo">
+        <h2 id="fim-titulo">Fim da edição</h2>
+        <span class="progresso" data-ids="UexsaUJzmjg PEkRWqhBbl4 jff02Et8VvA G5HSZdJKzCQ TqWEJhxcWzk 8qaJcrhTraA"></span>
+        <div class="revise">
+          <h3>Revise</h3>
+          <p class="muted">Uma pergunta de dias anteriores. Responda de cabeça antes de abrir: é a revisão espaçada que faz o conteúdo ficar.</p>
+          <ol class="perguntas">
+            <li><span class="tipo">há 3 dias</span> O que significa responder &#34;3B&#34; a um plano gerado pela skill LPlan?
+              <details class="resposta"><summary>Ver resposta</summary><p>Aceita as decisões 1 e 2, rejeita a 3 em favor da alternativa B e assume que as decisões 4 em diante não foram lidas. O agente confirma como interpretou e segue para a próxima rodada.</p><p class="muted">Do talk <a href="../edicoes/2026-12-11.html#v--ZQHi-OiED0">Reduzir a carga de revisar o trabalho de agentes de código</a>, edição de 11 dez.</p></details>
+            </li>
+            <li><span class="tipo">há 8 dias</span> Quais campos compõem uma invariante e qual deles o palestrante considera o mais importante?
+              <details class="resposta"><summary>Ver resposta</summary><p>Regra, escopo, forma de verificação, proveniência (origem) e dono. O dono é o mais importante, porque regra sem dono fica desatualizada.</p><p class="muted">Do talk <a href="../edicoes/2026-12-06.html#v-Hs6nyeN5-bw">Revisar intenção, decisões e evidências em vez do diff</a>, edição de 6 dez.</p></details>
+            </li>
+            <li><span class="tipo">há 34 dias</span> Por que cargo test com head pode parecer bem-sucedido mesmo com testes falhando?
+              <details class="resposta"><summary>Ver resposta</summary><p>No bash sem pipefail, um pipeline devolve o código de saída do último comando, no caso o head. O sucesso dele mascara a falha do cargo test.</p><p class="muted">Do talk <a href="../edicoes/2026-11-10.html#v-rS36lYuvXQ8">Como ler as transcrições do agente para melhorar seu CLI</a>, edição de 10 nov.</p></details>
+            </li>
+          </ol>
+        </div>
+        <p>Termos novos no glossário:
+<a href="../glossario.html#g-ledger">Ledger</a>, <a href="../glossario.html#g-pre-training-e-post-training">Pre-training e post-training</a>, <a href="../glossario.html#g-cron-job">Cron job</a>, <a href="../glossario.html#g-cve-common-vulnerabilities-and-exposures">CVE (common vulnerabilities and exposures)</a>, <a href="../glossario.html#g-sre-site-reliability-engineering">SRE (site reliability engineering)</a>.
+        </p>
+        <nav class="paginacao" aria-label="Outras edições">
+<a rel="prev" href="2026-12-11.html"><span class="paginacao-dir">← Edição anterior</span><strong>Harness enxuto e verificação: o agente trabalha enquanto você sai</strong><span class="muted">sexta, 11 dez 2026</span></a>          <a class="voltar" href="../index.html#edicoes"><span class="paginacao-dir">Todas as edições</span><strong>Voltar ao início</strong></a>
+        </nav>
+      </section>
+    </div>
+  </div>
+
+  <div class="progresso-leitura js-only" aria-hidden="true"><i></i></div>
+  <nav class="barra-leitura js-only" aria-label="Navegação da leitura" hidden>
+    <a href="#indice" class="bl-indice">Índice</a>
+    <span class="bl-pos" aria-live="off"></span>
+    <a href="#fim" class="bl-proximo">Próximo ↓</a>
+  </nav>
+</div>
+</main>
+<footer class="rodape wrap">
+  <p>Resumos em português dos talks do canal <a href="https://www.youtube.com/@aiDotEngineer" target="_blank" rel="noopener">AI Engineer<span class="sr"> (abre em nova aba)</span></a>. Atualizado em 15 dez 2026, 07:17. <a href="../status.html">Status da rotina</a> · <a href="../feed.xml">Assinar por RSS</a></p>
+</footer>
+<script src="../app.js" defer></script>
+</body>
+</html>

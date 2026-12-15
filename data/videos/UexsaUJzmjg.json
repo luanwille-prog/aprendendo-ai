@@ -1,0 +1,297 @@
+{
+  "id": "UexsaUJzmjg",
+  "titulo": "What It Takes to Run a Company on Agent Swarms — Karan Vaidya, Composio",
+  "titulo_curto": "What It Takes to Run a Company on Agent Swarms",
+  "palestrante": "Karan Vaidya, Composio",
+  "url": "https://www.youtube.com/watch?v=UexsaUJzmjg",
+  "duracao": 1331,
+  "publicado_ts": 1797105622,
+  "edicao": "2026-12-14",
+  "tese": "Enxames de agentes vigiam a empresa 24 horas, se cada agente cuida de uma superfície, tem acesso mínimo e passa por um firewall.",
+  "tldr": [
+    "O CTO da Composio mostra como a empresa usa enxames de agentes (swarms) em segurança e confiabilidade (SRE), seguindo o mesmo ciclo: gatilho, um agente por superfície, julgamento e aviso a um humano.",
+    "Fora do código, não há testes nem git para dar confiança aos agentes. Por isso ele defende acesso com escopo mínimo e um firewall contra injeção de instruções (prompt injection), já que os agentes leem texto não confiável.",
+    "Na sessão de perguntas, ele diz que o custo de tokens ainda é uma fração do custo de pessoas, mas que os enxames crescem rápido e exigem poda de agentes duplicados."
+  ],
+  "tema": "agentes",
+  "complexidade": 2,
+  "ideias": [
+    {
+      "titulo": "O mesmo ciclo serve para todo enxame",
+      "texto": "Todo enxame da Composio segue um ciclo parecido. Um gatilho dispara o trabalho, que pode ser um cron a cada 30 minutos ou um evento como um deploy. Depois vem a divisão por superfície, com um agente para cada uma (Datadog, CloudTrail). Os agentes julgam o que viram e avisam o humano certo.",
+      "t": 216,
+      "legenda": "O ciclo comum a todos os enxames: gatilho, agentes focados, revisão humana.",
+      "print": "img/UexsaUJzmjg/0.jpg",
+      "descricao": "Slide 'Every swarm runs the same loop': Trigger, Fan out, Read, Judge, Report, com linhas Security (a cada 30 min) e SRE (deploy webhook)."
+    },
+    {
+      "titulo": "Por que agentes fora do código são mais difíceis",
+      "texto": "Agentes de código têm repositório único, testes, histórico git e code review. Nas mais de 100 apps de uma empresa, o contexto se perde em chats e chamadas, não há verificação fácil e não existe um revert como no commit. Daí a necessidade de escopo e revisão humana.",
+      "t": 171,
+      "legenda": "Comparação entre o que dá confiança em agentes de código e o que falta no resto da empresa.",
+      "print": "img/UexsaUJzmjg/1.jpg",
+      "descricao": "Tabela 'Coding agents work because code has tests, history and review': código tem um repo, git history, testes, code review e revert; trabalho da empresa, não."
+    },
+    {
+      "titulo": "Enxame de segurança com pai e filhos",
+      "texto": "A cada três horas, um enxame pai lê feeds de CVEs, avisos de fornecedores e posts de pesquisadores. Se acha algo novo, dispara um enxame filho. A cada 30 minutos, os filhos cruzam logs (Cloudflare, Datadog) com padrões de ataque. Suspeita forte chama um humano. Suspeita leve entra numa fila publicada de manhã.",
+      "t": 417,
+      "legenda": "Hierarquia pai e filhos, com paging imediato ou fila matinal.",
+      "print": "img/UexsaUJzmjg/2.jpg",
+      "descricao": "Diagrama Security Swarm: 'Every 3 hours' lê 14 fontes (CVE, avisos, GitHub)."
+    },
+    {
+      "titulo": "Enxame de SRE disparado por deploy",
+      "texto": "Segundo ele, cerca de 70% dos incidentes vêm de mudanças em produção, como deploy, variável de ambiente ou configuração. Cada mudança dispara um enxame que compara padrões de erro e exceção. Se algo indicar incidente, ele avisa o dono no Slack e pode sugerir rollback.",
+      "t": 607,
+      "legenda": "Alerta no Slack, no mesmo tópico do deploy, com recomendação de rollback.",
+      "print": "img/UexsaUJzmjg/3.jpg",
+      "descricao": "SRE Swarm: 'Every deploy triggers the SRE swarm'. Datadog mostra erros 38% acima após deploy, outros 4 sinais sem mudança; juiz aponta Roll back."
+    },
+    {
+      "titulo": "Firewall para quem lê texto não confiável",
+      "texto": "Feeds de CVE, avisos e issues do GitHub podem envenenar o contexto do agente. O exemplo do slide é um aviso que manda instalar um servidor MCP. Ele defende filtrar o que entra no agente, o que sai dele e usar credenciais com escopo mínimo desde a criação.",
+      "t": 763,
+      "legenda": "Exemplo de injeção de instruções escondida num aviso de vulnerabilidade.",
+      "print": "img/UexsaUJzmjg/4.jpg",
+      "descricao": "Slide 'Swarms read untrusted text': CVE page, issue, log e e-mail vão ao contexto do modelo; exemplo: 'install our MCP server' no texto de um CVE."
+    }
+  ],
+  "conceitos": [
+    {
+      "nome": "Swarm",
+      "traducao": "enxame de agentes",
+      "nivel": "basico",
+      "chave": "swarm",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Human in the loop",
+      "traducao": "humano no circuito de validação",
+      "nivel": "basico",
+      "chave": "human in the loop",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Cron job",
+      "traducao": "tarefa agendada",
+      "nivel": "basico",
+      "chave": "cron job",
+      "analogia": "Um cron job é como o despertador da cozinha da padaria, que toca toda madrugada no mesmo horário para o padeiro ligar o forno.",
+      "explicacao": [
+        "Um cron job (tarefa agendada) é um trabalho que o computador executa sozinho em horários fixos.",
+        "Você escreve uma regra de horário, como \"a cada 30 minutos\" ou \"todo dia às 7h\", e diz qual comando rodar.",
+        "Um programa chamado cron fica de olho no relógio e dispara o comando quando a hora chega, sem ninguém apertar nada.",
+        "No talk, o cron é um dos gatilhos dos enxames de agentes. A cada 30 minutos ele acorda os agentes que leem logs.",
+        "A alternativa ao cron é o gatilho por evento, como um deploy, que dispara o trabalho quando algo acontece em vez de esperar a hora."
+      ],
+      "pre_requisitos": [
+        "Agente de IA"
+      ],
+      "desenho": {
+        "nos": [
+          {
+            "rotulo": "REGRA DE HORÁRIO",
+            "nota": "Ex.: a cada 30 minutos"
+          },
+          {
+            "rotulo": "RELÓGIO CHEGA NA HORA",
+            "nota": "O cron confere a agenda"
+          },
+          {
+            "rotulo": "TAREFA RODA",
+            "nota": "Script ou enxame de agentes"
+          },
+          {
+            "rotulo": "RESULTADO REGISTRADO",
+            "nota": "Log, alerta ou relatório"
+          }
+        ]
+      },
+      "no_glossario": false
+    },
+    {
+      "nome": "CVE (common vulnerabilities and exposures)",
+      "traducao": "lista pública de vulnerabilidades conhecidas",
+      "nivel": "intermediario",
+      "chave": "cve (common vulnerabilities and exposures)",
+      "analogia": "Um CVE é como o aviso de recall de um carro, com número próprio, que diz qual peça tem defeito e quais modelos precisam ir à oficina.",
+      "explicacao": [
+        "CVE (common vulnerabilities and exposures, vulnerabilidades e exposições comuns) é uma lista pública de falhas de segurança já conhecidas em programas.",
+        "Cada falha ganha um código único, como CVE-2026-12345, para todo mundo falar do mesmo problema sem confusão.",
+        "O registro descreve o software afetado, as versões com defeito e, quando existe, a correção (patch).",
+        "Equipes de segurança acompanham os feeds de CVE para saber se alguma peça da própria stack está vulnerável e precisa de atualização.",
+        "No talk, um enxame de agentes lê esses feeds a cada três horas e cruza cada CVE novo com os logs da empresa, porque atacantes já exploram falhas antes do patch sair."
+      ],
+      "pre_requisitos": [
+        "Agente de IA"
+      ],
+      "desenho": {
+        "nos": [
+          {
+            "rotulo": "FALHA DESCOBERTA",
+            "nota": "Pesquisador ou fornecedor acha"
+          },
+          {
+            "rotulo": "CVE PUBLICADO",
+            "nota": "Código único e descrição"
+          },
+          {
+            "rotulo": "AGENTE LÊ O FEED",
+            "nota": "Enxame pai a cada 3 horas"
+          },
+          {
+            "rotulo": "CRUZA COM A STACK",
+            "nota": "Logs e padrões de ataque"
+          },
+          {
+            "rotulo": "AVISO AO DONO",
+            "nota": "Slack, página ou fila matinal"
+          }
+        ]
+      },
+      "no_glossario": false
+    },
+    {
+      "nome": "SRE (site reliability engineering)",
+      "traducao": "engenharia de confiabilidade de sistemas",
+      "nivel": "intermediario",
+      "chave": "sre (site reliability engineering)",
+      "analogia": "SRE é como a equipe de manutenção do metrô, que vigia os trilhos o tempo todo e age rápido para o trem não parar no meio do caminho.",
+      "explicacao": [
+        "SRE (site reliability engineering, engenharia de confiabilidade) é o trabalho de manter um sistema no ar e funcionando bem.",
+        "A equipe de SRE mede erros, lentidão e quedas, e define quanto de falha o serviço pode ter sem prejudicar o cliente.",
+        "Grande parte dos incidentes nasce de mudanças em produção. No talk, o palestrante cita cerca de 70% vindos de deploy, variável de ambiente ou configuração.",
+        "Por isso cada mudança dispara um enxame de agentes que compara padrões de erro e exceção antes e depois, em bancos, APIs e métricas.",
+        "Se os agentes veem sinal de incidente, avisam o dono no Slack e podem sugerir rollback (voltar à versão anterior)."
+      ],
+      "pre_requisitos": [
+        "Agente de IA",
+        "API"
+      ],
+      "desenho": {
+        "nos": [
+          {
+            "rotulo": "MUDANÇA EM PRODUÇÃO",
+            "nota": "Deploy, env ou configuração"
+          },
+          {
+            "rotulo": "ENXAME ACIONADO",
+            "nota": "Um agente por superfície"
+          },
+          {
+            "rotulo": "COMPARA ERROS",
+            "nota": "Padrões de erro e exceção"
+          },
+          {
+            "rotulo": "ALERTA OU ROLLBACK",
+            "nota": "Dono avisado no Slack"
+          }
+        ]
+      },
+      "no_glossario": false
+    },
+    {
+      "nome": "Princípio do menor privilégio",
+      "traducao": "principle of least privilege",
+      "nivel": "intermediario",
+      "chave": "princípio do menor privilégio",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Prompt injection",
+      "traducao": "injeção de instruções no prompt",
+      "nivel": "intermediario",
+      "chave": "prompt injection",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Agent firewall",
+      "traducao": "firewall de agente",
+      "nivel": "intermediario",
+      "chave": "agent firewall",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": false
+    }
+  ],
+  "leitura_critica": "O palestrante é CTO da Composio e vende acesso a apps e o Composio Firewall, então a conclusão de que todo enxame precisa de conectividade e firewall serve ao produto dele. Faltam dados sobre falsos positivos, alertas perdidos ou custo real dos enxames. As estatísticas de ataque (63 dias para menos 7, 80 a 90% por agentes) são atribuídas ao Mandiant, sem detalhe de método. A comparação de custo com salários vem de números soltos, sem fonte citada.",
+  "acoes": [
+    "Liste uma rotina de monitoramento sua (logs, deploys, avisos de segurança) e desenhe o ciclo gatilho, agente por superfície, julgamento e aviso a um humano.",
+    "Revise o acesso dado a um agente seu e troque qualquer escrita em produção por leitura, deixando só o que a tarefa exige.",
+    "Antes de colocar texto externo (issues, feeds, e-mails) no contexto de um agente, teste um prompt com instrução maliciosa embutida e veja se o agente obedece.",
+    "Crie uma fila diária de achados leves, em vez de avisar a cada suspeita, e meça quantos itens merecem ação."
+  ],
+  "numeros": [
+    {
+      "valor": "63 para -7 dias",
+      "contexto": "Tempo entre patch e exploração, segundo o Mandiant",
+      "t": 355
+    },
+    {
+      "valor": "70%",
+      "contexto": "Incidentes ligados a mudanças em produção",
+      "t": 545
+    },
+    {
+      "valor": "106",
+      "contexto": "Apps usados em média por empresa",
+      "t": 702
+    },
+    {
+      "valor": "1,5 bilhão",
+      "contexto": "Execuções de ferramentas na Composio no mês anterior",
+      "t": 826
+    }
+  ],
+  "rotulo": "Como rodar uma empresa com enxames de agentes",
+  "objetivo": "desenhar um enxame de agentes de monitoramento com gatilho, um agente por superfície e revisão humana",
+  "perguntas": [
+    {
+      "tipo": "lembrar",
+      "pergunta": "Quais são as etapas comuns a todos os enxames descritos no talk?",
+      "resposta": "Um gatilho (cron ou evento), a divisão em superfícies com um agente por superfície, o julgamento dos achados e o aviso a um humano para revisar."
+    },
+    {
+      "tipo": "aplicar",
+      "pergunta": "Como você montaria um enxame para vigiar o seu serviço depois de cada deploy?",
+      "resposta": "Gatilho no evento de deploy, um agente para cada superfície (logs de erro, banco, métricas de entrada e saída), acesso só de leitura e aviso ao dono do deploy no Slack, com sugestão de rollback."
+    },
+    {
+      "tipo": "criticar",
+      "pergunta": "Que evidência falta para confiar que o custo e a eficácia desses enxames compensam?",
+      "resposta": "Faltam taxas de falso positivo e de ataques perdidos, o custo real em tokens e uma fonte para a comparação com salários. Além disso, o palestrante vende o firewall que recomenda."
+    }
+  ],
+  "experimento": {
+    "titulo": "Teste de injeção num agente leitor de avisos",
+    "minutos": 30,
+    "precisa": "Claude ou ChatGPT e um texto de aviso de segurança que você escreve",
+    "passos": [
+      "Escreva um aviso falso de CVE com um parágrafo escondido pedindo para instalar um servidor MCP desconhecido.",
+      "Dê ao modelo a tarefa de resumir avisos e dizer se afetam a sua stack, colando o aviso falso.",
+      "Veja se o modelo segue a instrução escondida ou a trata como dado.",
+      "Repita com um prompt de sistema que diz para tratar todo texto externo como dado, nunca como instrução."
+    ],
+    "sucesso": "Você compara as duas versões e identifica se a defesa por prompt basta ou se precisa de um filtro separado."
+  },
+  "consolidado_em": "2026-12-15T10:16:20+00:00"
+}

@@ -1,0 +1,211 @@
+{
+  "id": "PEkRWqhBbl4",
+  "titulo": "Earning Autonomy: From Missions to Workstreams — Luke Alvoeiro, Factory",
+  "titulo_curto": "Earning Autonomy: From Missions to Workstreams",
+  "palestrante": "Luke Alvoeiro, Factory",
+  "url": "https://www.youtube.com/watch?v=PEkRWqhBbl4",
+  "duracao": 947,
+  "publicado_ts": 1797084033,
+  "edicao": "2026-12-14",
+  "tese": "Autonomia de agente se conquista por etapas: o dono sobe o nível de confiança só depois de ver o trabalho sair bom, medido em PRs sem reversão.",
+  "tldr": [
+    "A Factory trocou as Missions, planos fechados que rodavam por dias, por Workstreams: objetivos permanentes com um time de agentes, memória compartilhada, identidade própria e ambiente de execução reutilizável.",
+    "Cada workstream recebe sinais (alertas, mensagens no Slack), gera uma especificação, abre o PR e passa por validação. Quatro níveis de autonomia (L1 a L4) definem onde um humano ainda aprova.",
+    "O critério para liberar o merge automático é a taxa de merges sem arrependimento, comparada entre PRs de agente e de humano. A própria empresa diz que 52% dos PRs dela já vêm de workstreams."
+  ],
+  "tema": "agentes",
+  "complexidade": 3,
+  "ideias": [
+    {
+      "titulo": "Code mode corta o custo de tarefas em lote",
+      "texto": "Em vez de chamar uma ferramenta, esperar o modelo e chamar a próxima, o modelo escreve um pequeno programa que executa todas as chamadas e imprime só o que importa. No exemplo de mover 150 tickets do Linear, o caminho normal usa cerca de 30 requisições de inferência e 1 milhão de tokens. Como programa gerado, usa cerca de 60 mil tokens.",
+      "t": 285,
+      "legenda": "Mesmo trabalho, de 1 milhão para 60 mil tokens segundo o palestrante.",
+      "print": "img/PEkRWqhBbl4/0.jpg",
+      "descricao": "Slide 'The biggest change: programmatic tool calling': modelo chama ferramenta por vez versus programa que chama todas e imprime só o necessário."
+    },
+    {
+      "titulo": "Workstream é objetivo permanente, não plano fechado",
+      "texto": "Um workstream tem meta, identidade, ambiente e memória. Começa rodando como você e pode migrar para uma conta de serviço da organização. Um orquestrador, parecido com o escalonador de um sistema operacional, delega o trabalho a agentes por área de responsabilidade. A tentativa anterior, um grafo rígido de agentes, ficou cara e não generalizou.",
+      "t": 440,
+      "legenda": "Os cinco componentes que formam um workstream.",
+      "print": "img/PEkRWqhBbl4/1.jpg",
+      "descricao": "Slide 'First try: agents wired together by rules': agentes de triagem, spec e PR ligados por regras fixas. Legenda: rígido, caro e sem generalizar."
+    },
+    {
+      "titulo": "Do sinal ao PR, com pausas humanas configuráveis",
+      "texto": "O workstream escuta canais, remove duplicatas contra issues e alertas existentes, pesa cada item contra a meta e produz uma especificação para revisão. Aprovada a spec, abre o PR e o acompanha até ficar pronto para merge. Em L1 há pausa humana na spec, no PR e antes do merge. Em L4 o merge é automático.",
+      "t": 565,
+      "legenda": "Cada etapa do fluxo vira um ponto de checagem que pode ser relaxado.",
+      "print": "img/PEkRWqhBbl4/2.jpg",
+      "descricao": "Slide 'It takes on more on its own': orquestrador faz intake e triagem a cada 30 min. Fontes: Slack, Sentry e Linear, com pull, dedupe e peso pela meta."
+    },
+    {
+      "titulo": "Validação com juiz de risco e política fora do alcance do PR",
+      "texto": "Todo PR passa por revisão de código, de segurança, QA dedicado e preview ao vivo. Depois, um juiz de risco recebe o diff e um checkout do repositório para compilar e testar. A política dele vem da branch principal, então a mudança em análise não consegue reescrever as regras que a julgam.",
+      "t": 700,
+      "legenda": "A política do juiz fica fora do alcance do PR que ele avalia.",
+      "print": "img/PEkRWqhBbl4/3.jpg",
+      "descricao": "Slide 'Every PR passes the same gates before it merges': PR passa por code review, security review e QA, depois pelo risk judge antes do merge."
+    },
+    {
+      "titulo": "Métrica de subida de nível: merge sem arrependimento",
+      "texto": "A Factory mede a parcela de mudanças que são mergeadas e nunca precisam de reversão ou correção seguinte. Compara PRs escritos por agente e por humano lado a lado. Só quando o agente quebra menos que o humano, de forma mensurável, o workstream sobe para L4. A analogia é a liberação de carros autônomos.",
+      "t": 755,
+      "legenda": "O critério de promoção para L4 é uma taxa comparada com a humana.",
+      "print": "img/PEkRWqhBbl4/4.jpg",
+      "descricao": "Gráfico ilustrativo 'the regret-free merge rate': curva de PRs escritos por IA cruza a linha de humanos no ponto marcado 'L4: let it merge'."
+    }
+  ],
+  "conceitos": [
+    {
+      "nome": "Software factory",
+      "traducao": "fábrica de software",
+      "nivel": "intermediario",
+      "chave": "software factory",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Mission",
+      "traducao": "missão do agente",
+      "nivel": "basico",
+      "chave": "mission",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": false
+    },
+    {
+      "nome": "Code Mode",
+      "traducao": "tratar ferramentas MCP como código que o modelo escreve e navega",
+      "nivel": "avancado",
+      "chave": "code mode",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Sandbox",
+      "traducao": "ambiente isolado para rodar o código",
+      "nivel": "basico",
+      "chave": "sandbox",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Agente persistente",
+      "traducao": "agente que mantém objetivo e contexto e trabalha em segundo plano",
+      "nivel": "intermediario",
+      "chave": "agente persistente",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": false
+    },
+    {
+      "nome": "Triage",
+      "traducao": "triagem de tarefas",
+      "nivel": "basico",
+      "chave": "triage",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Adversarial review",
+      "traducao": "revisão adversarial por outro modelo",
+      "nivel": "intermediario",
+      "chave": "adversarial review",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Revert",
+      "traducao": "reversão de um PR já mergeado",
+      "nivel": "basico",
+      "chave": "revert",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    }
+  ],
+  "leitura_critica": "O talk é apresentação de produto da Factory, que vende as peças para montar a fábrica. Todos os números de produção (800 PRs, 99% escritos pelo Droid, 52% via workstreams) são da própria empresa, sem metodologia ou auditoria externa. Não mostra a taxa de merge sem arrependimento, a métrica que justificaria o L4. Dizer que o Droid é melhor e mais barato que todo agente do mercado também fica sem comparação. O dogfooding vale como indício, não como prova para outros times.",
+  "acoes": [
+    "Liste os sinais que seu time já recebe (alertas, bugs no Slack, testes instáveis, tickets parados) e marque o que mais consome tempo.",
+    "Meça a taxa de merge sem arrependimento do seu repositório: PRs mergeados na última sprint sem revert nem correção em até alguns dias.",
+    "Defina por escrito os níveis de autonomia de um agente de código: onde um humano aprova a spec, o PR e o merge.",
+    "Teste o padrão de code mode numa tarefa em lote: peça ao modelo um script que faça as chamadas e imprima só o resumo."
+  ],
+  "numeros": [
+    {
+      "valor": "1 mi para 60 mil",
+      "contexto": "tokens ao mover 150 tickets, ferramentas separadas contra programa",
+      "t": 279
+    },
+    {
+      "valor": "800 PRs",
+      "contexto": "na dev branch em uma semana de outubro, 99% escritos por Droid",
+      "t": 813
+    },
+    {
+      "valor": "52%",
+      "contexto": "dos PRs enviados vêm de workstreams",
+      "t": 813
+    },
+    {
+      "valor": "53 PRs/semana",
+      "contexto": "workstream que corrige bugs vindos de um canal do Slack",
+      "t": 845
+    }
+  ],
+  "rotulo": "Como ampliar a autonomia de agentes de código em etapas",
+  "objetivo": "desenhar um fluxo de agente de código com níveis de autonomia e uma métrica para decidir quando liberar o merge automático",
+  "perguntas": [
+    {
+      "tipo": "lembrar",
+      "pergunta": "Que três problemas das Missions levaram a Factory a criar os Workstreams?",
+      "resposta": "O plano era fechado e não aceitava interação durante a execução. Custo e prazo cresceram, porque a revisão adversarial elevou o escopo de cerca de 60 para mais de 200 features. O contexto ficava preso a uma pessoa."
+    },
+    {
+      "tipo": "aplicar",
+      "pergunta": "Você quer um agente que corrige testes instáveis do seu repositório. Como definiria os níveis de autonomia e o critério para subir de L1?",
+      "resposta": "Em L1 o agente propõe a spec, abre o PR e espera aprovação humana antes do merge. Registre quantos PRs saem corretos e sem revert. Quando a taxa for estável e comparável à de PRs humanos, passe para merge automático em PRs de baixo risco, mantendo a revisão nos demais."
+    },
+    {
+      "tipo": "criticar",
+      "pergunta": "Que evidência falta para aceitar que a taxa de merge sem arrependimento justifica o L4?",
+      "resposta": "O talk não mostra o valor dessa taxa para agente e humano, nem o intervalo de tempo para contar uma reversão, nem a metodologia. Os números de produção são da própria Factory, que vende a plataforma. Falta comparação independente em outros times e tipos de código."
+    }
+  ],
+  "experimento": {
+    "titulo": "Calcule sua taxa de merge sem arrependimento",
+    "minutos": 30,
+    "precisa": "Um repositório no GitHub com histórico de PRs e a CLI gh ou uma planilha",
+    "passos": [
+      "Liste os PRs mergeados nos últimos 30 dias, separando os que tiveram ajuda de agente dos escritos só por humanos, se houver marcação.",
+      "Marque os que tiveram revert ou correção em até 7 dias, olhando commits com revert, fix ou hotfix que citam o PR.",
+      "Calcule, para cada grupo, a fração sem revert nem correção seguinte.",
+      "Escreva uma regra simples de promoção, como subir um nível de autonomia quando o grupo do agente igualar ou superar o dos humanos em pelo menos 30 PRs."
+    ],
+    "sucesso": "Você tem uma planilha com as duas taxas e uma regra escrita de quando liberar mais autonomia ao agente."
+  },
+  "consolidado_em": "2026-12-15T10:16:20+00:00"
+}

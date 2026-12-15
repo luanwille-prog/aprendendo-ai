@@ -1,0 +1,206 @@
+{
+  "id": "8qaJcrhTraA",
+  "titulo": "Keep the Harness, Own Your Inference — Francisco Javier Arceo, Baseten",
+  "titulo_curto": "Keep the Harness, Own Your Inference",
+  "palestrante": "Francisco Javier Arceo, Baseten",
+  "url": "https://www.youtube.com/watch?v=8qaJcrhTraA",
+  "duracao": 2383,
+  "publicado_ts": 1797170429,
+  "edicao": "2026-12-14",
+  "tese": "Você pode manter o harness que já usa e rodar o servidor por conta própria: estado, ferramentas e compactação passam a viver num servidor aberto.",
+  "tldr": [
+    "Harnesses como Codex e Claude Code conversam com uma API de servidor que guarda estado, executa ferramentas e compacta contexto. Esse miolo é opaco nos provedores fechados.",
+    "O vLLM Agentic API, projeto mantido pelo palestrante, reproduz esse miolo com modelos de pesos abertos. Ele aceita os contratos Responses da OpenAI e Messages da Anthropic e persiste o estado em SQLite ou PostgreSQL.",
+    "A visão é escalar do notebook para uma frota em Kubernetes com serving desagregado, em que o servidor de agentes roda em CPU e o prefill e o decode rodam em GPU. A base seria rodar enxames de agentes com reaproveitamento de cache."
+  ],
+  "tema": "infraestrutura",
+  "complexidade": 4,
+  "ideias": [
+    {
+      "titulo": "O ciclo do agente tem dois lados",
+      "texto": "Quando você pede ao Codex para corrigir um bug, o cliente roda ferramentas locais, como ler e editar arquivos. O servidor também roda um ciclo próprio, com raciocínio e ferramentas de servidor. O ciclo do agente atravessa dois ambientes de execução: o harness local e o servidor.",
+      "t": 188,
+      "legenda": "O ciclo do agente se divide entre o que roda no cliente e o que roda no servidor.",
+      "print": "img/8qaJcrhTraA/0.jpg",
+      "descricao": "Slide 'You ask Codex to fix a bug. It does. How?': diagrama com cliente/harness (Codex), servidor da API Responses e motor de inferência."
+    },
+    {
+      "titulo": "Só o delta viaja pela rede",
+      "texto": "A API Responses é stateful. A cada turno o cliente manda só a parte nova e o ID da resposta anterior. O servidor reidrata o histórico completo, o que economiza rede e ajuda o cache de prompt. A Anthropic adotou um padrão parecido com o Messages, segundo o palestrante.",
+      "t": 1151,
+      "legenda": "O ID da resposta anterior substitui o reenvio de todo o histórico.",
+      "print": null,
+      "descricao": null
+    },
+    {
+      "titulo": "RAG pronto dentro da API",
+      "texto": "A ferramenta de file search recebe o arquivo, e o servidor faz chunking, embedding e busca híbrida. O palestrante criou um vector store com Milvus e consultou um artigo sobre Elastic Net, com citações dos trechos. Ele afirma que os benchmarks de recuperação ficaram na mesma faixa do OpenAI.",
+      "t": 1499,
+      "legenda": "Resultados de recuperação do projeto aberto ao lado dos da OpenAI, em três conjuntos.",
+      "print": null,
+      "descricao": null
+    },
+    {
+      "titulo": "O que sobrevive à compactação",
+      "texto": "Na compactação automática, o servidor resume o histórico antigo e gera um novo ID de compactação. O palestrante lista o que precisa sobreviver: restrições da tarefa, trabalho pendente, documentos recuperados e chamadas executadas. Logs supérfluos podem ser descartados. O histórico completo continua guardado no servidor para auditoria.",
+      "t": 1712,
+      "legenda": "A tarefa e o ticket seguem presentes depois da compactação.",
+      "print": "img/8qaJcrhTraA/3.jpg",
+      "descricao": "Slide 'What happens when the context fills up?': gráfico de contexto ativo com dois eventos compact e fidelidade da tarefa, em que as restrições perdidas caem."
+    },
+    {
+      "titulo": "Servidor de agente em CPU, modelo em GPU",
+      "texto": "Num cluster Kubernetes, o servidor agêntico só reidrata estado e executa ferramentas, trabalho de CPU. Um roteador envia a requisição ao pod de prefill, depois ao de decode, em ciclo quando há ferramenta. Separar as etapas evita gastar GPU com trabalho que CPU resolve.",
+      "t": 1867,
+      "legenda": "O caminho da requisição entre servidor de agente, prefill e decode.",
+      "print": "img/8qaJcrhTraA/4.jpg",
+      "descricao": "Slide 'From one machine to a Kubernetes fleet': Harness, Agentic API em gateways, PostgreSQL, Tools, llm-d router, pool de prefill e pool de decode em GPU."
+    }
+  ],
+  "conceitos": [
+    {
+      "nome": "Harness",
+      "traducao": "estrutura que roda o agente",
+      "nivel": "basico",
+      "chave": "harness",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Agent loop",
+      "traducao": "ciclo do agente",
+      "nivel": "basico",
+      "chave": "agent loop",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "vLLM",
+      "traducao": "motor open source para servir LLMs",
+      "nivel": "intermediario",
+      "chave": "vllm",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Compaction",
+      "traducao": "compactação do contexto",
+      "nivel": "intermediario",
+      "chave": "compaction",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Rehydration",
+      "traducao": "Reidratação, retomada do estado de um agente após queda",
+      "nivel": "avancado",
+      "chave": "rehydration",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "KV cache",
+      "traducao": "cache de chaves e valores da atenção",
+      "nivel": "intermediario",
+      "chave": "kv cache",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Busca híbrida",
+      "traducao": "combinação de keyword e semântica",
+      "nivel": "intermediario",
+      "chave": "busca híbrida",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Disaggregation",
+      "traducao": "desagregação: separar etapas em máquinas diferentes",
+      "nivel": "avancado",
+      "chave": "disaggregation",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    }
+  ],
+  "leitura_critica": "O palestrante mantém o vLLM Agentic API e trabalha na Baseten, que vende inferência, então o talk também é divulgação do projeto. O benchmark de recuperação, com defaults e três conjuntos, não mostra variância nem custo. As demos rodam um modelo pequeno num DGX Spark e não provam o desempenho em escala. Enxames em frota são especulação dele, apoiada em relatos públicos que ele não verificou.",
+  "acoes": [
+    "Instale o vLLM Agentic API seguindo o repositório do projeto e aponte o Codex CLI para um modelo local pequeno.",
+    "Em uma chamada à API Responses, guarde o response.id e refaça o turno seguinte enviando só a mensagem nova, para ver o estado no servidor.",
+    "Suba um vector store local e teste a ferramenta file search com um PDF seu, conferindo as citações devolvidas.",
+    "Revise o último prompt compactado de uma sessão longa e liste o que se perdeu da tarefa."
+  ],
+  "numeros": [
+    {
+      "valor": "128 GB",
+      "contexto": "memória unificada do DGX Spark usado nas demos",
+      "t": 437
+    },
+    {
+      "valor": "US$ 10 milhões",
+      "contexto": "custo alegado do enxame que atacou Navier-Stokes",
+      "t": 1931
+    },
+    {
+      "valor": "3",
+      "contexto": "conjuntos de benchmark de recuperação comparados com a OpenAI",
+      "t": 1499
+    }
+  ],
+  "rotulo": "Harness conhecido, inferência sua: servidor agêntico aberto",
+  "objetivo": "desenhar o fluxo de uma requisição entre um harness de código e um servidor agêntico com vLLM, apontando onde ficam estado e ferramentas",
+  "perguntas": [
+    {
+      "tipo": "lembrar",
+      "pergunta": "O que o cliente envia a cada turno na API Responses stateful, e o que o servidor faz com isso?",
+      "resposta": "Envia só a parte nova (o delta) e o ID da resposta anterior. O servidor reidrata o histórico completo guardado e usa esse contexto na inferência."
+    },
+    {
+      "tipo": "aplicar",
+      "pergunta": "Você tem uma sessão de agente longa que perde o fio. O que deve sobreviver a uma compactação automática?",
+      "resposta": "Restrições da tarefa, trabalho não terminado, documentos recuperados e chamadas de ferramenta executadas. Logs que não servem ao objetivo podem ser resumidos ou cortados."
+    },
+    {
+      "tipo": "criticar",
+      "pergunta": "Que ressalvas cabem ao benchmark que mostra o projeto aberto no mesmo nível do file search da OpenAI?",
+      "resposta": "O autor mantém o projeto e trabalha numa empresa de inferência. A comparação usou configurações padrão e três conjuntos, sem custo, latência ou variância. Vale repetir com seus próprios dados."
+    }
+  ],
+  "experimento": {
+    "titulo": "Estado no servidor com a API Responses",
+    "minutos": 25,
+    "precisa": "Python, uma chave de API compatível com Responses (OpenAI ou um servidor vLLM local)",
+    "passos": [
+      "Crie um cliente OpenAI em Python e faça uma chamada responses.create com uma pergunta curta, imprimindo o response.id.",
+      "Faça uma segunda chamada passando previous_response_id com esse ID e uma pergunta que dependa da primeira, sem reenviar o histórico.",
+      "Confira se o modelo respondeu com o contexto correto e registre o tamanho do payload de cada chamada.",
+      "Repita a segunda chamada sem o ID e compare a resposta."
+    ],
+    "sucesso": "A segunda chamada responde corretamente usando só o ID, e a mesma pergunta sem o ID perde o contexto."
+  },
+  "consolidado_em": "2026-12-15T10:16:20+00:00"
+}
