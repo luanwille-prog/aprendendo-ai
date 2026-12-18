@@ -1,0 +1,249 @@
+{
+  "id": "d9EXwn1Eshs",
+  "titulo": "Hands-on Gitar: An AI Code Verification Agent for Your CI — Taylor Luttrell-Williams, Sonar",
+  "titulo_curto": "Hands-on Gitar: An AI Code Verification Agent for Your CI",
+  "palestrante": "Taylor Luttrell-Williams, Sonar",
+  "url": "https://www.youtube.com/watch?v=d9EXwn1Eshs",
+  "duracao": 2662,
+  "publicado_ts": 1797451229,
+  "edicao": "2026-12-17",
+  "tese": "Código gerado por agente passa nos testes e ainda viola a intenção do negócio, então a revisão precisa de contexto e regras escritas.",
+  "tldr": [
+    "Taylor Luttrell-Williams, da Sonar, mostra numa oficina prática o Gitar, um agente de revisão de código e de CI que roda como app do GitHub e analisa cada pull request aberto.",
+    "Em três PRs de um app de ingressos, o agente acha um bug de intenção (cancelar um ingresso transferido), aplica regras escritas em markdown (preço final com taxas) e diagnostica uma falha de CI com correção e merge automáticos.",
+    "O talk é também uma demonstração de produto da Sonar, sem métricas de acerto, e os casos são construídos para o agente brilhar."
+  ],
+  "tema": "engenharia-de-software",
+  "complexidade": 3,
+  "ideias": [
+    {
+      "titulo": "Revisão sem contexto já acha bug de intenção",
+      "texto": "No primeiro PR, que permite transferir ingressos, o Gitar sem nenhuma configuração aponta que quem transferiu ainda pode cancelar e pedir reembolso, o que invalida o ingresso do novo dono. Não é erro de sintaxe nem teste quebrado. É uma falha entre o que a mudança queria fazer e o que ela permite. Para corrigir, basta comentar \"gitar fix\" no PR.",
+      "t": 1281,
+      "legenda": "A revisão padrão achou um buraco de regra de negócio, não um erro de código.",
+      "print": "img/d9EXwn1Eshs/0.jpg",
+      "descricao": "Comentário do Gitar no PR de transferência: 'Bug: Buyer can still cancel and refund after transferring tickets away', em boxoffice/transfers.py."
+    },
+    {
+      "titulo": "Instruções e regras guiam a revisão",
+      "texto": "O segundo PR cria a pasta .gitar/review com um markdown de preço final: todo preço mostrado ao cliente já inclui as taxas obrigatórias. Uma regra funciona como gatilho: se o PR muda como o preço é calculado ou devolvido, o Gitar posta uma tabela \"price display check\" com cada endpoint e se o preço é final. O revisor humano vê a checagem pronta.",
+      "t": 1689,
+      "legenda": "Uma regra escrita em texto virou checagem automática com resposta sim ou não por endpoint.",
+      "print": "img/d9EXwn1Eshs/1.jpg",
+      "descricao": "Tabela 'Price display check' do PR: endpoints, campos e preço pago por ingresso; price_cents marcado 'no' e POST /orders total_cents marcado 'yes'."
+    },
+    {
+      "titulo": "Diagnóstico de falha de CI",
+      "texto": "No terceiro PR, o teste \"ticket cannot be scanned twice\" falha. O Gitar lê o log, explica que o refactor removeu a guarda de check-in e que um ingresso já usado passa a retornar 200 em vez de 409. Ele classifica como bug e aponta o local no código, sem exigir que a pessoa abra o log do pytest.",
+      "t": 2106,
+      "legenda": "O agente transforma um log de teste quebrado numa causa legível.",
+      "print": "img/d9EXwn1Eshs/2.jpg",
+      "descricao": "Comentário do Gitar no PR do QR: 'CI failed', teste retorna 200 em vez de 409; 'Bug: Already-checked-in guard dropped'; Code Review bloqueado."
+    },
+    {
+      "titulo": "Auto apply e auto merge com travas do GitHub",
+      "texto": "Para o merge automático funcionar, o repositório precisa permitir auto merge e ter um ruleset ativo que exige o workflow de testes verde. Depois, dois comandos em comentário (auto apply e auto merge) deixam o Gitar corrigir e integrar sozinho quando o CI passa. O limite de segurança continua sendo o teste obrigatório, que fica no GitHub.",
+      "t": 1912,
+      "legenda": "A trava do merge automático é uma configuração do GitHub, fora do agente.",
+      "print": "img/d9EXwn1Eshs/3.jpg",
+      "descricao": "Tela de ruleset no GitHub com 'Require status checks to pass' marcado e a lista 'No checks have been added', sem nenhum check obrigatório ainda."
+    },
+    {
+      "titulo": "Verificação entre repositórios e PRs",
+      "texto": "Nos recursos avançados, mostrados rapidamente no painel, o agente procura PRs que fazem merge limpo mas quebram outro repositório, e pares de PRs em andamento que funcionam isolados e quebram juntos. O palestrante apresenta também um recurso de memória de convenções e segurança agêntica, sem demonstração de resultados.",
+      "t": 2546,
+      "legenda": "O grafo mostra como uma mudança em um repositório pode quebrar outro.",
+      "print": null,
+      "descricao": null
+    }
+  ],
+  "conceitos": [
+    {
+      "nome": "Pull request",
+      "traducao": "pedido de integração de código",
+      "nivel": "basico",
+      "chave": "pull request",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "CI (integração contínua)",
+      "traducao": "testes e checagens automáticas a cada mudança",
+      "nivel": "basico",
+      "chave": "ci (integração contínua)",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Regra de negócio",
+      "traducao": "norma da empresa que o código precisa respeitar",
+      "nivel": "basico",
+      "chave": "regra de negócio",
+      "analogia": "Uma regra de negócio é como o aviso na cozinha do restaurante dizendo que todo prato sai com a guarnição incluída no preço do cardápio.",
+      "explicacao": [
+        "Regra de negócio (business rule) é uma norma da empresa que o sistema precisa respeitar, como cobrar no caixa o mesmo preço que aparece na vitrine.",
+        "Ela nasce da decisão da empresa e costuma morar na cabeça de alguém experiente ou numa página de documentação, longe do código.",
+        "O código pode compilar e passar em todos os testes e ainda assim quebrar a regra, porque ninguém escreveu um teste para ela.",
+        "No talk, a regra de preço final vira um arquivo markdown na pasta .gitar/review, e o agente de revisão lê esse texto junto com o diff do pull request.",
+        "Uma regra extra funciona como gatilho e, quando o PR mexe no cálculo de preço, o agente posta uma tabela por endpoint dizendo se o preço mostrado já inclui as taxas."
+      ],
+      "pre_requisitos": [
+        "Pull request",
+        "Prompt",
+        "Agente de IA"
+      ],
+      "desenho": {
+        "nos": [
+          {
+            "rotulo": "REGRA EM MARKDOWN",
+            "nota": "Preço mostrado inclui todas as taxas"
+          },
+          {
+            "rotulo": "PR MUDA O PREÇO",
+            "nota": "A condição da regra é atendida"
+          },
+          {
+            "rotulo": "AGENTE COMPARA",
+            "nota": "Lê a regra junto com o diff"
+          },
+          {
+            "rotulo": "TABELA NO PR",
+            "nota": "Sim ou não por endpoint"
+          }
+        ]
+      },
+      "no_glossario": false
+    },
+    {
+      "nome": "Vulnerabilidade de lógica de negócio",
+      "traducao": "falha em que o código roda certo, mas a regra do negócio é violada",
+      "nivel": "intermediario",
+      "chave": "vulnerabilidade de lógica de negócio",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": false
+    },
+    {
+      "nome": "Falso positivo",
+      "traducao": "alerta de problema que não existe",
+      "nivel": "basico",
+      "chave": "falso positivo",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Autofix",
+      "traducao": "correção automática de problemas até o PR ficar verde",
+      "nivel": "intermediario",
+      "chave": "autofix",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "SAST",
+      "traducao": "análise estática de segurança do código",
+      "nivel": "intermediario",
+      "chave": "sast",
+      "analogia": "SAST é como um corretor de redação que confere a gramática do texto inteiro com uma lista fixa de regras, sem precisar ler o texto em voz alta.",
+      "explicacao": [
+        "SAST (Static Application Security Testing, teste estático de segurança de aplicação) é uma ferramenta que lê o código em busca de falhas de segurança.",
+        "Estático quer dizer que ela analisa o código parado, sem executar o programa.",
+        "Ela segue regras fixas e determinísticas, então o mesmo código gera sempre o mesmo resultado, por exemplo ao achar uma senha escrita no código ou uma consulta ao banco montada com texto do usuário.",
+        "Um revisor de IA é probabilístico e pode achar falhas de intenção que nenhuma regra fixa prevê, mas pode variar de uma execução para outra.",
+        "O palestrante defende usar os dois juntos no pull request, com o SAST cobrindo padrões conhecidos e a IA cobrindo o contexto do negócio."
+      ],
+      "pre_requisitos": [
+        "Pull request",
+        "LLM"
+      ],
+      "desenho": null,
+      "no_glossario": false
+    },
+    {
+      "nome": "Teste flaky",
+      "traducao": "teste instável, que falha ou passa sem mudança no código",
+      "nivel": "intermediario",
+      "chave": "teste flaky",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    }
+  ],
+  "leitura_critica": "É uma oficina de produto da Sonar, feita para vender o Gitar com trial de 14 dias. Não há taxa de acerto, de falsos positivos nem custo por PR. A afirmação de alto sinal e pouco ruído fica sem evidência. Os três PRs foram desenhados para o agente achar o problema, e a revisão de um deles demorou a responder ao vivo. O palestrante admite que revisão por IA é probabilística e deve complementar análise determinística, o que a Sonar também vende. Auto merge sem humano é arriscado, e a afirmação sobre pesos por senioridade do revisor não foi demonstrada.",
+  "acoes": [
+    "Escreva em markdown uma regra de negócio do seu produto (por exemplo, preço mostrado igual ao cobrado) e cole no prompt de um revisor de IA junto de um diff real.",
+    "Crie um PR de teste que quebre uma regra de negócio sem quebrar nenhum teste e veja se sua ferramenta de revisão atual aponta o problema.",
+    "Revise as regras de branch do seu repositório e confirme que o workflow de testes está marcado como check obrigatório antes de qualquer merge automático.",
+    "Pegue uma falha de CI recente e peça a um modelo para classificar a causa como bug real, teste instável ou infraestrutura, comparando com o diagnóstico da sua equipe."
+  ],
+  "numeros": [
+    {
+      "valor": "14 dias",
+      "contexto": "trial gratuito do Gitar na edição Pro",
+      "t": 75
+    },
+    {
+      "valor": "cerca de metade",
+      "contexto": "do público já usa revisor de IA no CI",
+      "t": 172
+    },
+    {
+      "valor": "US$ 3,50",
+      "contexto": "taxa de serviço por ingresso no PR de preço",
+      "t": 1502
+    },
+    {
+      "valor": "200 e não 409",
+      "contexto": "código devolvido ao escanear um QR já usado",
+      "t": 2106
+    }
+  ],
+  "rotulo": "Verificar PRs de agentes com o Gitar, na prática",
+  "objetivo": "montar um fluxo de revisão com regras de negócio escritas e correção automática de PRs que falham no CI",
+  "perguntas": [
+    {
+      "tipo": "lembrar",
+      "pergunta": "O que o Gitar usa como contexto para revisar um PR, além do diff?",
+      "resposta": "Comentários e descrição do PR, logs de CI de todas as etapas, instruções do projeto (pasta .gitar/review) e regras que atuam como gatilhos sob certas condições."
+    },
+    {
+      "tipo": "aplicar",
+      "pergunta": "Como você faria um revisor de IA barrar PRs que mostram um preço menor do que o cobrado no checkout?",
+      "resposta": "Escreva a política em markdown (preço mostrado inclui todas as taxas obrigatórias) e uma regra que, quando o PR mexe no cálculo de preço, gere uma tabela por endpoint com campo, valor pago e se é preço final."
+    },
+    {
+      "tipo": "criticar",
+      "pergunta": "Que evidência falta para confiar no auto merge do Gitar em produção?",
+      "resposta": "Faltam taxas de acerto e de falso positivo em repositórios reais, custo por PR e casos de falha. O talk mostra três PRs montados pelo vendedor. A segurança real vem do check obrigatório no GitHub, não do agente."
+    }
+  ],
+  "experimento": {
+    "titulo": "Regra de negócio escrita como revisor de PR",
+    "minutos": 30,
+    "precisa": "Claude ou ChatGPT e um repositório pequeno seu ou público com um diff simples",
+    "passos": [
+      "Escolha uma regra de negócio do seu projeto e escreva em cinco linhas de markdown, como no arquivo all-in pricing.",
+      "Gere um diff pequeno que viole a regra sem quebrar nenhum teste, por exemplo somando uma taxa só no checkout.",
+      "Cole a regra e o diff no modelo e peça uma tabela de verificação com endpoint, campo e se respeita a regra.",
+      "Repita o pedido sem a regra e compare o que o modelo percebe nas duas versões."
+    ],
+    "sucesso": "Com a regra escrita o modelo aponta a violação na tabela; sem ela, deixa passar ou comenta só estilo."
+  },
+  "consolidado_em": "2026-12-18T13:52:47+00:00"
+}

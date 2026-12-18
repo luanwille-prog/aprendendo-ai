@@ -1,0 +1,244 @@
+{
+  "id": "bQp756z71R0",
+  "titulo": "Our Agents Shipped 6,000 PRs. Now They Build Features — Alex Lebedev, PostHog",
+  "titulo_curto": "Our Agents Shipped 6,000 PRs. Now They Build Features",
+  "palestrante": "Alex Lebedev, PostHog",
+  "url": "https://www.youtube.com/watch?v=bQp756z71R0",
+  "duracao": 3505,
+  "publicado_ts": 1797364832,
+  "edicao": "2026-12-17",
+  "tese": "Agentes que consomem dados do produto só valem se o filtro de relatórios, a memória e a checagem pós-merge poupam a atenção humana.",
+  "tldr": [
+    "A PostHog liga fontes de dados do produto (erros, replays de sessão, tickets) a um pipeline que agrupa os sinais, pesquisa se vale corrigir e entrega um PR ou um relatório.",
+    "Scouts são agentes agendados com memória em arquivos markdown. Rubricas e benchmarks escolhem modelo e configuração, e um modelo pequeno ranqueia os relatórios para o humano ler pouco.",
+    "Depois de cada merge entra uma checagem barata de acompanhamento. A revisão usa agentes isolados, e o time recusa merge automático sem humano."
+  ],
+  "tema": "agentes",
+  "complexidade": 3,
+  "ideias": [
+    {
+      "titulo": "Do erro no produto ao PR",
+      "texto": "Na demo, um botão sem efeito gera exceções no rastreio de erros e frustração nos replays. O sistema junta os sinais em um relatório, abre o PR e, depois do merge, o site corrige o bug. O dono do projeto só revisa e aprova.",
+      "t": 296,
+      "legenda": "Um bug vira relatório e PR a partir de duas fontes de sinal.",
+      "print": "img/bQp756z71R0/0.jpg",
+      "descricao": null
+    },
+    {
+      "titulo": "Pipeline que descarta mais do que gera",
+      "texto": "O fluxo ingere a fonte, remove ruído, faz checagem de segurança, agrupa por semelhança semântica e pesquisa se vale corrigir. Assim 200 issues viram um PR só. Muitos problemas viram relatório, não código, porque exigem intervenção humana.",
+      "t": 574,
+      "legenda": "O valor está nas etapas que filtram, não nas que geram.",
+      "print": "img/bQp756z71R0/1.jpg",
+      "descricao": null
+    },
+    {
+      "titulo": "Rubricas para escolher modelo de cada scout",
+      "texto": "Cada scout recebe uma rubrica, por exemplo checar se o dado do cliente foi confirmado por fontes diferentes. O time roda variações de modelo e esforço em paralelo. No exemplo, o modelo médio rende quase o mesmo que o de esforço máximo, e o mais barato falha na tarefa.",
+      "t": 1608,
+      "legenda": "A tabela mostra qual modelo compensa para uma tarefa específica.",
+      "print": "img/bQp756z71R0/2.jpg",
+      "descricao": null
+    },
+    {
+      "titulo": "Modelo pequeno que ranqueia relatórios",
+      "texto": "Uma rede neural pequena prevê quais relatórios serão abertos, acionados e corrigidos. O gráfico compara com a escolha aleatória, que acertaria 20% do top 20. Lista curta importa, porque clientes que recebiam centenas de relatórios desistiam de ler.",
+      "t": 1732,
+      "legenda": "O ranking supera o acaso e reduz o volume que o humano precisa ler.",
+      "print": "img/bQp756z71R0/3.jpg",
+      "descricao": null
+    },
+    {
+      "titulo": "Checagem de acompanhamento depois do merge",
+      "texto": "Agente é incerto, então cada merge ganha uma verificação barata. No caso de teste instável, basta consultar o CI e ver se o teste parou de falhar. Se não parou, o relatório reabre. Isso cobre bases de código muito diferentes, de Django a Laravel.",
+      "t": 2205,
+      "legenda": "A correção só conta como resolvida quando uma checagem confirma.",
+      "print": "img/bQp756z71R0/4.jpg",
+      "descricao": null
+    }
+  ],
+  "conceitos": [
+    {
+      "nome": "Scout",
+      "traducao": "agente agendado, sem gatilho, que vigia uma tarefa específica",
+      "nivel": "intermediario",
+      "chave": "scout",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": false
+    },
+    {
+      "nome": "Persistent memory",
+      "traducao": "memória persistente",
+      "nivel": "intermediario",
+      "chave": "persistent memory",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Rubric",
+      "traducao": "rubrica de critérios de avaliação",
+      "nivel": "intermediario",
+      "chave": "rubric",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Benchmark",
+      "traducao": "teste padronizado de desempenho",
+      "nivel": "intermediario",
+      "chave": "benchmark",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Sandbox",
+      "traducao": "ambiente isolado para rodar o código",
+      "nivel": "basico",
+      "chave": "sandbox",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Software factory",
+      "traducao": "fábrica de software",
+      "nivel": "intermediario",
+      "chave": "software factory",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Inversão de modelo",
+      "traducao": "revisar o código com um modelo diferente do que o escreveu",
+      "nivel": "avancado",
+      "chave": "inversão de modelo",
+      "analogia": "A inversão de modelo é como pedir a outro professor para corrigir a prova, porque quem preparou o gabarito tende a não ver os próprios erros.",
+      "explicacao": [
+        "Quem escreve um texto tem dificuldade de achar os próprios erros. Por isso alguém diferente faz a revisão.",
+        "Com IA vale a mesma ideia. O modelo que escreveu o código não revisa esse código, e outro modelo faz a revisão.",
+        "Na PostHog o trabalho tem três camadas separadas. Um agente revisa o PR (pull request, pedido de integração), outro valida os achados e um terceiro implementa as correções.",
+        "Cada camada roda isolada em uma sandbox (ambiente isolado) e pode usar outro fornecedor, como OpenAI numa etapa e Anthropic na seguinte. Assim os pontos cegos de um modelo não se repetem na etapa seguinte.",
+        "O custo sobe, porque cada PR passa por vários modelos. Segundo o palestrante, menos de 10% dos achados viram bug confirmado, e mais de 15 mil PRs passaram assim sem acidente grave."
+      ],
+      "pre_requisitos": [
+        "LLM",
+        "Agente de IA",
+        "Pull request"
+      ],
+      "desenho": {
+        "nos": [
+          {
+            "rotulo": "MODELO A ESCREVE",
+            "nota": "gera o código do PR"
+          },
+          {
+            "rotulo": "MODELO B REVISA",
+            "nota": "aponta possíveis bugs, isolado"
+          },
+          {
+            "rotulo": "MODELO C VALIDA",
+            "nota": "descarta achados falsos"
+          },
+          {
+            "rotulo": "OUTRO AGENTE CORRIGE",
+            "nota": "implementa só o que foi validado"
+          },
+          {
+            "rotulo": "PR REVISADO",
+            "nota": "nenhum modelo checou o próprio trabalho"
+          }
+        ]
+      },
+      "no_glossario": false
+    },
+    {
+      "nome": "Follow-up check",
+      "traducao": "checagem de acompanhamento após o merge",
+      "nivel": "intermediario",
+      "chave": "follow-up check",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": false
+    }
+  ],
+  "leitura_critica": "O palestrante vende o produto da própria empresa, e o texto mistura demo com pitch. Os números de impacto (PRs, sandboxes, relatórios) vêm de dados internos, sem metodologia nem grupo de comparação, e a legenda automática deixa alguns valores ambíguos. Não há taxa de PRs revertidos nem custo por relatório. A frase de que a revisão cruzada funciona vem de 15 mil PRs sem acidente grave, e isso mede só a PostHog. O ranking mostra ganho sobre o acaso, mas o próprio gráfico indica desempenho pior para clientes que para o time interno.",
+  "acoes": [
+    "Escolha uma tarefa recorrente do seu produto e escreva uma rubrica com 3 a 5 critérios verificáveis para avaliar um agente nela.",
+    "Rode a mesma tarefa em dois ou três modelos e níveis de esforço e compare nota e custo, em vez de escolher pela impressão.",
+    "Crie um arquivo markdown de memória para um agente agendado e faça com que ele leia e atualize esse arquivo a cada execução.",
+    "Adicione uma checagem barata depois de cada correção do agente, como rodar o teste que falhava ou consultar o CI, e reabra a tarefa se falhar."
+  ],
+  "numeros": [
+    {
+      "valor": "3 milhões",
+      "contexto": "sandboxes lançadas pelo self-driving (dado de quatro dias antes)",
+      "t": 170
+    },
+    {
+      "valor": "3.099",
+      "contexto": "PRs mergeados por uma única pessoa com o self-driving",
+      "t": 201
+    },
+    {
+      "valor": "2 a 2,5 tri",
+      "contexto": "tokens gastos por mês pela PostHog",
+      "t": 2490
+    },
+    {
+      "valor": "33",
+      "contexto": "incidentes reais usados para testar agentes de code review",
+      "t": 2931
+    }
+  ],
+  "rotulo": "Agentes que corrigem bugs e criam features sozinhos",
+  "objetivo": "desenhar um fluxo em que agentes agrupam sinais do produto, abrem PRs e checam o resultado depois do merge",
+  "perguntas": [
+    {
+      "tipo": "lembrar",
+      "pergunta": "Por que a PostHog espera cerca de 15 minutos antes de gerar PRs a partir de issues?",
+      "resposta": "Problemas relevantes costumam ser reportados por muitos clientes. A espera permite agrupar os sinais em um relatório e evitar centenas de PRs para o mesmo problema."
+    },
+    {
+      "tipo": "aplicar",
+      "pergunta": "Você tem um agente que corrige testes instáveis no seu repositório. Que checagem pós-merge adicionaria?",
+      "resposta": "Depois do merge, rodar ou consultar o CI para ver se o teste parou de falhar nas execuções seguintes. Se ainda falhar, reabrir a tarefa em vez de considerá-la resolvida."
+    },
+    {
+      "tipo": "criticar",
+      "pergunta": "Que evidência falta para aceitar que a revisão com agentes isolados é segura?",
+      "resposta": "Os 15 mil PRs sem acidente grave são dado interno, sem grupo de comparação nem taxa de reversões. Não se sabe se o resultado vale para bases de código de outras empresas, e quem fala vende o produto."
+    }
+  ],
+  "experimento": {
+    "titulo": "Compare modelos com uma rubrica pequena",
+    "minutos": 30,
+    "precisa": "Claude ou ChatGPT, uma planilha e 5 exemplos reais de uma tarefa sua",
+    "passos": [
+      "Escolha uma tarefa repetida, como resumir tickets de suporte, e separe 5 exemplos reais.",
+      "Escreva uma rubrica com 3 critérios que respondem sim ou não, por exemplo se citou o ID do ticket.",
+      "Rode os 5 exemplos em dois modelos ou dois níveis de esforço e anote o resultado em uma planilha.",
+      "Some os acertos de cada variação e compare com o custo ou o tempo de cada uma."
+    ],
+    "sucesso": "Você tem uma tabela com nota por rubrica e custo para cada variação e consegue justificar qual escolher."
+  },
+  "consolidado_em": "2026-12-18T13:52:47+00:00"
+}

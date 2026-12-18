@@ -1,0 +1,210 @@
+{
+  "id": "8DEN90VhnRo",
+  "titulo": "Warning: This Pull Request Contains Graphic Content — Stephen Chin & Cassandra Chin",
+  "titulo_curto": "Warning: This Pull Request Contains Graphic Content",
+  "palestrante": "Stephen Chin & Cassandra Chin",
+  "url": "https://www.youtube.com/watch?v=8DEN90VhnRo",
+  "duracao": 1532,
+  "publicado_ts": 1797343221,
+  "edicao": "2026-12-17",
+  "tese": "PR escrito por IA só é confiável se vier de evidência reconstruída dos traces, e um grafo barato reduz o custo desse trabalho.",
+  "tldr": [
+    "Descrições de PR geradas por agentes afirmam testes que não rodaram ou que rodaram antes da última mudança, porque o agente comprime o contexto e esquece o que fez.",
+    "O Tracetoon lê os traces do agente, escreve a descrição, revisa em laço e monta um brief de evidências num grafo (o novo banco Relate), que roda de forma determinística, sem LLM.",
+    "Com o brief pronto, um modelo da classe Sonnet escreve e dois revisores da classe Haiku checam em paralelo, e os autores medem ganho de qualidade e custo por PR menor em 20 PRs."
+  ],
+  "tema": "engenharia-de-software",
+  "complexidade": 3,
+  "ideias": [
+    {
+      "titulo": "O PR mente por falta de memória",
+      "texto": "O agente comprime o contexto durante o trabalho. Na hora de escrever o PR, ele tenta lembrar o que fez e inventa. Os autores mostram erros reais: um comando cd que mudou o diretório de trabalho e foi explicado errado, e testes citados que rodaram antes da última alteração de código.",
+      "t": 292,
+      "legenda": "Um PR real com afirmações sem prova sobre o que foi checado.",
+      "print": "img/8DEN90VhnRo/0.jpg",
+      "descricao": null
+    },
+    {
+      "titulo": "Laço de pesquisa, rascunho e revisão",
+      "texto": "O Tracetoon recorta os traces da branch, pesquisa, escreve um rascunho, revisa a descrição e reescreve com mais contexto até considerar o texto bom. Ele lê os logs do Codex e do Claude em vez de depender do contexto acumulado no laço de código. Sem a etapa de revisão, os PRs trazem mais erros factuais, mesmo com Opus.",
+      "t": 539,
+      "legenda": "O revisor é uma etapa obrigatória do fluxo, não um extra.",
+      "print": "img/8DEN90VhnRo/1.jpg",
+      "descricao": null
+    },
+    {
+      "titulo": "Modelo barato escreve mal, mesmo com revisão",
+      "texto": "Trocar tudo por modelos baratos corta custo, mas a escrita piora. Pelos testes dos autores, abaixo da classe Sonnet o texto sai em listas em negrito e muito procedural. O custo sobe com modelos maiores, e esse é o dilema que o grafo tenta resolver.",
+      "t": 662,
+      "legenda": "Qualidade de escrita cai com modelos menores, e o custo sobe com os maiores.",
+      "print": "img/8DEN90VhnRo/2.jpg",
+      "descricao": null
+    },
+    {
+      "titulo": "Brief de evidências em grafo",
+      "texto": "O Relate guarda o trace gravado, as edições, o pedido, a justificativa, a mudança enviada e o recibo de checagem. Um algoritmo vizinhança (e outro de comunidades, como Louvain) junta código, motivo e testes num brief pequeno. Montar o brief é lógica determinística em memória, sem chamar LLM.",
+      "t": 816,
+      "legenda": "O brief é um subconjunto pequeno de fatos ligados, não o log inteiro.",
+      "print": "img/8DEN90VhnRo/3.jpg",
+      "descricao": null
+    },
+    {
+      "titulo": "Um escritor forte e revisores baratos em paralelo",
+      "texto": "Com o brief melhor, a estratégia indicada é um modelo da classe Sonnet para escrever e revisores da classe Haiku, em paralelo, cada um focado numa tarefa: um em precisão, outro em completude. Os autores relatam melhor qualidade e custo por PR menor nos benchmarks.",
+      "t": 1162,
+      "legenda": "Resultados dos autores comparando a versão com grafo e a original.",
+      "print": "img/8DEN90VhnRo/4.jpg",
+      "descricao": null
+    }
+  ],
+  "conceitos": [
+    {
+      "nome": "Pull request",
+      "traducao": "pedido de integração de código",
+      "nivel": "basico",
+      "chave": "pull request",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Hallucination",
+      "traducao": "alucinação",
+      "nivel": "basico",
+      "chave": "hallucination",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Compactação de contexto",
+      "traducao": "resumir o histórico para caber na janela do modelo",
+      "nivel": "intermediario",
+      "chave": "compactação de contexto",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Trace",
+      "traducao": "registro estruturado da execução",
+      "nivel": "intermediario",
+      "chave": "trace",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Provenance",
+      "traducao": "proveniência (origem da informação)",
+      "nivel": "intermediario",
+      "chave": "provenance",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Banco de dados em grafo",
+      "traducao": "banco que guarda nós e relações",
+      "nivel": "intermediario",
+      "chave": "banco de dados em grafo",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Sistema determinístico",
+      "traducao": "deterministic system (mesma entrada, mesma saída)",
+      "nivel": "intermediario",
+      "chave": "sistema determinístico",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Slop",
+      "traducao": "trabalho que parece pronto, sem raciocínio por trás",
+      "nivel": "basico",
+      "chave": "slop",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    }
+  ],
+  "leitura_critica": "O talk também divulga dois produtos do próprio palco: o Tracetoon, de Cassandra, e o Relate, banco de Stephen, que trabalha na Neo4j e anunciou o lançamento um dia antes. Os benchmarks usam 20 PRs, em geral do próprio projeto, sem detalhar a escala exata, as notas dos juízes ou o intervalo de confiança. O ganho de qualidade citado (cerca de 2 e 4,4 pontos em 100) é pequeno e talvez caia dentro do ruído. A queda de custo não diz se o gasto da etapa de grafo entrou na conta. O tom de humor e a história de Alex dão pouco detalhe técnico.",
+  "acoes": [
+    "Peça ao seu agente que escreva o PR a partir dos logs da sessão, não da memória, e compare as afirmações de teste com o que realmente rodou.",
+    "Marque em cada PR de IA se os testes citados rodaram depois do último commit e anote quantos não rodaram.",
+    "Separe os modelos: um mais forte para escrever e dois mais baratos para revisar, um em precisão e outro em completude, e compare o custo."
+  ],
+  "numeros": [
+    {
+      "valor": "20 PRs",
+      "contexto": "amostra do benchmark com vários modelos e juízes",
+      "t": 1162
+    },
+    {
+      "valor": "2 e 4,4 pts",
+      "contexto": "ganho de qualidade (de 100) com Claude e com Codex",
+      "t": 1162
+    },
+    {
+      "valor": "31% a 41%",
+      "contexto": "queda de custo por PR, Claude 31% e Codex 38%",
+      "t": 1193
+    },
+    {
+      "valor": "71 testes",
+      "contexto": "testes aprovados no PR 8 revisado pelo novo fluxo",
+      "t": 1130
+    }
+  ],
+  "rotulo": "PRs de IA com evidência real e menos tokens",
+  "objetivo": "desenhar um fluxo que gera descrições de PR a partir dos traces do agente, com revisores em paralelo e custo menor",
+  "perguntas": [
+    {
+      "tipo": "lembrar",
+      "pergunta": "Por que a descrição de PR escrita no fim da sessão do agente costuma errar sobre os testes?",
+      "resposta": "O agente comprime o contexto ao longo do trabalho e, ao escrever o PR, tenta lembrar o que fez. Quanto mais compacta, mais ele esquece e inventa, e pode citar testes anteriores à última mudança."
+    },
+    {
+      "tipo": "aplicar",
+      "pergunta": "Como você montaria um fluxo parecido no seu time, com custo de tokens controlado?",
+      "resposta": "Extraia os traces da branch, monte de forma determinística um brief com mudanças, motivo e recibos de teste, use um modelo forte para escrever e dois revisores baratos em paralelo, um para precisão e outro para completude."
+    },
+    {
+      "tipo": "criticar",
+      "pergunta": "Que lacunas enfraquecem a conclusão de que o grafo melhora qualidade e custo?",
+      "resposta": "A amostra tem 20 PRs, em geral do próprio projeto. O ganho de qualidade é pequeno e sem intervalo de confiança. Os autores vendem as duas ferramentas, e um deles é da Neo4j, que faz bancos em grafo."
+    }
+  ],
+  "experimento": {
+    "titulo": "Cheque as afirmações de teste de um PR de IA",
+    "minutos": 30,
+    "precisa": "Um repositório com um PR escrito por IA, acesso ao histórico de comandos e Claude ou ChatGPT",
+    "passos": [
+      "Escolha um PR recente escrito por IA e liste cada afirmação sobre testes e checagens feitas.",
+      "Para cada afirmação, confira no histórico de comandos ou no CI se o comando rodou depois do último commit.",
+      "Peça ao modelo para reescrever a descrição usando só um brief com mudanças, motivo e resultados de testes que você montou.",
+      "Compare as duas versões e conte as afirmações sem prova em cada uma."
+    ],
+    "sucesso": "A versão feita com o brief tem menos afirmações sem prova, e você sabe indicar qual comando sustenta cada uma."
+  },
+  "consolidado_em": "2026-12-18T13:52:48+00:00"
+}

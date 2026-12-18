@@ -1,0 +1,274 @@
+{
+  "id": "ENfIOhcxbWg",
+  "titulo": "Build a Personal Agent with Exa Search — Jakub Hojsan, Exa",
+  "titulo_curto": "Build a Personal Agent with Exa Search",
+  "palestrante": "Jakub Hojsan, Exa",
+  "url": "https://www.youtube.com/watch?v=ENfIOhcxbWg",
+  "duracao": 3705,
+  "publicado_ts": 1797516023,
+  "edicao": "2026-12-17",
+  "tese": "Um agente pessoal se monta com quatro peças prontas: modelo, busca, navegador e memória. O trabalho difícil fica na proatividade.",
+  "tldr": [
+    "Jakub Hojsan, da Exa, conduz um workshop para montar um agente pessoal local com OpenRouter (modelo), Exa (busca), Kernel (navegador), Mem0 (memória) e Linq (mensagens).",
+    "Ele defende que 80% de um agente pessoal é memória, modelo, busca e navegador, e que os highlights da Exa economizam contexto ao devolver só os trechos relevantes à consulta.",
+    "A etapa de mensagens falhou para boa parte da sala por causa de uma lista de espera do Linq, e o grupo migrou para o terminal e o Telegram, o que mostra o risco de depender de serviços fechados."
+  ],
+  "tema": "agentes",
+  "complexidade": 3,
+  "ideias": [
+    {
+      "titulo": "80% do agente são quatro peças",
+      "texto": "Segundo o palestrante, a maior parte de um agente pessoal é memória, modelo, busca e uso de navegador, e essas peças se encaixam com facilidade. Os 20% restantes são proatividade: decidir quando algo é importante e o que dispara um aviso. Isso orienta onde gastar esforço.",
+      "t": 1040,
+      "legenda": "A arquitetura inteira cabe em um diagrama com cinco serviços.",
+      "print": null,
+      "descricao": null
+    },
+    {
+      "titulo": "Highlights economizam contexto",
+      "texto": "Os highlights são trechos extraídos da página, sem resumo feito por LLM. A consulta influencia quais trechos voltam, então o agente deve colocar bastante informação na query. Com menos tokens por resultado, cabe mais conversa antes da compactação.",
+      "t": 848,
+      "legenda": "A mesma página rende trechos diferentes conforme a pergunta.",
+      "print": "img/ENfIOhcxbWg/1.jpg",
+      "descricao": "Slide 'Fewer tokens. More useful context.' com POST /search com highlights true e trecho de robinomakase.com: faixa de preço de 119 a 219 dólares."
+    },
+    {
+      "titulo": "Busca, conteúdo e agente são endpoints distintos",
+      "texto": "A busca devolve URLs e passagens. O endpoint de conteúdo busca páginas estáticas por URL. O endpoint agent faz uma pesquisa mais longa a partir de um objetivo e devolve saída estruturada com citações. Quem manda pergunta de LLM para a busca comum costuma se decepcionar.",
+      "t": 723,
+      "legenda": "Cada endpoint serve a um tipo de pedido.",
+      "print": "img/ENfIOhcxbWg/2.jpg",
+      "descricao": "Slide 'Delegate the research.' com POST /agent/runs: recebe tarefa e schema de saída e devolve pesquisa fundamentada com resultados estruturados."
+    },
+    {
+      "titulo": "Serviço fechado trava o workshop",
+      "texto": "O Linq entrega iMessage, mas muitos participantes caíram na lista de espera da conta sandbox. O grupo seguiu pelo terminal e pelo Telegram, que tem API própria. A lição prática é ter um canal de reserva e isolar a camada de mensagens do resto do agente.",
+      "t": 2728,
+      "legenda": "A dependência de um único provedor de mensagens quebrou a prática.",
+      "print": null,
+      "descricao": null
+    },
+    {
+      "titulo": "Proatividade com triagem por memória",
+      "texto": "Para o agente avisar sem incomodar, ele conecta e-mail e calendário e roda uma inferência a cada novo evento, perguntando se aquilo importa para o usuário com base na memória. O palestrante cita um limite de uma ou duas mensagens por dia, salvo urgência.",
+      "t": 3621,
+      "legenda": "O desenho de alertas proativos é o que separa um agente de um chat.",
+      "print": "img/ENfIOhcxbWg/4.jpg",
+      "descricao": "Slide 'Let your agent notify you' com três passos: Watch Gmail & Calendar, Decide what deserves an alert e um terceiro passo sobre enviar o aviso (ilegível)."
+    }
+  ],
+  "conceitos": [
+    {
+      "nome": "Agentic web search",
+      "traducao": "busca na web feita por agentes",
+      "nivel": "basico",
+      "chave": "agentic web search",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": false
+    },
+    {
+      "nome": "Highlights dependentes da consulta",
+      "traducao": "trechos extraídos conforme a pergunta",
+      "nivel": "intermediario",
+      "chave": "highlights dependentes da consulta",
+      "analogia": "Highlights dependentes da consulta são como um colega que lê um manual grosso e marca com caneta só o parágrafo que responde à sua dúvida.",
+      "explicacao": [
+        "Quando você pesquisa algo, a página inteira costuma ter muito texto que não interessa. Highlights (destaques) são só os pedaços que respondem à sua pergunta.",
+        "A busca da Exa recorta esses trechos direto da página, sem pedir a um LLM que resuma. O texto devolvido é o original.",
+        "A consulta decide qual trecho volta. Na mesma página de restaurante, uma pergunta sobre preço traz a faixa de preço, e outra sobre pratos traz o cardápio.",
+        "Por isso o agente deve escrever consultas ricas em detalhes. Um modelo de machine learning (aprendizado de máquina) lê a consulta para escolher o trecho.",
+        "Cada resultado gasta menos tokens. Sobra espaço na janela de contexto para mais conversa antes da compactação (resumo forçado do histórico)."
+      ],
+      "pre_requisitos": [
+        "Token",
+        "LLM",
+        "Agente de IA",
+        "API"
+      ],
+      "desenho": {
+        "nos": [
+          {
+            "rotulo": "CONSULTA DETALHADA",
+            "nota": "O agente descreve bem o que procura"
+          },
+          {
+            "rotulo": "BUSCA ACHA PÁGINAS",
+            "nota": "Volta uma lista de URLs relevantes"
+          },
+          {
+            "rotulo": "MODELO LÊ A CONSULTA",
+            "nota": "Escolhe os trechos que respondem"
+          },
+          {
+            "rotulo": "TRECHOS ORIGINAIS",
+            "nota": "Poucos tokens, sem resumo de LLM"
+          }
+        ]
+      },
+      "no_glossario": false
+    },
+    {
+      "nome": "MCP",
+      "traducao": "protocolo para conectar ferramentas a agentes",
+      "nivel": "intermediario",
+      "chave": "mcp",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Browser agent",
+      "traducao": "agente de navegador",
+      "nivel": "intermediario",
+      "chave": "browser agent",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Memory layer",
+      "traducao": "camada de memória de longo prazo",
+      "nivel": "intermediario",
+      "chave": "memory layer",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Agent loop",
+      "traducao": "ciclo do agente",
+      "nivel": "basico",
+      "chave": "agent loop",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Webhook",
+      "traducao": "aviso automático de evento entre sistemas",
+      "nivel": "intermediario",
+      "chave": "webhook",
+      "analogia": null,
+      "explicacao": [],
+      "pre_requisitos": [],
+      "desenho": null,
+      "no_glossario": true
+    },
+    {
+      "nome": "Agente proativo",
+      "traducao": "agente que sugere temas sem ser perguntado",
+      "nivel": "intermediario",
+      "chave": "agente proativo",
+      "analogia": "Um agente proativo é como uma boa secretária que lê a correspondência do dia e só bate na sua porta quando chega algo que importa.",
+      "explicacao": [
+        "A maioria dos assistentes só responde quando você pergunta. Um agente proativo toma a iniciativa e avisa você quando algo merece atenção.",
+        "Para isso, ele fica de olho em fontes como e-mail e calendário e percebe cada novo evento que chega.",
+        "A cada evento, ele roda uma inferência (uma chamada ao modelo) perguntando se aquilo importa para o usuário, com base no que guarda na memória.",
+        "Se a resposta for sim, ele manda uma mensagem. Uma regra de cadência limita os avisos a uma ou duas por dia, salvo urgência, para não virar spam.",
+        "Segundo o palestrante, essa triagem é a parte difícil, os 20% do trabalho. Modelo, busca, navegador e memória se encaixam com mais facilidade."
+      ],
+      "pre_requisitos": [
+        "Agente de IA",
+        "LLM",
+        "Prompt"
+      ],
+      "desenho": {
+        "nos": [
+          {
+            "rotulo": "NOVO EVENTO",
+            "nota": "Chega um e-mail ou item no calendário"
+          },
+          {
+            "rotulo": "CONSULTA A MEMÓRIA",
+            "nota": "Busca o que importa para o usuário"
+          },
+          {
+            "rotulo": "TRIAGEM PELO MODELO",
+            "nota": "Isso é importante ou urgente?"
+          },
+          {
+            "rotulo": "CHECA A CADÊNCIA",
+            "nota": "Respeita o limite de avisos por dia"
+          },
+          {
+            "rotulo": "MENSAGEM AO USUÁRIO",
+            "nota": "Aviso útil, sem virar spam"
+          }
+        ]
+      },
+      "no_glossario": false
+    }
+  ],
+  "leitura_critica": "O palestrante trabalha na Exa, então a busca dela aparece como peça central e as comparações com outras buscas são só afirmações (ex.: restaurantes recomendados a ele). Não há benchmark nem medida de custo ou qualidade. O repositório depende de vários serviços com cadastro, e a etapa de mensagens falhou para boa parte da sala. O trecho sobre Linq e Mac minis é especulação dele, dita como suposição.",
+  "acoes": [
+    "Desenhe em uma folha o diagrama do seu agente com as quatro peças (modelo, busca, navegador, memória) e anote qual serviço cobre cada uma.",
+    "Clone o repositório do workshop e rode o arquivo de solução no terminal, sem canal de mensagens, para ver o ciclo do agente funcionando.",
+    "Troque o canal de mensagens por Telegram e confirme que o resto do agente não precisa mudar.",
+    "Escreva a regra de triagem de alertas do seu agente: o que é urgente, o que espera e o limite de mensagens por dia."
+  ],
+  "numeros": [
+    {
+      "valor": "100 bi",
+      "contexto": "páginas no índice da Exa, segundo o palestrante",
+      "t": 412
+    },
+    {
+      "valor": "200 mi",
+      "contexto": "lugares (POIs) indexados na busca",
+      "t": 567
+    },
+    {
+      "valor": "3 mi",
+      "contexto": "podcasts disponíveis na busca",
+      "t": 946
+    },
+    {
+      "valor": "7 dias",
+      "contexto": "teste gratuito do número de telefone no Linq",
+      "t": 2662
+    }
+  ],
+  "rotulo": "Montar um agente pessoal com busca, memória e mensagens",
+  "objetivo": "desenhar a arquitetura de um agente pessoal e escolher quais peças trocar por alternativas abertas",
+  "perguntas": [
+    {
+      "tipo": "lembrar",
+      "pergunta": "O que são highlights na busca da Exa e por que a consulta importa para eles?",
+      "resposta": "São trechos extraídos da própria página, sem resumo por LLM. A consulta guia qual trecho volta, por isso o agente deve incluir na query o máximo de informação útil."
+    },
+    {
+      "tipo": "aplicar",
+      "pergunta": "Você quer que seu agente avise sobre e-mails importantes sem virar spam. Como aplicar a ideia do talk?",
+      "resposta": "Monitore novos e-mails e, a cada um, rode uma inferência com a memória do usuário perguntando se aquilo é importante. Só envie mensagem se for, com um teto de mensagens por dia, exceto casos urgentes."
+    },
+    {
+      "tipo": "criticar",
+      "pergunta": "Que limites você vê na evidência e na neutralidade deste workshop?",
+      "resposta": "O palestrante é da Exa e promove a própria busca sem benchmark. Os exemplos são anedotas, e a dependência de serviços fechados, como o Linq, travou a etapa de mensagens para muitos participantes."
+    }
+  ],
+  "experimento": {
+    "titulo": "Comparar highlights com texto completo",
+    "minutos": 30,
+    "precisa": "Python, uma chave gratuita da Exa e o Claude ou ChatGPT para ajudar com o código",
+    "passos": [
+      "Crie uma conta na Exa, copie a chave de API e guarde em uma variável de ambiente.",
+      "Peça ao seu assistente de código um script que busque 'faixa de preço de restaurantes japoneses em São Paulo' com o parâmetro de highlights ligado.",
+      "Rode a mesma busca pedindo o texto completo das páginas e conte os caracteres devolvidos nos dois casos.",
+      "Mude a consulta para algo mais específico, como 'faixa de preço por pessoa', e compare os trechos que voltam."
+    ],
+    "sucesso": "Você tem dois números de tamanho de resposta e vê que os trechos mudam conforme a pergunta."
+  },
+  "consolidado_em": "2026-12-18T13:52:47+00:00"
+}
